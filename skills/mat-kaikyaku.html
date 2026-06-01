@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開脚前転 ｜ 体育ナビ</title>
+<link rel="stylesheet" href="../common.css">
+</head>
+<body data-theme="mat" data-skill-id="mat-kaikyaku" data-skill-title="開脚前転" data-event-name="マット" data-back-url="../events/mat.html">
+<main>
+  <div class="intro"><strong><ruby>開脚前転<rt>かいきゃくぜんてん</rt></ruby></strong>は、前転から足を開いて立ち上がる技です。<br>前転がしっかりできてから挑戦しましょう。</div>
+  <div id="skillRoot"></div>
+</main>
+<script src="../common.js"></script>
+<script src="../skill-engine.js"></script>
+<script>
+const R = (k,r) => `<ruby>${k}<rt>${r}</rt></ruby>`;
+TaiikuSkill.init({
+  id:"mat-kaikyaku", title:`${R('開脚前転','かいきゃくぜんてん')}`,
+  goal:`${R('前転','ぜんてん')}と同じように回り、起き上がるときに足を左右に大きく開いて手をつかずに立ち上がります。`,
+  bodyPoints:[
+    {icon:"🦵",part:"足の開き",point:"できるだけ大きく左右に開きます"},
+    {icon:"⏱️",part:"タイミング",point:"回り終わったら素早く開きます"},
+    {icon:"💪",part:"立ち上がり",point:"手をつかずに立ちます"},
+    {icon:"⭕",part:"回転",point:"前転と同じように丸くなります"}
+  ],
+  videoKeywords:[`${R('開脚前転','かいきゃくぜんてん')} コツ 小学生`],
+  steps:[
+    {title:`${R('前転','ぜんてん')}をしっかりできるようにします`,
+     desc:`${R('開脚前転','かいきゃくぜんてん')}の前に、${R('前転','ぜんてん')}を確実にできるようにしておきましょう。`,
+     checkPoint:`${R('前転','ぜんてん')}が確実にできていますか？`},
+    {title:"立った姿勢から足を開く練習をします",
+     desc:"立った状態から、素早く左右に足を開く動きを練習しましょう。",
+     bodyTips:["できるだけ大きく開きます","素早く開きます"],
+     checkPoint:"素早く大きく足を開けていますか？"},
+    {title:`${R('前転','ぜんてん')}の途中で足を開くタイミングを見つけます`,
+     desc:`回転が終わってひざが胸に近づいたときに、左右に大きく足を開きましょう。`,
+     bodyTips:["回転が終わる前に開き始めます","左右に均等に開きます"],
+     checkPoint:"適切なタイミングで足を開けていますか？"},
+    {title:"手をつかずに立ち上がります",
+     desc:"足を開いた勢いを使って、手をつかずに立ち上がりましょう。",
+     bodyTips:["足の開きで勢いをつけます","両腕を前に出して立ちます"],
+     checkPoint:"手をつかずに立ち上がれていますか？"},
+    {title:"きれいな${R('開脚前転','かいきゃくぜんてん')}をします",
+     desc:"丸くなって回り、素早く足を開いて、手をつかずにすっきり立ちましょう。",
+     bodyTips:["一連の流れを滑らかに行います"],
+     checkPoint:"手をつかずに立ち上がれていますか？"}
+  ],
+  checkPoints:[
+    {id:"roll",   text:`${R('前転','ぜんてん')}と同じように丸くなって回れていますか？`},
+    {id:"open",   text:"足を大きく左右に開けていますか？"},
+    {id:"timing", text:"開くタイミングは合っていますか？"},
+    {id:"stand",  text:"手をつかずに立ち上がれていますか？"}
+  ],
+  rubric:[
+    {level:"レベル1：じゅんびOK", desc:"前転ができます。足を開く動作の練習をしています。"},
+    {level:"レベル2：もう少しです", desc:"足は開けますが、手をついてしまいます。"},
+    {level:"レベル3：できました！", desc:"手をつかずに足を開いて立ち上がれます。"}
+  ],
+  advices:[
+    {problem:"足を開くタイミングが分かりません",
+     advice:`足を開くタイミングは、背中がマットから離れる少し前です。先生に「今！」と声をかけてもらいながら${R('練習','れんしゅう')}しましょう。`,
+     drill:"先生に合図してもらいながらタイミングを練習しましょう。",
+     checkWord:"背中が離れる前に開く！"},
+    {problem:"手をついてしまいます",
+     advice:`手をついてしまうのは足を開くのが遅いか、回転が不十分なことが多いです。まず${R('前転','ぜんてん')}の勢いを十分につけて、開くタイミングを早めましょう。`,
+     drill:`${R('前転','ぜんてん')}の勢いをつける${R('練習','れんしゅう')}と、開くタイミングの${R('練習','れんしゅう')}を別々にしましょう。`,
+     checkWord:"早めに開いて手をつかない！"}
+  ],
+  troubles:[
+    {problem:"タイミングが分かりません", solution:"先生に合図してもらいながら練習しましょう。"},
+    {problem:"手をついてしまいます", solution:"足を開くタイミングを早めましょう。"}
+  ]
+});
+</script>
+</body>
+</html>

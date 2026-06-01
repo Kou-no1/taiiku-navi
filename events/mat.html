@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マット ｜ 体育ナビ</title>
+<link rel="stylesheet" href="../common.css">
+<style>
+.event-header { background:var(--mat); border-bottom:3px solid var(--line); padding:18px 20px; display:flex; align-items:center; gap:14px; }
+.skill-list { display:flex; flex-direction:column; gap:14px; }
+.skill-item { background:var(--bg-paper); border:3px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-md); text-decoration:none; color:var(--ink); display:block; transition:transform 0.1s; }
+.skill-item:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--line); }
+.skill-item-header { background:var(--mat); padding:12px 16px; display:flex; align-items:center; gap:12px; }
+.skill-difficulty { font-size:10px; font-weight:700; background:rgba(255,255,255,0.3); padding:2px 8px; border-radius:8px; color:white; }
+.skill-item-body { padding:12px 16px; }
+.skill-item-desc { font-size:13px; color:var(--ink-soft); margin-bottom:8px; line-height:1.5; }
+.steps-preview { display:flex; gap:4px; flex-wrap:wrap; }
+.step-dot { width:22px; height:22px; border-radius:50%; border:2px solid var(--muted); background:var(--muted-bg); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:900; }
+.step-dot.done { background:var(--lv-done); border-color:var(--lv-done); color:white; font-size:11px; }
+.step-dot.try  { background:var(--lv-try);  border-color:var(--lv-try); }
+.level-badge { display:inline-block; padding:3px 10px; border-radius:10px; font-size:11px; font-weight:700; border:2px solid var(--line); margin-top:6px; }
+</style>
+</head>
+<body>
+<header class="event-header">
+  <a href="../index.html" class="back-link">← もどる</a>
+  <span style="font-size:36px;">🤸</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:white;opacity:0.9;margin-bottom:2px;">器械運動</div>
+    <div style="font-family:var(--font-display);font-weight:900;font-size:24px;color:white;text-shadow:2px 2px 0 var(--line);">マット</div>
+  </div>
+</header>
+<main style="max-width:700px;margin:0 auto;padding:20px 16px 80px;">
+  <div class="skill-list" id="skillList"></div>
+</main>
+<script src="../common.js"></script>
+<script>
+const SKILLS = [
+  { id:"mat-zenten",   titleHTML:`<ruby>前転<rt>ぜんてん</rt></ruby>`,        difficulty:"★ やさしい",     desc:"丸くなってくるんと前に回る技です。マットの基本中の基本です。",       steps:5, url:"../skills/mat-zenten.html" },
+  { id:"mat-kouten",   titleHTML:`<ruby>後転<rt>こうてん</rt></ruby>`,        difficulty:"★★ 中きゅう",   desc:"後ろに向かって丸くなりながら回る技です。前転とは逆の方向です。",   steps:6, url:"../skills/mat-kouten.html" },
+  { id:"mat-kaikyaku", titleHTML:`<ruby>開脚前転<rt>かいきゃくぜんてん</rt></ruby>`, difficulty:"★★ 中きゅう", desc:"前転から足を開いて立ち上がる技です。足を開くタイミングがポイントです。", steps:5, url:"../skills/mat-kaikyaku.html" },
+  { id:"mat-sokuten",  titleHTML:`<ruby>側転<rt>そくてん</rt></ruby>`,        difficulty:"★★★ 中〜上きゅう", desc:"横向きに両手をついて、片足ずつ足を上げて回る技です。",             steps:6, url:"../skills/mat-sokuten.html" },
+  { id:"mat-toritsu",  titleHTML:`<ruby>倒立<rt>とうりつ</rt></ruby>`,        difficulty:"★★★ 中〜上きゅう", desc:"両手で体を支えて逆さまに立ちます。バランスと腕の力が大切です。",   steps:7, url:"../skills/mat-toritsu.html" }
+];
+function render() {
+  document.getElementById("skillList").innerHTML = SKILLS.map(s => {
+    const data = TaiikuNavi.load(s.id, { stepStatus:{}, rubricLevel:0 });
+    const lvl = data.rubricLevel || 0;
+    const lvlColors = ["","#c0392b","#c78a2a","#1e7e44"];
+    const lvlLabels = ["","レベル1","レベル2","レベル3：できました！"];
+    const dots = Array.from({length:s.steps},(_,i) => {
+      const st = data.stepStatus[i]||"not";
+      return `<div class="step-dot ${st}">${st==="done"?"✓":i+1}</div>`;
+    }).join("");
+    return `<a href="${s.url}" class="skill-item">
+      <div class="skill-item-header">
+        <div style="flex:1;font-family:var(--font-display);font-weight:900;font-size:18px;color:white;text-shadow:1px 1px 0 var(--line);">${s.titleHTML}</div>
+        <span class="skill-difficulty">${s.difficulty}</span>
+      </div>
+      <div class="skill-item-body">
+        <div class="skill-item-desc">${s.desc}</div>
+        <div class="steps-preview">${dots}</div>
+        ${lvl>0?`<div class="level-badge" style="background:${lvlColors[lvl]};color:white;">${lvlLabels[lvl]}</div>`:""}
+      </div></a>`;
+  }).join("");
+}
+render();
+</script>
+</body>
+</html>

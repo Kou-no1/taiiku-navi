@@ -1,0 +1,436 @@
+/* ========================================================
+   技ページ描画エンジン skill-engine.js
+   各技は SKILL_DATA オブジェクトを定義するだけでページが完成します
+   ======================================================== */
+
+(function() {
+  'use strict';
+
+  function init(SKILL) {
+    const skillId = SKILL.id;
+    const root = document.getElementById("skillRoot");
+    if (!root) return;
+
+    // H() = 事前定義コンテンツ（ルビHTMLを含む）をそのまま出力
+    // ユーザー入力には必ず TaiikuNavi.escapeHTML() を使うこと
+    const H = s => (s == null ? "" : String(s));
+
+    const DEFAULT = {
+      stepStatus:     {},
+      checkResults:   {},
+      rubricLevel:    0,
+      videoUrl:       "",
+      memo:           "",
+      partnerComment: ""
+    };
+    let state = TaiikuNavi.load(skillId, DEFAULT);
+
+    render();
+
+    function render() {
+      root.innerHTML = "";
+      root.appendChild(buildGoal());
+      root.appendChild(buildSteps());
+      root.appendChild(buildCheck());
+      if (SKILL.rubric) root.appendChild(buildRubric());
+      root.appendChild(buildAIAdvisor());
+      root.appendChild(buildVideoRecord());
+      if (SKILL.troubles && SKILL.troubles.length) root.appendChild(buildTroubles());
+      root.appendChild(buildRecord());
+    }
+
+    /* ---- ①完成のイメージ ---- */
+    function buildGoal() {
+      const sec = el("div", "section");
+      sec.innerHTML = `
+        <div class="section-title"><span class="emoji">🎯</span> 完成のイメージ</div>
+        <div style="font-size:14px;line-height:1.7;margin-bottom:12px;">${H(SKILL.goal)}</div>
+      `;
+      if (SKILL.bodyPoints && SKILL.bodyPoints.length) {
+        const bp = el("div", "");
+        bp.style.cssText = "display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:12px;";
+        bp.innerHTML = SKILL.bodyPoints.map(p => `
+          <div style="background:var(--muted-bg);border:2px solid var(--muted);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:26px;">${p.icon}</div>
+            <div style="font-weight:900;font-size:13px;margin-top:2px;">${H(p.part)}</div>
+            <div style="font-size:11px;color:var(--ink-soft);margin-top:2px;line-height:1.4;">${H(p.point)}</div>
+          </div>
+        `).join("");
+        sec.appendChild(bp);
+      }
+      if (SKILL.videoKeywords && SKILL.videoKeywords.length) {
+        const kw = el("div", "");
+        kw.style.cssText = "margin-top:8px;";
+        kw.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;">🔍 動画をさがすときのことば（おうちの人や先生と一緒に見ましょう）</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${SKILL.videoKeywords.map(k => `<span class="tag">${H(k)}</span>`).join("")}
+          </div>
+        `;
+        sec.appendChild(kw);
+      }
+      return sec;
+    }
+
+    /* ---- ②スモールステップ ---- */
+    function buildSteps() {
+      const sec = el("div", "section");
+      const title = el("div", "section-title");
+      title.innerHTML = `<span class="emoji">🪜</span> できるようになるステップ`;
+      sec.appendChild(title);
+      const sub = el("div", "section-subtitle");
+      sub.textContent = "1つずつできるようにしていきましょう。タップで記録できます。";
+      sec.appendChild(sub);
+
+      const total = SKILL.steps.length;
+      const done  = Object.values(state.stepStatus).filter(s => s === "done").length;
+      const prog  = el("div", "");
+      prog.style.cssText = "margin-bottom:14px;";
+      prog.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+          <span>進み具合</span><span>${done} / ${total} ステップ</span>
+        </div>
+        <div style="height:14px;background:var(--muted-bg);border:2.5px solid var(--line);border-radius:8px;overflow:hidden;">
+          <div style="width:${Math.round(done/total*100)}%;height:100%;background:var(--lv-done);transition:width 0.3s;"></div>
+        </div>
+      `;
+      sec.appendChild(prog);
+
+      SKILL.steps.forEach((step, i) => {
+        const status = state.stepStatus[i] || "not";
+        const statusColor = status === "done" ? "var(--lv-done)" : status === "try" ? "var(--lv-try)" : "var(--muted)";
+        const card = el("div", "");
+        card.style.cssText = `background:white;border:3px solid ${statusColor};border-radius:14px;padding:14px;margin-bottom:12px;position:relative;box-shadow:var(--shadow-sm);`;
+        card.innerHTML = `
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:34px;height:34px;flex-shrink:0;background:${statusColor};color:white;border:2.5px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:15px;text-shadow:1px 1px 0 rgba(0,0,0,.2);">${i+1}</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-display);font-weight:900;font-size:16px;margin-bottom:4px;">${H(step.title)}</div>
+              <div style="font-size:13px;line-height:1.6;">${H(step.desc)}</div>
+              ${step.bodyTips ? `
+                <div style="margin-top:8px;background:var(--muted-bg);border-radius:8px;padding:8px 10px;">
+                  <div style="font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;">💡 体の使い方</div>
+                  <ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;">
+                    ${step.bodyTips.map(t => `<li>${H(t)}</li>`).join("")}
+                  </ul>
+                </div>` : ""}
+              ${step.checkPoint ? `
+                <div style="margin-top:8px;background:#e8f4ff;border-left:3px solid var(--theme-color);border-radius:6px;padding:6px 10px;font-size:12px;">
+                  <strong>👀 ペアでチェック：</strong>${H(step.checkPoint)}
+                </div>` : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <button class="step-btn" data-i="${i}" data-s="not"  style="${stepBtnStyle(status==='not', 'var(--muted)')}">まだ</button>
+            <button class="step-btn" data-i="${i}" data-s="try"  style="${stepBtnStyle(status==='try', 'var(--lv-try)')}">れんしゅう中</button>
+            <button class="step-btn" data-i="${i}" data-s="done" style="${stepBtnStyle(status==='done','var(--lv-done)')}">できました！</button>
+          </div>
+        `;
+        sec.appendChild(card);
+      });
+
+      sec.querySelectorAll(".step-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.stepStatus[btn.dataset.i] = btn.dataset.s;
+          TaiikuNavi.save(skillId, state);
+          render();
+          if (btn.dataset.s === "done") TaiikuNavi.toast("🎉 できました！すばらしいです！");
+        });
+      });
+      return sec;
+    }
+
+    function stepBtnStyle(active, color) {
+      const isColored = active && color !== "var(--muted)";
+      return [
+        "flex:1;padding:8px 4px;",
+        "border:2.5px solid var(--line);border-radius:10px;",
+        "font-family:var(--font-body);font-weight:700;font-size:12px;cursor:pointer;",
+        `box-shadow:${active ? "var(--shadow-sm)" : "none"};`,
+        `background:${active ? color : "var(--bg)"};`,
+        `color:${isColored ? "white" : "var(--ink)"};`,
+        isColored ? "text-shadow:1px 1px 0 rgba(0,0,0,.2);" : ""
+      ].join("");
+    }
+
+    /* ---- ③ペアでチェック ---- */
+    function buildCheck() {
+      const partner = TaiikuNavi.getPartner();
+      const sec = el("div", "section");
+      sec.innerHTML = `
+        <div class="section-title"><span class="emoji">👀</span> ペアでチェック</div>
+        <div class="section-subtitle">${partner ? `見る人：<strong>${TaiikuNavi.escapeHTML(partner)}</strong>さんがチェックしましょう。` : "上の「見る人」に名前を入れてください。"}</div>
+      `;
+
+      const list = el("div", "");
+      list.innerHTML = SKILL.checkPoints.map(cp => {
+        const result = state.checkResults[cp.id] || "";
+        return `
+          <div style="background:white;border:2.5px solid ${result==="ok"?"var(--lv-done)":result==="soso"?"var(--lv-try)":"var(--muted)"};border-radius:12px;padding:12px;margin-bottom:8px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${H(cp.text)}</div>
+            <div style="display:flex;gap:6px;">
+              <button class="check-btn" data-id="${cp.id}" data-r="ok"   style="${stepBtnStyle(result==="ok",  "var(--lv-done)")}">⭕ できています</button>
+              <button class="check-btn" data-id="${cp.id}" data-r="soso" style="${stepBtnStyle(result==="soso","var(--lv-try)")}">🔺 もう少しです</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      sec.appendChild(list);
+
+      sec.querySelectorAll(".check-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state.checkResults[id] = state.checkResults[id] === btn.dataset.r ? "" : btn.dataset.r;
+          TaiikuNavi.save(skillId, state);
+          render();
+        });
+      });
+
+      const commentWrap = el("div", "");
+      commentWrap.style.cssText = "margin-top:12px;";
+      commentWrap.innerHTML = `
+        <label class="field-label">💬 見る人からのアドバイス</label>
+        <textarea id="partnerComment" placeholder="例：足のふり上げがもう少し高いとよいです。">${TaiikuNavi.escapeHTML(state.partnerComment)}</textarea>
+      `;
+      sec.appendChild(commentWrap);
+
+      setTimeout(() => {
+        const t = document.getElementById("partnerComment");
+        if (t) t.addEventListener("input", () => { state.partnerComment = t.value; TaiikuNavi.save(skillId, state); });
+      }, 0);
+      return sec;
+    }
+
+    /* ---- ④ルーブリック ---- */
+    function buildRubric() {
+      const sec = el("div", "section");
+      sec.innerHTML = `<div class="section-title"><span class="emoji">🏅</span> 今のレベルを確認しましょう</div>`;
+      const list = el("div", "");
+      const colors = ["var(--ng)", "var(--lv-try)", "var(--lv-done)"];
+      list.innerHTML = SKILL.rubric.map((r, idx) => {
+        const lv = idx + 1;
+        const active = state.rubricLevel === lv;
+        const color  = colors[idx];
+        return `
+          <div class="rubric-item" data-lv="${lv}" style="
+            background:${active ? color : "white"};
+            color:${active ? "white" : "var(--ink)"};
+            ${active ? "text-shadow:1px 1px 0 rgba(0,0,0,.2);" : ""}
+            border:2.5px solid var(--line);border-radius:12px;
+            padding:12px 14px;margin-bottom:8px;cursor:pointer;
+            box-shadow:${active ? "var(--shadow-md)" : "var(--shadow-sm)"};">
+            <div style="font-weight:900;font-size:14px;display:flex;align-items:center;gap:8px;">
+              <span style="background:${active?"rgba(255,255,255,0.3)":color};color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">${lv}</span>
+              ${H(r.level)}
+            </div>
+            <div style="font-size:12px;margin-top:4px;${active?"":"color:var(--ink-soft);"}">
+              ${H(r.desc)}
+            </div>
+          </div>
+        `;
+      }).join("");
+      sec.appendChild(list);
+      sec.querySelectorAll(".rubric-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const lv = parseInt(item.dataset.lv);
+          state.rubricLevel = state.rubricLevel === lv ? 0 : lv;
+          TaiikuNavi.save(skillId, state);
+          render();
+        });
+      });
+      return sec;
+    }
+
+    /* ---- ⑤AIアドバイザー（事前生成方式） ---- */
+    function buildAIAdvisor() {
+      if (!SKILL.advices || !SKILL.advices.length) return el("div", "");
+      const sec = el("div", "section");
+      sec.style.cssText = "border-color:var(--theme-color);background:linear-gradient(135deg,#fff 0%,#f0faff 100%);";
+      sec.innerHTML = `
+        <div class="section-title" style="color:var(--theme-color);">
+          <span class="emoji">🤖</span> アドバイスを見てみましょう
+        </div>
+        <div class="section-subtitle">うまくいかないことを選んでください。アドバイスが表示されます。</div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="adviceList">
+          ${SKILL.advices.map((a, i) => `
+            <details style="background:white;border:2.5px solid var(--muted);border-radius:12px;overflow:hidden;" id="adv-${i}">
+              <summary style="cursor:pointer;padding:12px 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;">
+                <span style="font-size:18px;">😟</span>
+                ${H(a.problem)}
+              </summary>
+              <div style="padding:14px;border-top:2px solid var(--muted);">
+                <div style="font-weight:900;color:var(--theme-color);margin-bottom:8px;font-size:13px;">💪 こうしてみましょう</div>
+                <div style="font-size:14px;line-height:1.8;">${H(a.advice)}</div>
+                ${a.drill ? `
+                  <div style="margin-top:10px;background:var(--muted-bg);border-radius:8px;padding:10px 12px;">
+                    <div style="font-weight:900;font-size:12px;color:var(--ink-soft);margin-bottom:4px;">🏃 練習方法</div>
+                    <div style="font-size:13px;line-height:1.7;">${H(a.drill)}</div>
+                  </div>` : ""}
+                ${a.checkWord ? `
+                  <div style="margin-top:10px;background:#fff8e0;border-left:3px solid var(--accent);border-radius:6px;padding:8px 12px;font-size:13px;">
+                    <strong>✨ 合言葉：</strong>「${H(a.checkWord)}」
+                  </div>` : ""}
+              </div>
+            </details>
+          `).join("")}
+        </div>
+      `;
+      return sec;
+    }
+
+    /* ---- ⑥お手本動画 ---- */
+    function buildVideoRecord() {
+      const sec = el("div", "section");
+      sec.innerHTML = `
+        <div class="section-title"><span class="emoji">📺</span> お手本動画</div>
+        <div class="section-subtitle">先生が登録した動画を見ましょう。</div>
+      `;
+      const wrap = el("div", "");
+      if (state.videoUrl) {
+        const embed = toEmbed(state.videoUrl);
+        if (embed) {
+          wrap.innerHTML = `
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:3px solid var(--line);border-radius:12px;margin-bottom:8px;">
+              <iframe src="${embed}" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          `;
+        } else {
+          wrap.innerHTML = `<a href="${TaiikuNavi.escapeHTML(state.videoUrl)}" target="_blank" class="btn btn-strong btn-block">▶ 動画を見る（別のタブで開きます）</a>`;
+        }
+      } else {
+        wrap.innerHTML = `<div style="background:var(--muted-bg);border:2.5px dashed var(--muted);border-radius:12px;padding:20px;text-align:center;color:var(--ink-soft);font-size:13px;">まだ動画が登録されていません。<br>下の「先生用」から登録できます。</div>`;
+      }
+      sec.appendChild(wrap);
+
+      const teacher = el("details", "");
+      teacher.style.cssText = "margin-top:12px;";
+      teacher.innerHTML = `
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-soft);padding:6px;">⚙️ 先生用：動画を登録する</summary>
+        <div style="margin-top:8px;">
+          <div class="field-help">YouTubeのURLを貼り付けると動画が表示されます。</div>
+          <input type="text" id="videoUrlInput" value="${TaiikuNavi.escapeHTML(state.videoUrl)}" placeholder="https://www.youtube.com/watch?v=...">
+          <div class="btn-row">
+            <button class="btn btn-small btn-danger" id="clearVideoBtn">削除</button>
+            <button class="btn btn-small btn-strong" id="saveVideoBtn">登録</button>
+          </div>
+        </div>
+      `;
+      sec.appendChild(teacher);
+
+      setTimeout(() => {
+        const saveBtn  = document.getElementById("saveVideoBtn");
+        const clearBtn = document.getElementById("clearVideoBtn");
+        if (saveBtn) saveBtn.addEventListener("click", () => {
+          state.videoUrl = document.getElementById("videoUrlInput").value.trim();
+          TaiikuNavi.save(skillId, state);
+          render();
+          TaiikuNavi.toast("📺 動画を登録しました！");
+        });
+        if (clearBtn) clearBtn.addEventListener("click", () => {
+          state.videoUrl = "";
+          TaiikuNavi.save(skillId, state);
+          render();
+        });
+      }, 0);
+
+      return sec;
+    }
+
+    /* ---- ⑦こまったときは ---- */
+    function buildTroubles() {
+      const sec = el("div", "section");
+      sec.innerHTML = `<div class="section-title"><span class="emoji">🩹</span> こまったときは</div>`;
+      const list = el("div", "");
+      list.innerHTML = SKILL.troubles.map(t => `
+        <details style="background:white;border:2.5px solid var(--muted);border-radius:12px;margin-bottom:8px;overflow:hidden;">
+          <summary style="cursor:pointer;padding:12px 14px;font-weight:700;font-size:14px;background:var(--muted-bg);">
+            😟 ${H(t.problem)}
+          </summary>
+          <div style="padding:12px 14px;font-size:13px;line-height:1.7;">
+            <div style="font-weight:700;color:var(--theme-color);margin-bottom:4px;">💪 こうしてみましょう</div>
+            ${H(t.solution)}
+          </div>
+        </details>
+      `).join("");
+      sec.appendChild(list);
+      return sec;
+    }
+
+    /* ---- ⑧今日のふりかえり ---- */
+    function buildRecord() {
+      const sec = el("div", "section");
+      sec.innerHTML = `<div class="section-title"><span class="emoji">📝</span> 今日のふりかえり</div>`;
+      const wrap = el("div", "");
+      wrap.innerHTML = `
+        <label class="field-label">今日できたこと・気づいたこと</label>
+        <textarea id="recordMemo" placeholder="例：だんごむしで10秒キープできました。足のふり上げはまだ練習が必要です。">${TaiikuNavi.escapeHTML(state.memo)}</textarea>
+        <div class="btn-row">
+          <button class="btn btn-danger btn-small" id="clearAllBtn">この技をリセット</button>
+          <button class="btn btn-copy" id="copyBtn">📋 記録をコピー</button>
+          <button class="btn btn-strong" id="saveBtn">💾 保存</button>
+        </div>
+        <div class="save-indicator" id="saveIndicator"></div>
+      `;
+      sec.appendChild(wrap);
+
+      setTimeout(() => {
+        const memo = document.getElementById("recordMemo");
+        if (memo) memo.addEventListener("input", () => { state.memo = memo.value; });
+
+        document.getElementById("saveBtn").addEventListener("click", () => {
+          TaiikuNavi.save(skillId, state);
+          const ind = document.getElementById("saveIndicator");
+          ind.textContent = `✓ ${TaiikuNavi.getMe() || "じぶん"}さんの記録を保存しました`;
+          setTimeout(() => ind.textContent = "", 2500);
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", () => {
+          const total = SKILL.steps.length;
+          const done  = Object.values(state.stepStatus).filter(s => s === "done").length;
+          const lines = [`【${SKILL.title}】${TaiikuNavi.getMe() || ""}さん`];
+          lines.push(`ステップ：${done}/${total} 達成`);
+          if (state.rubricLevel && SKILL.rubric)
+            lines.push(`レベル：${SKILL.rubric[state.rubricLevel-1]?.level || ""}`);
+          if (state.partnerComment)
+            lines.push(`ペアより：${state.partnerComment}`);
+          if (state.memo) lines.push(`ふりかえり：${state.memo}`);
+          TaiikuNavi.copy(lines.join("\n"));
+        });
+
+        document.getElementById("clearAllBtn").addEventListener("click", () => {
+          if (!confirm("この技の記録をすべてリセットしますか？")) return;
+          state = JSON.parse(JSON.stringify(DEFAULT));
+          TaiikuNavi.clear(skillId);
+          render();
+        });
+      }, 0);
+      return sec;
+    }
+
+    /* ---- ユーティリティ ---- */
+    function el(tag, cls) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      return e;
+    }
+
+    function toEmbed(url) {
+      try {
+        const patterns = [
+          /[?&]v=([^&]+)/,
+          /youtu\.be\/([^?&]+)/,
+          /youtube\.com\/embed\/([^?&]+)/,
+          /youtube\.com\/shorts\/([^?&]+)/
+        ];
+        for (const p of patterns) {
+          const m = url.match(p);
+          if (m) return `https://www.youtube.com/embed/${m[1]}`;
+        }
+        return null;
+      } catch(e) { return null; }
+    }
+  }
+
+  window.TaiikuSkill = { init };
+
+})();
