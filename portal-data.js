@@ -623,7 +623,7 @@ globalThis.TAIKU_DATA = {
       "stage": "j12",
       "domain": "theory",
       "title": "スポーツの特性と学び方",
-      "examples": "運動やスポーツの多様性・学び方・安全",
+      "examples": "中1：運動やスポーツの多様性／中2：意義・効果・学び方・安全な行い方",
       "observe": "する・みる・支える・知る関わり方を考える。",
       "practice": "身近なスポーツを例に、関わり方を話し合う。",
       "safety": "身近な例を調べるときは、個人を評価・比較しない。",
@@ -632,14 +632,14 @@ globalThis.TAIKU_DATA = {
       ],
       "media": [],
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2
     },
     {
       "id": "j12-health",
       "stage": "j12",
       "domain": "health",
       "title": "健康な生活と発育・傷害防止",
-      "examples": "生活習慣・発育発達・心の健康・傷害の防止",
+      "examples": "中1：健康な生活・心身の発達と心の健康／中2：生活習慣病等の予防・喫煙飲酒薬物乱用・傷害防止",
       "observe": "身近な健康課題に対して根拠のある情報を探す。",
       "practice": "困りごとは個人情報を記録せず、教師や保護者に相談する。",
       "safety": "学習用の情報であり、個人の症状の診断はしない。必要な場合は大人に相談。",
@@ -648,7 +648,7 @@ globalThis.TAIKU_DATA = {
       ],
       "media": [],
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2
     },
     {
       "id": "j3-body",
@@ -785,7 +785,7 @@ globalThis.TAIKU_DATA = {
       "stage": "j3",
       "domain": "health",
       "title": "健康と環境・疾病の予防",
-      "examples": "環境と健康・感染症や疾病の予防",
+      "examples": "感染症の予防・保健医療と医薬品・健康と環境",
       "observe": "健康を支える環境と行動の関係を考える。",
       "practice": "信頼できる公的資料を使い、健康を守る工夫を考える。",
       "safety": "学習用の情報であり、個人の症状の診断はしない。必要な場合は大人に相談。",
@@ -794,7 +794,7 @@ globalThis.TAIKU_DATA = {
       ],
       "media": [],
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2
     }
   ],
   "legacy": [
