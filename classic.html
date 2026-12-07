@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体育ナビ</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.portal-header {
+  background: linear-gradient(135deg, var(--tetsubo) 0%, var(--mat) 50%, var(--tobibako) 100%);
+  border-bottom: 3px solid var(--line);
+  padding: 24px 20px;
+  text-align: center;
+}
+.portal-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(26px, 7vw, 42px);
+  color: white;
+  text-shadow: 3px 3px 0 var(--line);
+  letter-spacing: 0.08em;
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  padding: 10px 24px;
+  border: 3px solid rgba(255,255,255,0.5);
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.portal-subtitle { color: white; font-size: 14px; font-weight: 700; text-shadow: 1px 1px 0 rgba(0,0,0,.3); }
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.event-card {
+  background: var(--bg-paper);
+  border: 3px solid var(--line);
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+  transition: transform 0.12s;
+}
+.event-card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--line); }
+.event-card:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--line); }
+.event-card-top {
+  padding: 24px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.event-icon { font-size: 52px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.1)); }
+.event-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(20px, 5vw, 26px);
+  letter-spacing: 0.04em;
+  color: white;
+  text-shadow: 2px 2px 0 var(--line);
+}
+.event-count { font-size: 12px; font-weight: 700; color: white; opacity: 0.9; margin-top: 2px; }
+.event-card-body { padding: 14px 20px 18px; }
+.event-desc { font-size: 13px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 12px; }
+.skill-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.skill-chip {
+  background: var(--muted-bg);
+  border: 1.5px solid var(--muted);
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.skill-chip.done { background: #e6f7ed; border-color: var(--lv-done); color: var(--ok); }
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.progress-mini {
+  flex: 1;
+  height: 8px;
+  background: var(--muted-bg);
+  border: 1.5px solid var(--muted);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.progress-mini-fill { height: 100%; background: var(--lv-done); transition: width 0.3s; }
+.progress-label { font-size: 11px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+
+.name-section {
+  background: var(--bg-paper);
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-top: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.name-field { display: flex; flex-direction: column; gap: 2px; }
+.name-field label { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+.name-field input { width: 120px; padding: 7px 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="portal-header">
+  <div class="portal-title">🏃 体育ナビ</div>
+  <div class="portal-subtitle">スモールステップで技を身につけましょう</div>
+</header>
+
+<main style="max-width:900px;margin:0 auto;padding:16px 16px 80px;">
+
+  <div class="name-section">
+    <span style="font-weight:900;font-size:14px;">👤 名前を入れましょう</span>
+    <div class="name-field">
+      <label for="meInputPortal">じぶんの名前</label>
+      <input type="text" id="meInputPortal" placeholder="名前を入力">
+    </div>
+    <div class="name-field">
+      <label for="partnerInputPortal">ペア（見る人）の名前</label>
+      <input type="text" id="partnerInputPortal" placeholder="名前を入力">
+    </div>
+  </div>
+
+  <h2 style="font-family:var(--font-display);font-weight:900;font-size:18px;text-align:center;margin:24px 0 16px;">
+    ── 種目を選びましょう ──
+  </h2>
+
+  <div class="event-grid">
+
+    <a href="events/tetsubo.html" class="event-card">
+      <div class="event-card-top" style="background:var(--tetsubo);">
+        <span class="event-icon">🏋️</span>
+        <div>
+          <div class="event-name">鉄棒</div>
+          <div class="event-count">4つの技</div>
+        </div>
+      </div>
+      <div class="event-card-body">
+        <div class="event-desc"><ruby>逆上<rt>さかあが</rt></ruby>がり・前回り下り・足かけ上がり・<ruby>空中逆上<rt>くうちゅうさかあが</rt></ruby>がり</div>
+        <div class="skill-preview" id="tetsuboChips"></div>
+        <div class="progress-row">
+          <div class="progress-mini"><div class="progress-mini-fill" id="tetsuboProg" style="width:0%"></div></div>
+          <div class="progress-label" id="tetsuboProgLabel">0/4</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="events/mat.html" class="event-card">
+      <div class="event-card-top" style="background:var(--mat);">
+        <span class="event-icon">🤸</span>
+        <div>
+          <div class="event-name">マット</div>
+          <div class="event-count">5つの技</div>
+        </div>
+      </div>
+      <div class="event-card-body">
+        <div class="event-desc"><ruby>前転<rt>ぜんてん</rt></ruby>・<ruby>後転<rt>こうてん</rt></ruby>・<ruby>開脚前転<rt>かいきゃくぜんてん</rt></ruby>・<ruby>側転<rt>そくてん</rt></ruby>・<ruby>倒立<rt>とうりつ</rt></ruby></div>
+        <div class="skill-preview" id="matChips"></div>
+        <div class="progress-row">
+          <div class="progress-mini"><div class="progress-mini-fill" id="matProg" style="width:0%"></div></div>
+          <div class="progress-label" id="matProgLabel">0/5</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="events/tobibako.html" class="event-card">
+      <div class="event-card-top" style="background:var(--tobibako);">
+        <span class="event-icon">📦</span>
+        <div>
+          <div class="event-name"><ruby>跳び箱<rt>とびばこ</rt></ruby></div>
+          <div class="event-count">3つの技</div>
+        </div>
+      </div>
+      <div class="event-card-body">
+        <div class="event-desc"><ruby>開脚跳<rt>かいきゃくと</rt></ruby>び・<ruby>閉脚跳<rt>へいきゃくと</rt></ruby>び・<ruby>台上前転<rt>だいじょうぜんてん</rt></ruby></div>
+        <div class="skill-preview" id="tobibakoChips"></div>
+        <div class="progress-row">
+          <div class="progress-mini"><div class="progress-mini-fill" id="tobibakoProg" style="width:0%"></div></div>
+          <div class="progress-label" id="tobibakoProgLabel">0/3</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script>
+const EVENTS = {
+  tetsubo: {
+    skills: [
+      { id:"tetsubo-sakaagari",   label:"逆上がり" },
+      { id:"tetsubo-maemawari",   label:"前回り下り" },
+      { id:"tetsubo-ashikake",    label:"足かけ上がり" },
+      { id:"tetsubo-kuchuu",      label:"空中逆上がり" }
+    ],
+    chipsId: "tetsuboChips", progId: "tetsuboProg", labelId: "tetsuboProgLabel"
+  },
+  mat: {
+    skills: [
+      { id:"mat-zenten",          label:"前転" },
+      { id:"mat-kouten",          label:"後転" },
+      { id:"mat-kaikyaku",        label:"開脚前転" },
+      { id:"mat-sokuten",         label:"側転" },
+      { id:"mat-toritsu",         label:"倒立" }
+    ],
+    chipsId: "matChips", progId: "matProg", labelId: "matProgLabel"
+  },
+  tobibako: {
+    skills: [
+      { id:"tobibako-kaikyaku",   label:"開脚跳び" },
+      { id:"tobibako-heikkyaku",  label:"閉脚跳び" },
+      { id:"tobibako-daijo",      label:"台上前転" }
+    ],
+    chipsId: "tobibakoChips", progId: "tobibakoProg", labelId: "tobibakoProgLabel"
+  }
+};
+
+// 名前フォーム
+const meInput = document.getElementById("meInputPortal");
+const partnerInput = document.getElementById("partnerInputPortal");
+meInput.value = TaiikuNavi.getMe();
+partnerInput.value = TaiikuNavi.getPartner();
+meInput.addEventListener("change", () => { TaiikuNavi.setMe(meInput.value); updateAll(); });
+partnerInput.addEventListener("change", () => { TaiikuNavi.setPartner(partnerInput.value); });
+
+function updateAll() {
+  Object.values(EVENTS).forEach(ev => {
+    let doneCount = 0;
+    const wrap = document.getElementById(ev.chipsId);
+    wrap.innerHTML = ev.skills.map(s => {
+      const data = TaiikuNavi.load(s.id, { stepStatus: {}, rubricLevel: 0 });
+      const lvl = data.rubricLevel || 0;
+      if (lvl >= 3) doneCount++;
+      const cls = lvl >= 3 ? "done" : "";
+      const mark = lvl >= 3 ? "✅ " : lvl >= 1 ? "🔵 " : "";
+      return `<span class="skill-chip ${cls}">${mark}${s.label}</span>`;
+    }).join("");
+    const total = ev.skills.length;
+    const pct = Math.round(doneCount / total * 100);
+    document.getElementById(ev.progId).style.width = `${pct}%`;
+    document.getElementById(ev.labelId).textContent = `${doneCount}/${total}`;
+  });
+}
+
+updateAll();
+</script>
+
+</body>
+</html>

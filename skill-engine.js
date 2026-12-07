@@ -286,20 +286,34 @@
         <div class="section-subtitle">先生が登録した動画を見ましょう。</div>
       `;
       const wrap = el("div", "");
-      if (state.videoUrl) {
-        const embed = toEmbed(state.videoUrl);
+      const safeUrl = safeVideoUrl(state.videoUrl);
+      if (safeUrl) {
+        const embed = toEmbed(safeUrl);
         if (embed) {
-          wrap.innerHTML = `
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:3px solid var(--line);border-radius:12px;margin-bottom:8px;">
-              <iframe src="${embed}" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          `;
+          const play = document.createElement("button");
+          play.type = "button"; play.className = "btn btn-strong btn-block";
+          play.textContent = "外部のお手本動画を読み込む";
+          play.addEventListener("click", () => {
+            const frame = document.createElement("iframe");
+            frame.src = embed; frame.title = "お手本動画"; frame.referrerPolicy = "no-referrer";
+            frame.style.cssText = "width:100%;aspect-ratio:16/9;border:0";
+            frame.allowFullscreen = true; wrap.replaceChildren(frame);
+          });
+          wrap.appendChild(play);
         } else {
-          wrap.innerHTML = `<a href="${TaiikuNavi.escapeHTML(state.videoUrl)}" target="_blank" class="btn btn-strong btn-block">▶ 動画を見る（別のタブで開きます）</a>`;
+          const link = document.createElement("a");
+          link.href = safeUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer";
+          link.className = "btn btn-strong btn-block"; link.textContent = "動画を見る（別のタブ）";
+          wrap.appendChild(link);
         }
       } else {
-        wrap.innerHTML = `<div style="background:var(--muted-bg);border:2.5px dashed var(--muted);border-radius:12px;padding:20px;text-align:center;color:var(--ink-soft);font-size:13px;">まだ動画が登録されていません。<br>下の「先生用」から登録できます。</div>`;
+        wrap.textContent = state.videoUrl ? "保存された動画URLは無効です。先生と確認してください。" : "まだ動画は登録されていません。先生が登録できます。";
       }
+      const official = document.createElement("a");
+      official.href = "https://www.mext.go.jp/sports/b_menu/sports/mcatetop04/list/1398875_00003.htm";
+      official.target = "_blank"; official.rel = "noopener noreferrer"; official.referrerPolicy = "no-referrer";
+      official.textContent = "スポーツ庁の公式動画資料（別のタブ）";
+      official.style.display = "block"; official.style.marginTop = "12px"; wrap.appendChild(official);
       sec.appendChild(wrap);
 
       const teacher = el("details", "");
@@ -321,7 +335,10 @@
         const saveBtn  = document.getElementById("saveVideoBtn");
         const clearBtn = document.getElementById("clearVideoBtn");
         if (saveBtn) saveBtn.addEventListener("click", () => {
-          state.videoUrl = document.getElementById("videoUrlInput").value.trim();
+          const raw = document.getElementById("videoUrlInput").value.trim();
+          const url = safeVideoUrl(raw);
+          if (raw && !url) { TaiikuNavi.toast("https の動画URLを確認してください"); return; }
+          state.videoUrl = url || "";
           TaiikuNavi.save(skillId, state);
           render();
           TaiikuNavi.toast("📺 動画を登録しました！");
@@ -414,19 +431,18 @@
       return e;
     }
 
-    function toEmbed(url) {
+    function safeVideoUrl(raw) {
+      try { const u = new URL(raw); return u.protocol === "https:" && !u.username && !u.password ? u.href : null; } catch(e) { return null; }
+    }
+    function toEmbed(raw) {
       try {
-        const patterns = [
-          /[?&]v=([^&]+)/,
-          /youtu\.be\/([^?&]+)/,
-          /youtube\.com\/embed\/([^?&]+)/,
-          /youtube\.com\/shorts\/([^?&]+)/
-        ];
-        for (const p of patterns) {
-          const m = url.match(p);
-          if (m) return `https://www.youtube.com/embed/${m[1]}`;
+        const u = new URL(raw); let id = "";
+        if (u.hostname === "youtu.be") id = u.pathname.slice(1);
+        else if (["www.youtube.com","youtube.com","m.youtube.com","www.youtube-nocookie.com"].includes(u.hostname)) {
+          if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
+          else if (/^\/(embed|shorts)\//.test(u.pathname)) id = u.pathname.split("/")[2];
         }
-        return null;
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? "https://www.youtube-nocookie.com/embed/" + id : null;
       } catch(e) { return null; }
     }
   }

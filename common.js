@@ -84,6 +84,11 @@
       </div>
     `;
     body.insertBefore(header, body.firstChild);
+    const safety = document.createElement("aside");
+    safety.setAttribute("role","note");
+    safety.style.cssText = "margin:12px auto;padding:12px;max-width:900px;border:2px solid #985018;background:#fff4e6;color:#58300b;border-radius:8px;font-weight:700;";
+    safety.textContent = "安全のため、先生が器具・マット・補助・自分に合う技を確認してから行いましょう。一人で逆さ・回転・跳躍を試さず、体や器具をひも等で固定しないでください。痛みや不安があれば中止してください。";
+    header.after(safety);
 
     document.getElementById("meInput").addEventListener("change", e => {
       TaiikuNavi.setMe(e.target.value);
