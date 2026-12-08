@@ -159,6 +159,18 @@ globalThis.TAIKU_MOVEMENT = {
       "rights": "外部視聴のみ、転載・埋め込みなし",
       "verification": "公開タイトル・発信元確認、実再生未確認",
       "note": "旧課程の動画。現行資料・学校の指導計画と照合し、先生と視聴する。"
+    },
+    {
+      "id": "v-high-run",
+      "stage": "e56",
+      "title": "短距離走・リレー",
+      "url": "https://www.youtube.com/watch?v=MYlk4w79RJs",
+      "year": 2012,
+      "provider": "文部科学省 mextchannel",
+      "checkedAt": "2026-12-08",
+      "rights": "外部視聴のみ、転載・埋め込みなし",
+      "verification": "公式チャンネルの公開題名・発信元確認、実再生未確認",
+      "note": "旧課程の種目全体の動画。現行資料と照合して先生と視聴する。"
     }
   ],
   "cards": [
@@ -497,7 +509,7 @@ globalThis.TAIKU_MOVEMENT = {
       "question": "どの場面を改善したい？",
       "safety": "走路・ゴール後のスペース・順番を教師と確認する。痛みや体調不良時は中止。",
       "sourceId": "elem",
-      "videoId": null,
+      "videoId": "v-high-run",
       "tool": "stopwatch",
       "reviewStatus": "draft",
       "version": 1
@@ -514,7 +526,7 @@ globalThis.TAIKU_MOVEMENT = {
       "question": "受け渡しの前後を比べてみよう。",
       "safety": "走路・ゴール後のスペース・順番を教師と確認する。痛みや体調不良時は中止。",
       "sourceId": "elem",
-      "videoId": null,
+      "videoId": "v-high-run",
       "tool": "stopwatch",
       "reviewStatus": "draft",
       "version": 1

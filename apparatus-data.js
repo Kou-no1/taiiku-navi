@@ -170,6 +170,70 @@ globalThis.TAIKU_APPARATUS = {
       "embedAllowed": false,
       "reviewStatus": "metadata-checked",
       "note": "旧学習指導要領時代の領域全体の動画。現行の指導資料と照合して利用。各技の個別映像を保証しない。"
+    },
+    {
+      "id": "mid-bar",
+      "group": "bar",
+      "stage": "e34",
+      "title": "鉄棒運動",
+      "url": "https://www.youtube.com/watch?v=0pmmEpSViVk",
+      "provider": "文部科学省 mextchannel",
+      "kind": "official-external-video",
+      "checkedAt": "2026-12-08",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "rights": "外部視聴のみ・転載不可とする",
+      "embedAllowed": false,
+      "reviewStatus": "metadata-checked",
+      "note": "旧課程の種目全体の動画。現行資料と照合し、先生と視聴する。個別の技の収録は保証しない。"
+    },
+    {
+      "id": "mid-vault",
+      "group": "vault",
+      "stage": "e34",
+      "title": "跳び箱運動",
+      "url": "https://www.youtube.com/watch?v=CUCUo_GHDRY",
+      "provider": "文部科学省 mextchannel",
+      "kind": "official-external-video",
+      "checkedAt": "2026-12-08",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "rights": "外部視聴のみ・転載不可とする",
+      "embedAllowed": false,
+      "reviewStatus": "metadata-checked",
+      "note": "旧課程の種目全体の動画。現行資料と照合し、先生と視聴する。個別の技の収録は保証しない。"
+    },
+    {
+      "id": "high-mat",
+      "group": "mat",
+      "stage": "e56",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=Nk-eQdGtL-8",
+      "provider": "文部科学省 mextchannel",
+      "kind": "official-external-video",
+      "checkedAt": "2026-12-08",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "rights": "外部視聴のみ・転載不可とする",
+      "embedAllowed": false,
+      "reviewStatus": "metadata-checked",
+      "note": "旧課程の種目全体の動画。現行資料と照合し、先生と視聴する。個別の技の収録は保証しない。"
+    },
+    {
+      "id": "high-vault",
+      "group": "vault",
+      "stage": "e56",
+      "title": "跳び箱運動",
+      "url": "https://www.youtube.com/watch?v=sK-XtXytbtI",
+      "provider": "文部科学省 mextchannel",
+      "kind": "official-external-video",
+      "checkedAt": "2026-12-08",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "rights": "外部視聴のみ・転載不可とする",
+      "embedAllowed": false,
+      "reviewStatus": "metadata-checked",
+      "note": "旧課程の種目全体の動画。現行資料と照合し、先生と視聴する。個別の技の収録は保証しない。"
     }
   ],
   "cards": [
@@ -407,7 +471,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/tetsubo-maemawari.html",
       "sourceId": "mid",
       "page": null,
-      "movieId": null,
+      "movieId": "mid-bar",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -424,7 +488,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/tetsubo-sakaagari.html",
       "sourceId": "mid",
       "page": null,
-      "movieId": null,
+      "movieId": "mid-bar",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -441,7 +505,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": null,
       "sourceId": "mid",
       "page": null,
-      "movieId": null,
+      "movieId": "mid-bar",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -458,7 +522,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/tobibako-kaikyaku.html",
       "sourceId": "mid",
       "page": 2,
-      "movieId": null,
+      "movieId": "mid-vault",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -475,7 +539,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/tobibako-daijo.html",
       "sourceId": "mid",
       "page": 2,
-      "movieId": null,
+      "movieId": "mid-vault",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -492,7 +556,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": null,
       "sourceId": "mid",
       "page": 2,
-      "movieId": null,
+      "movieId": "mid-vault",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -509,7 +573,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/mat-kaikyaku.html",
       "sourceId": "high",
       "page": 1,
-      "movieId": null,
+      "movieId": "high-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -526,7 +590,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": null,
       "sourceId": "high",
       "page": 1,
-      "movieId": null,
+      "movieId": "high-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -543,7 +607,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/mat-toritsu.html",
       "sourceId": "high",
       "page": 1,
-      "movieId": null,
+      "movieId": "high-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -560,7 +624,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": null,
       "sourceId": "high",
       "page": 1,
-      "movieId": null,
+      "movieId": "high-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -628,7 +692,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/tobibako-kaikyaku.html",
       "sourceId": "high",
       "page": 2,
-      "movieId": null,
+      "movieId": "high-vault",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -645,7 +709,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/tobibako-daijo.html",
       "sourceId": "high",
       "page": 2,
-      "movieId": null,
+      "movieId": "high-vault",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -662,7 +726,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": null,
       "sourceId": "high",
       "page": 2,
-      "movieId": null,
+      "movieId": "high-vault",
       "reviewStatus": "draft",
       "version": 1
     },
