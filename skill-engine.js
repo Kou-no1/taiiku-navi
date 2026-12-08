@@ -25,7 +25,14 @@
     };
     let state = TaiikuNavi.load(skillId, DEFAULT);
 
-    render();
+    // 旧技能の詳しい動作・助言は教師と内容を確かめる資料として提示する。
+    const notice = document.createElement("section");
+    notice.className = "section";
+    const heading = document.createElement("h2"); heading.textContent = "先生といっしょに確認しよう";
+    const explanation = document.createElement("p"); explanation.textContent = "以前の技能教材です。動作・補助の内容は監修前です。先生が器具と安全を確認し、自分に合う課題を選びます。ひとりでは試さず、見学・休息も選べます。";
+    const open = document.createElement("button"); open.type = "button"; open.className = "btn btn-strong btn-block"; open.textContent = "先生と確認して教材・記録を開く";
+    notice.append(heading, explanation, open); root.replaceChildren(notice);
+    open.addEventListener("click", () => render(), {once:true});
 
     function render() {
       root.innerHTML = "";

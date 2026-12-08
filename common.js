@@ -75,11 +75,11 @@
       <div class="pair-inputs">
         <div class="pair-field">
           <span class="pair-label">じぶん</span>
-          <input type="text" class="pair-input" id="meInput" value="${TaiikuNavi.escapeHTML(TaiikuNavi.getMe())}" placeholder="名前">
+          <input type="text" class="pair-input" id="meInput" value="${TaiikuNavi.escapeHTML(TaiikuNavi.getMe())}" placeholder="ニックネーム">
         </div>
         <div class="pair-field">
           <span class="pair-label">見る人</span>
-          <input type="text" class="pair-input" id="partnerInput" value="${TaiikuNavi.escapeHTML(TaiikuNavi.getPartner())}" placeholder="ペア">
+          <input type="text" class="pair-input" id="partnerInput" value="${TaiikuNavi.escapeHTML(TaiikuNavi.getPartner())}" placeholder="ニックネーム">
         </div>
       </div>
     `;
@@ -87,7 +87,7 @@
     const safety = document.createElement("aside");
     safety.setAttribute("role","note");
     safety.style.cssText = "margin:12px auto;padding:12px;max-width:900px;border:2px solid #985018;background:#fff4e6;color:#58300b;border-radius:8px;font-weight:700;";
-    safety.textContent = "安全のため、先生が器具・マット・補助・自分に合う技を確認してから行いましょう。一人で逆さ・回転・跳躍を試さず、体や器具をひも等で固定しないでください。痛みや不安があれば中止してください。";
+    safety.textContent = "安全のため、先生が器具・マット・補助・自分に合う技を確認してから行いましょう。一人で逆さ・回転・跳躍を試さず、体や器具をひも等で固定しないでください。痛みや不安があれば中止してください。旧教材は監修前の資料です。共有端末では本名や健康情報を入力せず、記録のコピー・共有は学校のルールに従ってください。";
     header.after(safety);
 
     document.getElementById("meInput").addEventListener("change", e => {
