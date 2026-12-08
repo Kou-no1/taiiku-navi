@@ -27,6 +27,33 @@ globalThis.TAIKU_VISUALS = {
       "rightsStatus": "generated-original; check before commercial publication",
       "alt": "短距離走の開始・途中・終了を比較するための生成イラスト。実際の映像ではない。",
       "note": "指導者による姿勢・安全・教材適合性の確認前。児童向け公開不可。"
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "front-roll-sequence-v1",
+      "practiceId": "front-roll",
+      "source": "GPT Images",
+      "generatedAt": "2026-12-08",
+      "generationId": "38932fcd-c60c-4d73-9fd9-96e3771e5616",
+      "reviewStatus": "rejected",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "alt": "前転の3場面の生成イラスト。回転中の頭頸部の接触描写に懸念があるため要修正。実演の見本ではない。",
+      "note": "回転中の頭・首の接触描写に懸念があり、採用不可。指導者の安全確認と再生成が必要。児童向け公開・掲示禁止。",
+      "original": {
+        "path": "assets/visuals/originals/front-roll-v1.png",
+        "sha256": "a25b06a5cb648000e29f854a404455c82e87c988ed057004870c048857cc2a1f",
+        "bytes": 2034106,
+        "width": 2172,
+        "height": 724
+      },
+      "web": {
+        "path": "assets/visuals/drafts/front-roll-v1.webp",
+        "sha256": "1695074ff2d5b5e5a0e88c1fadc7de4a9b8dd623a5a6a475b99f45910740048a",
+        "bytes": 105632,
+        "width": 1629,
+        "height": 543
+      }
     }
   ],
   "reviewChecks": [
@@ -56,14 +83,6 @@ globalThis.TAIKU_VISUALS = {
     }
   ],
   "planned": [
-    {
-      "practiceId": "front-roll",
-      "title": "前転",
-      "status": "planned",
-      "camera": "固定した横向きカメラ",
-      "frames": "開始姿勢・回転中・終末姿勢の3静止場面",
-      "review": "見本の全身とマット、頭頸部の安全確認"
-    },
     {
       "practiceId": "back-roll",
       "title": "後転",
