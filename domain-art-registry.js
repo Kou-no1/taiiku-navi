@@ -24,7 +24,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "走路・バトン・ハードル",
       "scene": "校庭の走路と陸上用具を見渡す構図。実際の高さや距離を示す図にはしない。",
       "review": "走路と器具の位置、数値や寸法の誤認防止",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:water",
@@ -150,6 +150,44 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 459994,
         "sha256": "d59d41c36ca17029ecb41dc80b0c0fc91b266923ac30701874012d0c6b21bc17"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:track",
+      "kind": "domain-identification",
+      "title": "陸上運動",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "c2a7eba3-c5ca-4c78-8352-bc387fba9e0a"
+      },
+      "alt": "赤い陸上走路、赤と青のリレーバトン、白と青のハードルの生成イラスト。",
+      "note": "走・跳の学習領域を識別するための画像。走路やハードルの規格、バトンの置き方、安全な器具配置の見本ではない。実技の前には走路から不要な用具を除き、器具や動線を教師が確認する。",
+      "original": {
+        "path": "assets/card-art/originals/domain-track-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 3324138,
+        "sha256": "4c9041e8ae1131e701afccdcdf50127230d9763bf2abceb241995e9dbc9dbfe8"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-track-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 146176,
+        "sha256": "e4a5c004a5f1f5d88d8facbc3db071e84eb8548e8ec0c3089e09faf1368fbf65"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-track-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 684460,
+        "sha256": "2c22c8aac4ac04fe30093c82aed8c77df5ffdc48d4e2917fcb565484822735e7"
       }
     }
   ]
