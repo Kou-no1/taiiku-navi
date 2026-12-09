@@ -7,6 +7,7 @@ if(type==="apparatus")out.push({label:"動画をくらべる",href:"compare.html
 if(type==="movement"){const m=globalThis.TAIKU_MOVEMENT.cards.find(c=>c.id===key);if(m?.tool)out.push({label:"計測を開く",href:"measure.html?mode="+encodeURIComponent(m.tool)+"&activity="+encodeURIComponent(key)});out.push({label:"動画をくらべる",href:"compare.html?movement="+encodeURIComponent(key)})}
 if(type==="ball")out.push({label:"作戦ボード",href:"tactics.html?activity="+encodeURIComponent(key)},{label:"動画をくらべる",href:"compare.html?ball="+encodeURIComponent(key)});
 if(type==="more"&&card.domain==="dance")out.push({label:"リズム工房",href:"rhythm.html?activity="+encodeURIComponent(key)},{label:"動画をくらべる",href:"compare.html?more="+encodeURIComponent(key)});
+if(card.kind==="card")out.push({label:"ふり返りシート",href:"reflection.html?card="+encodeURIComponent(card.id)+(card.grades.includes(grade)?"&grade="+grade:"")+"#sheet"});
 return out}
 const labels=["準備・安全確認","見本を観察する","自分の課題を選ぶ","試す・見比べる","振り返り・片付け"];function stageLabel(e){return labels.find(l=>e.note.startsWith(l+"："))||null}
 const finite=n=>typeof n==="number"&&Number.isFinite(n);
