@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 require("../domain-art-registry.js");require("../domain-review-model.js");
-const entries=globalThis.TAIKU_DOMAIN_ART.entries,model=globalThis.TAIKU_DOMAIN_REVIEW,core=model.reviewCore(entries),checks=model.checks.map(x=>x[0]),id="domain:apparatus",date="2026-12-09T00:00:00Z";
+const entries=globalThis.TAIKU_DOMAIN_ART.entries.map(e=>e.id==="domain:health"?{...e,reviewStatus:"needs-revision"}:e),model=globalThis.TAIKU_DOMAIN_REVIEW,core=model.reviewCore(entries),checks=model.checks.map(x=>x[0]),id="domain:apparatus",date="2026-12-09T00:00:00Z";
 const source=fs.readFileSync(path.join(__dirname,"../domain-review-ui.js"),"utf8");
 function el(props={}){return {textContent:"",value:"",checked:false,disabled:false,handlers:{},addEventListener(n,f){this.handlers[n]=f},...props}}
 function card(e){const status=el(),inputs=checks.map(value=>el({value})),note=el(),buttons=["needs-review","revise","review-complete"].map(decision=>el({dataset:{decision}}));return {dataset:{id:e.id},status,inputs,note,buttons,querySelector(q){return q===".record"?status:note},querySelectorAll(q){return q==="[data-decision]"?buttons:inputs}}}

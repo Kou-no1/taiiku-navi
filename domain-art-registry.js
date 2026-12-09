@@ -69,10 +69,10 @@ globalThis.TAIKU_DOMAIN_ART = {
     {
       "id": "domain:health",
       "title": "保健",
-      "objects": "石けん・水筒・救急用品",
-      "scene": "清潔な机の上に日常の健康・安全を考える用品を配置。薬の使用方法や人体の誤った模式図は描かない。",
-      "review": "医療行為・薬品・診断を示さない",
-      "status": "needs-revision"
+      "objects": "無地の石けん容器・タオル・水筒・歯ブラシ・コップ",
+      "scene": "明るい学校の保健室の清潔な机に、日常の衛生・健康を考える用具を並べる。救急箱・標章・文字・ロゴ・薬品・医療行為を描かない。",
+      "review": "日常の衛生用品の識別、標章なし、医療行為・薬品・診断を示さない",
+      "status": "review-pending"
     }
   ],
   "entries": [
@@ -272,36 +272,36 @@ globalThis.TAIKU_DOMAIN_ART = {
       "id": "domain:health",
       "kind": "domain-identification",
       "title": "保健",
-      "reviewStatus": "needs-revision",
+      "reviewStatus": "review-pending",
       "deploymentStatus": "package-only",
       "rightsStatus": "pending",
       "source": {
         "type": "GPT Images",
-        "generatedAt": "2026-12-09",
-        "generationId": "c6acd6b7-121c-4239-b76a-0ab89c22930c"
+        "generatedAt": "2026-12-10",
+        "generationId": "cdc28d5d-07a3-4ed3-aee1-b2ae6c11b76f"
       },
-      "alt": "保健室の机に置かれたポンプ容器、タオル、水筒、救急用品と絆創膏の生成画像。救急用品に赤十字に似た標章がある要修正候補。",
-      "note": "救急用品に赤十字に似た標章があるため、現状は採用不可。標章のない原画へ差し替え、用具の意味・権利・教材適合性を確認する。薬品の種類・使い方、処置や医療の見本ではない。",
+      "alt": "明るい学校の保健室の机に置かれた無地のポンプ容器、青いタオル、水筒、歯ブラシと水の入ったコップの生成イラスト。",
+      "note": "手洗い・水分補給・口腔衛生など日常の健康を考えるための領域画像。救急箱・赤十字に似た標章を使わず再生成した候補。手洗い・歯みがきの手順、薬品の使い方や医療行為の見本ではない。用具の意味・内容・権利の確認前。",
       "original": {
-        "path": "assets/card-art/originals/domain-health-v1.png",
+        "path": "assets/card-art/originals/domain-health-v2.png",
         "width": 1536,
         "height": 1024,
-        "bytes": 2404219,
-        "sha256": "ccb3509cc4d9704f86abc9439879eca2852be6117e2858b1d38d857ceb0492fd"
+        "bytes": 2060384,
+        "sha256": "60a8df36dc45f0d66bf044df4aed20c4be9b5d1cb5a02534e24b34b8a72c6962"
       },
       "thumbnail": {
-        "path": "assets/card-art/drafts/domain-health-v1.webp",
+        "path": "assets/card-art/drafts/domain-health-v2.webp",
         "width": 768,
         "height": 512,
-        "bytes": 49284,
-        "sha256": "04ac1e39f0887fcc08abf5ad762a3f5a34203cd2ef7db7753912efb93f62004a"
+        "bytes": 49634,
+        "sha256": "4e1aa312d1b953ebb762cd1d9fa5b12ee2a9da1d4eb4ad416e30219268a8d604"
       },
       "detail": {
-        "path": "assets/card-art/drafts/domain-health-detail-v1.webp",
+        "path": "assets/card-art/drafts/domain-health-detail-v2.webp",
         "width": 1536,
         "height": 1024,
-        "bytes": 291360,
-        "sha256": "c770f44a53324b4c750e78f288461c3888e99b49c3a180d493254c2f443ad55f"
+        "bytes": 229098,
+        "sha256": "e67fcd8464c71df47061a16e3c47f99c45561c60e13532fa8ddc899bb5463a07"
       }
     },
     {
