@@ -48,7 +48,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "リズムカード・音楽再生機器・広い床",
       "scene": "動きの表現を考えられる明るい活動場所と用具。正確な拍数は画像に描かない。",
       "review": "意味のある文字や数値はHTMLで付ける",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:martial",
@@ -302,6 +302,44 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 291360,
         "sha256": "c770f44a53324b4c750e78f288461c3888e99b49c3a180d493254c2f443ad55f"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:dance",
+      "kind": "domain-identification",
+      "title": "表現・ダンス",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "1c16c431-76c5-436e-ab4c-e007d955132e"
+      },
+      "alt": "明るい体育館の木床に置かれた色鮮やかなスカーフ、リボン、小型の音楽再生機器の生成イラスト。",
+      "note": "表現・ダンスの活動を連想する用具の識別用画像。新体操の技、音楽の拍数、正しい用具配置やダンスの見本ではない。用具・動線・音量などは教師が確認する。",
+      "original": {
+        "path": "assets/card-art/originals/domain-dance-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2572217,
+        "sha256": "763359de88ea0fd97bc03bef67186cd0063164e3ba273291006616cc131afa0b"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-dance-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 80846,
+        "sha256": "9a5e077d23aeac52c1577d474b6b3167c8c9dd1ae69f65759b5f54633dfd29bb"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-dance-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 375388,
+        "sha256": "b470a232f9ff414f85ee7cb138a1ee0b59d49bd84fc0398bed45f6636c0ef5db"
       }
     }
   ]
