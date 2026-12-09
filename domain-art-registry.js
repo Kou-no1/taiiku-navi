@@ -56,7 +56,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "柔道着・帯・畳・竹刀",
       "scene": "道場の用具を静かに並べた場面。対人技・打突・投げ技は描かない。",
       "review": "用具の形状、武道を暴力として表現しない",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:theory",
@@ -340,6 +340,44 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 375388,
         "sha256": "b470a232f9ff414f85ee7cb138a1ee0b59d49bd84fc0398bed45f6636c0ef5db"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:martial",
+      "kind": "domain-identification",
+      "title": "武道",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "42c3f809-bff4-4458-bf7c-fb4629569156"
+      },
+      "alt": "畳の上に置かれた白い柔道着、黒帯、剣道の面の生成イラスト。",
+      "note": "柔道・剣道の用具を識別するための画像。柔道と剣道の活動場所、用具規格、段位、礼法、着装・技の見本ではない。実技は教師が用具・活動場所・安全を確認してから行う。",
+      "original": {
+        "path": "assets/card-art/originals/domain-martial-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2832499,
+        "sha256": "4e16bdf5fe6e02f83c0dae6c5b5a69e15c4848b85f21e8abe7a59660e82dad48"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-martial-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 89138,
+        "sha256": "88330ba7cfd93c0de10af73badab8d2d82d2e17cf1e40b59d2bcf8f866e2a067"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-martial-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 461074,
+        "sha256": "4d83cde79d0c7469ab39637aeeef399d61c7f70e299f70234fab3ff8b2e88553"
       }
     }
   ]
