@@ -64,7 +64,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "運動の計画を考えるノート・スポーツ用具",
       "scene": "机の上の用具や白紙の計画カードを俯瞰する。読めない文字や架空のグラフは入れない。",
       "review": "数値・学習内容は実データとHTMLで表示",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:health",
@@ -378,6 +378,44 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 461074,
         "sha256": "4d83cde79d0c7469ab39637aeeef399d61c7f70e299f70234fab3ff8b2e88553"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:theory",
+      "kind": "domain-identification",
+      "title": "体育理論",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "34149bde-0223-40a9-81d7-3b05e7444d89"
+      },
+      "alt": "木の机に開いた白紙のノート、鉛筆、ストップウォッチ、ホイッスル、バスケットボールを置いた生成イラスト。",
+      "note": "運動やスポーツについて観察し考える学習を連想する領域用の静物画像。競技規則、測定方法や用具規格の説明図ではない。用具の小さな文字・標章も含め、内容と権利の確認前。",
+      "original": {
+        "path": "assets/card-art/originals/domain-theory-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2577413,
+        "sha256": "e0c34430455bfcc39c7ef0080f0473a7f78d6061b7905d7ac199fc64217d9fa9"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-theory-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 78682,
+        "sha256": "4f43bafaa195a80f14d0cdd8aa613faa65dfb60beecff72b10db9700dea75e5d"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-theory-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 390576,
+        "sha256": "b5e07728399c3d0585fc3d735b2bfe980da65e5e421ecf001cd56741e901e9f6"
       }
     }
   ]
