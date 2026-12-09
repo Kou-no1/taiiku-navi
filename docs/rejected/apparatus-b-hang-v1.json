@@ -1,0 +1,40 @@
+{
+  "archivedFrom": "taiiku_art_review_package_v10.zip",
+  "reason": "足がマットに接しているためぶら下がりの識別に不十分。元の共通原本は現行ZIPにも保持し、旧切り出し画像はv10 ZIPに保存する。",
+  "source": {
+    "type": "GPT Images",
+    "generatedAt": "2026-12-08",
+    "generationId": "4d262362-aa76-41c6-9644-9757be48e080",
+    "original": {
+      "path": "assets/card-art/originals/low-apparatus-atlas-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2554391,
+      "sha256": "a8c7163d91e855c316fdb24b698bc0d4c6b0c5803315efe1b5aa266bb3e59884"
+    }
+  },
+  "entry": {
+    "id": "apparatus:b-hang",
+    "kind": "activity-identification",
+    "title": "さる",
+    "reviewStatus": "needs-revision",
+    "deploymentStatus": "package-only",
+    "rightsStatus": "pending",
+    "note": "低い鉄棒を握る場面だが足がマットについており、ぶら下がりのお手本としては不十分。",
+    "alt": "生成イラストによるさるの場面（動作の見本ではありません）",
+    "thumbnail": {
+      "path": "assets/card-art/drafts/b-hang-v1.webp",
+      "width": 506,
+      "height": 336,
+      "bytes": 39208,
+      "sha256": "08bb52a529c034536603439a7e0068dbcca18408dd4dcbc6d8e0aa3f49c55405",
+      "crop": [
+        3,
+        344,
+        509,
+        680
+      ]
+    },
+    "detail": null
+  }
+}

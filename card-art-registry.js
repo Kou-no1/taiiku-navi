@@ -89,25 +89,37 @@ globalThis.TAIKU_CARD_ART = {
       "id": "apparatus:b-hang",
       "kind": "activity-identification",
       "title": "さる",
-      "reviewStatus": "needs-revision",
+      "reviewStatus": "review-pending",
       "deploymentStatus": "package-only",
       "rightsStatus": "pending",
-      "note": "低い鉄棒を握る場面だが足がマットについており、ぶら下がりのお手本としては不十分。",
-      "alt": "生成イラストによるさるの場面（動作の見本ではありません）",
+      "note": "小学校低学年の「さる（ぶら下がる）」を識別する独立原画。旧候補の足がマットについている描写を改めた。技の手本や安全な器具配置の見本ではない。鉄棒の高さ・器具の固定・着地マット・握り方・先生の補助位置を専門監修で確認する。実際は先生が準備し安全を確認した場所で行う。内容・権利確認前。",
+      "alt": "体育館で児童が鉄棒に両手でぶら下がり、両足がマットから離れている場面。左側に先生が立つ生成イラスト。",
       "thumbnail": {
-        "path": "assets/card-art/drafts/b-hang-v1.webp",
-        "width": 506,
-        "height": 336,
-        "bytes": 39208,
-        "sha256": "08bb52a529c034536603439a7e0068dbcca18408dd4dcbc6d8e0aa3f49c55405",
-        "crop": [
-          3,
-          344,
-          509,
-          680
-        ]
+        "path": "assets/card-art/drafts/b-hang-v2.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 57168,
+        "sha256": "a5ae8434dd4781cd607ed3763b1422c57af428012dd02db5710ede7abb030e7a"
       },
-      "detail": null
+      "detail": {
+        "path": "assets/card-art/drafts/b-hang-detail-v2.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 227662,
+        "sha256": "b390166d88dca2bdf4b3146588000f3da51150e2d926f10e01e9b0ecac9861a9"
+      },
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-10",
+        "generationId": "935e90d7-6852-420d-98e1-502ec555f20d"
+      },
+      "original": {
+        "path": "assets/card-art/originals/b-hang-v2.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2083772,
+        "sha256": "250311654e7d473e807a811ad20b7e8e2b5336afb539221988f5eab4bbf43616"
+      }
     },
     {
       "id": "apparatus:b-swallow",
