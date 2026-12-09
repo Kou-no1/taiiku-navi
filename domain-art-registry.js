@@ -8,7 +8,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "なわ・フープ・コーン・やわらかいボール",
       "scene": "体育館の床に用具を整然と置いた場面。動きの種類を想像できる静物構成。",
       "review": "用具の形、周囲の安全な空間",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:apparatus",
@@ -72,7 +72,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "石けん・水筒・救急用品",
       "scene": "清潔な机の上に日常の健康・安全を考える用品を配置。薬の使用方法や人体の誤った模式図は描かない。",
       "review": "医療行為・薬品・診断を示さない",
-      "status": "planned"
+      "status": "needs-revision"
     }
   ],
   "entries": [
@@ -226,6 +226,82 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 527398,
         "sha256": "e67da807ffd8d6c37ea85a842aeba8e46952bb6b6799086042214084858dc8a4"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:body",
+      "kind": "domain-identification",
+      "title": "体つくり運動",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "56be7a96-c55e-4961-bc1c-ab7d1fef782c"
+      },
+      "alt": "体育館の床に並ぶ色とりどりのフープ、短なわ、コーン、柔らかいボールの生成イラスト。",
+      "note": "体つくり運動の用具を識別するための画像。活動場所や用具の配置・運動の見本ではありません。用具の点検や動線・安全条件は先生が確認します。",
+      "original": {
+        "path": "assets/card-art/originals/domain-body-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2596738,
+        "sha256": "ca640520d2f75d4650fa272cb0d6d13ce8aa8b08b39805d44728a77dc286d528"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-body-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 85872,
+        "sha256": "a3c5929eebbc69a9536a61aff4ca7553efb9ac777735e7e3d8f7b0b92861bcd4"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-body-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 448430,
+        "sha256": "431fb04278f6a38a80f0dd7ed84901f2f7bf5794117fd771d7f27d61290c47a4"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:health",
+      "kind": "domain-identification",
+      "title": "保健",
+      "reviewStatus": "needs-revision",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "c6acd6b7-121c-4239-b76a-0ab89c22930c"
+      },
+      "alt": "保健室の机に置かれたポンプ容器、タオル、水筒、救急用品と絆創膏の生成画像。救急用品に赤十字に似た標章がある要修正候補。",
+      "note": "救急用品に赤十字に似た標章があるため、現状は採用不可。標章のない原画へ差し替え、用具の意味・権利・教材適合性を確認する。薬品の種類・使い方、処置や医療の見本ではない。",
+      "original": {
+        "path": "assets/card-art/originals/domain-health-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2404219,
+        "sha256": "ccb3509cc4d9704f86abc9439879eca2852be6117e2858b1d38d857ceb0492fd"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-health-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 49284,
+        "sha256": "04ac1e39f0887fcc08abf5ad762a3f5a34203cd2ef7db7753912efb93f62004a"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-health-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 291360,
+        "sha256": "c770f44a53324b4c750e78f288461c3888e99b49c3a180d493254c2f443ad55f"
       }
     }
   ]
