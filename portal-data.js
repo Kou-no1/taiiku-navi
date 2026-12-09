@@ -842,7 +842,7 @@ globalThis.TAIKU_DATA = {
     "guideUrl": null,
     "icon": null,
     "releaseStatus": "draft",
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-09",
     "freeFeatures": [
       "学年・領域・技名の横断検索",
       "245教材入口・既存12技能",
@@ -850,11 +850,14 @@ globalThis.TAIKU_DATA = {
       "端末内振り返り・動画比較",
       "授業計測・作戦ボード・リズム工房",
       "授業ダッシュボード",
-      "16練習ガイド・A3教師確認用掲示カード"
+      "16練習ガイド・A3教師確認用掲示カード",
+      "学年別ナビ・任意の続き表示",
+      "45分授業ガイド4種・授業進行モード",
+      "195教材の振り返りシート・既存記録の読み取り専用表示"
     ],
     "sourceStatus": "official references linked; lesson review pending",
     "releaseCandidate": {
-      "version": "1.0.0-free-preview",
+      "version": "1.1.0-free-preview",
       "approvedScope": "free learning support and teacher tools",
       "status": "main-candidate",
       "publicationUrlVerified": false,
