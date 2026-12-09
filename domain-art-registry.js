@@ -16,7 +16,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "マット・低い跳び箱・固定された鉄棒",
       "scene": "明るい体育館で安全に設置された器具。人物を置かず、器具ごとの違いが伝わる構図。",
       "review": "固定・マット・動線。技の見本として使わない",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:track",
@@ -75,5 +75,44 @@ globalThis.TAIKU_DOMAIN_ART = {
       "status": "planned"
     }
   ],
-  "entries": []
+  "entries": [
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:apparatus",
+      "kind": "domain-identification",
+      "title": "器械運動",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "f2e42c4f-2db3-4985-934e-1b9826c4a40d"
+      },
+      "alt": "体育館に置かれた青いマット、木製の跳び箱、鉄棒の生成イラスト。器具の種類を見分けるための画像。",
+      "note": "用具の識別用。鉄棒や跳び箱の安全な設置例・技の見本ではありません。実際の固定、マット配置、踏切板・動線は教師の確認が必要。",
+      "original": {
+        "path": "assets/card-art/originals/domain-apparatus-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2321204,
+        "sha256": "895720ca8c5beedfa9887989e277ae9be1a4118bc21d96a3ba06a8314c50aad7"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-apparatus-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 69866,
+        "sha256": "ac0eb11dc9ae391868f8d97789b40a2287fb553716bb2c7d18abea030e16d060"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-apparatus-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 372230,
+        "sha256": "cf72d7c6daac1fed785d3a71683a0fa53d2a5217893eb4d7fa6ee8bb20d4c258"
+      }
+    }
+  ]
 };
