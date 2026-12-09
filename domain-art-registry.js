@@ -40,7 +40,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "サッカーボール・バスケットボール・バレーボール",
       "scene": "コートの用具を見比べられる静物。ルールの正確な図は別途コードで表示する。",
       "review": "ボールの種類と形、特定競技への偏り",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:dance",
@@ -112,6 +112,44 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 372230,
         "sha256": "cf72d7c6daac1fed785d3a71683a0fa53d2a5217893eb4d7fa6ee8bb20d4c258"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:ball",
+      "kind": "domain-identification",
+      "title": "ボール運動・球技",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "0dec2a05-8a93-4bae-9e8e-8d89e0b9271f"
+      },
+      "alt": "体育館の床に並ぶサッカーボール、バスケットボール、バレーボールの生成イラスト。",
+      "note": "ボールの種類を見分けるための領域画像。実物の大きさ、競技規格、正しい使い方を示す比較図ではない。用具と権利の確認前。",
+      "original": {
+        "path": "assets/card-art/originals/domain-ball-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2688080,
+        "sha256": "1beb241e119c721a1494ab65697bdde306fbec7e279ca58f32f1b02ee56c37fd"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-ball-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 85050,
+        "sha256": "a254827e25da0efc6aef38b357f317456b45d77e94d47e474924c5b012450d4f"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-ball-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 459994,
+        "sha256": "d59d41c36ca17029ecb41dc80b0c0fc91b266923ac30701874012d0c6b21bc17"
       }
     }
   ]
