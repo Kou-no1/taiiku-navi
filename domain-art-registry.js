@@ -32,7 +32,7 @@ globalThis.TAIKU_DOMAIN_ART = {
       "objects": "プール・ビート板・ゴーグル",
       "scene": "水面とプールサイドの用具。泳ぐ子どもや飛び込み場面を描かない。",
       "review": "水辺の安全、監視なしの実技を連想させない",
-      "status": "planned"
+      "status": "review-pending"
     },
     {
       "id": "domain:ball",
@@ -188,6 +188,44 @@ globalThis.TAIKU_DOMAIN_ART = {
         "height": 1024,
         "bytes": 684460,
         "sha256": "2c22c8aac4ac04fe30093c82aed8c77df5ffdc48d4e2917fcb565484822735e7"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "appId": "taiiku-navi",
+      "id": "domain:water",
+      "kind": "domain-identification",
+      "title": "水泳",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-09",
+        "generationId": "5e700eca-6fbe-4e3b-bc1e-6e3989dc605a"
+      },
+      "alt": "屋外プールの青い水面と、プールサイドに置かれた黄色いビート板と青いゴーグルの生成イラスト。",
+      "note": "水泳・用具の識別用。施設の安全な配置・飛び込み・泳法の見本ではない。活動は教師・監視者が安全を確認した施設で行う。",
+      "original": {
+        "path": "assets/card-art/originals/domain-water-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2719239,
+        "sha256": "c775ff765661881c62a6e7d75fe654a6eadffae90e7d60fbd672bf7ab045d3eb"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/domain-water-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 119884,
+        "sha256": "7cba5d3c2467aa1fed3cf217fbac8f4c92da40aa9d9f7f097c5785eb7df10ba0"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/domain-water-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 527398,
+        "sha256": "e67da807ffd8d6c37ea85a842aeba8e46952bb6b6799086042214084858dc8a4"
       }
     }
   ]
