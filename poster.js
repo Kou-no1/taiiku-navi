@@ -20,7 +20,7 @@ function renderSheets(){const w=$("posters");w.replaceChildren();if(!state.ids.l
 if(state.illustrated&&p.visual){const fig=add(s,"figure","poster-figure");const img=add(fig,"img","poster-image");img.alt=p.visual.alt;img.width=p.visual.width;img.height=p.visual.height;fig.hidden=true;img.addEventListener("load",()=>{fig.hidden=false});img.addEventListener("error",()=>fig.remove());img.src=p.visual.path;add(fig,"figcaption","poster-caption",p.visual.caption)}
 add(s,"h3","poster-section",p.kind==="practice"?"01 どこを見る？":"01 見る・考える・学ぶ");const phases=add(s,"div","poster-grid");p.observe.forEach((row,i)=>cell(phases,row,i));
 if(p.tasks.length){add(s,"h3","poster-section","02 困っていることから課題を選ぶ");const tasks=add(s,"div","poster-grid");p.tasks.forEach((row,i)=>cell(tasks,row,i))}
-else{add(s,"h3","poster-section","02 自分の課題を選ぶ");add(s,"p","poster-question",p.question)}
+else{add(s,"h3","poster-section","02 今日のめあて");add(s,"p","poster-question","先生と、今日確かめたいことや学習の方法を一つ選ぼう。")}
 add(s,"h3","poster-section",p.kind==="practice"?"03 振り返り":"03 気づいたこと");const notes=add(s,"div","poster-notes");add(notes,"div","","見つけたこと：");add(notes,"div","","次に確かめたいこと：");add(s,"p","poster-safety",p.safety);const foot=add(s,"div","poster-footer");add(foot,"span","","教師確認用 / "+id+" / "+p.imageStatus+" / "+(i+1)+"/"+state.ids.length);const a=add(foot,"a","no-print","対応する教材を開く →");a.href=p.href;
 if(p.kind==="practice"){const b=add(foot,"a","no-print","学習カード →");b.href=p.cardHref}
 }}
