@@ -36,7 +36,7 @@ case "check":if(typeof a.checked!=="boolean"||!items(s).some(x=>x.id===a.id))thr
 case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("次の行動が不正です");return {...s,next:a.value};
 case "reset":return initial(s.card);default:throw Error("操作が不正です")}}
 function view(s){if(!valid(s))throw Error("水泳の観察状態が不正です");const t=cfg(s.card),c=card(s.card),compare=t.kind==="compare",a=compare?get(s.first):null,b=compare?get(s.second):null;
-const rows=compare?AXES.map(x=>({id:x.id,label:x.label,first:a[x.id],second:b[x.id],same:x.id==="observe"?null:a[x.id]===b[x.id]})):[];
+const rows=compare?AXES.map(x=>({id:x.id,label:x.label,first:a[x.id],second:b[x.id],same:x.id==="observe"?null:x.id==="legs"?((["breast","fly"].includes(a.id))===(["breast","fly"].includes(b.id))):a[x.id]===b[x.id]})):[];
 return {kind:t.kind,title:c.title,focus:compare?a.observe:t.focus,question:compare?a.question:c.question,options:compare?t.ids.map(id=>({id,name:get(id).name})):[],first:a?.name||null,second:b?.name||null,rows,selectedRow:rows.find(x=>x.id===s.axis)||null,axes:AXES.map(x=>({...x})),checks:items(s).map(x=>({...x,checked:s.checked.includes(x.id)})),nextOptions:NEXT.map(x=>({...x})),next:NEXT.find(x=>x.id===s.next)?.label||null,safety:c.safety,notice:"泳法の基本的な特徴を資料から比較するための教材です。実技の手順・呼吸のタイミング・泳力・安全性を判定するものではありません。水中の活動は先生・監視者の指示に従い、見学や休む選択を尊重します。記録は画面内だけです。"}}
 globalThis.TAIKU_WATER_STUDY={targets,has:id=>!!cfg(id),initial,valid,transition,view};
 })();
