@@ -1,0 +1,31 @@
+(()=>{"use strict";
+const SPEC={
+  "front-roll": "旧候補の頭頸部の接触描写は不採用。回転中の正確な接触点は専門指導者が資料で確認。誤認を避けられない中間場面は制作保留とする。",
+  "back-roll": "頭・首・手・マットの位置と接触を専門指導者が確認。正確に描けない回転場面を採用しない。",
+  "cartwheel": "全身と手足の接地点、マット、周囲、補助を同じ視点で確認。空中姿勢を競技選手の誇張表現にしない。",
+  "assist-bar": "低い固定鉄棒と年齢相応の児童、補助器具の関係を比較できる横からの構図。身体と鉄棒を固定する描写は禁止。",
+  "reverse-bar": "立位児童の体格との比較ができる低い固定鉄棒。全身・バー・地面・補助の位置を明確にし、高鉄棒にしない。",
+  "open-vault": "児童と跳び箱、踏み切り板、着地マットの相対寸法を確認。手足の位置、着手や着地の描写は専門監修が必要。",
+  "roll-vault": "児童と台・マットの縮尺、頭頸部の接触描写を確認。不明な回転場面は採用しない。",
+  "balance-mat": "支持する場所と床、補助者の位置を確認。単独での逆さ姿勢や高難度の完成技を強調しない。",
+  "sprint": "校庭の同じ走路、同じ年齢相応の走者、側面の同じ高さの視点。合図前後・途中・ゴール後の違いを分け、減速場所も描く。",
+  "relay": "渡す人と受ける人の二人を同じ人物として維持。一本のバトン、手と用具の接触、待機と走路から離れる位置を確認。",
+  "hurdle": "学校用の低い器具と児童の縮尺、走路、器具の向きと前後の動き。大人用競技ハードルや極端な跳躍にしない。",
+  "long-jump": "助走路、踏み切り場所、砂場の関係と全身を同じ側面視点で示す。踏み切りと着地の場面を混同しない。",
+  "high-jump": "学校用の器具、助走場所と着地設備を同じ尺度で示す。高難度の技法や着地の手順を独習させる描写にしない。",
+  "time-run": "同じ校庭の周回路、開始・途中・終了の活動と休息を描く。過度な疲労や順位競争を美化しない。",
+  "short-rope": "左右の持ち手から一本のなわが連続してつながる。全身・両足・地面・なわを見せ、空中の高さを誇張しない。",
+  "long-rope": "回し手二人、一本の長なわ、活動する児童一人、活動範囲の外の待機者を同じ視点で確認。入口・出口の空間を隠さない。"
+};
+
+const P=globalThis.TAIKU_PRACTICE,D=globalThis.TAIKU_DATA,A=globalThis.TAIKU_APPARATUS,M=globalThis.TAIKU_MOVEMENT,R=globalThis.TAIKU_SEQUENCE_REVIEW;
+const sources={apparatus:A,movement:M},find=id=>P.profiles.find(p=>p.id===id);
+function brief(id){const p=find(id);if(!p||!Object.hasOwn(SPEC,id))return null;const c=sources[p.type].cards.find(c=>c.id===p.cardId),stage=D.stages.find(s=>s.id===c.stage),grades=[...stage.grades],status=R.overview().find(v=>v.id===id).status;
+const age={min:Math.min(...grades)+5,max:Math.max(...grades)+6,note:"通常の学年進行の年齢の目安。個人差を尊重し、固定の身長・体重・頭身は指定しない。"};
+const scenes=p.phases.map((v,i)=>({index:i+1,label:v.label,observation:v.text,prompt:"同じ児童、同じ学校用具、自然な身体比率と同じ遠近・視点。観察対象："+v.text+"。全身・足元と周囲の環境が見える。文字、ロゴ、矢印、数値を画像に焼き付けない。"}));
+return {schemaVersion:1,appId:"taiiku-navi",purpose:"sequence-art-production-brief",reviewOnly:true,releaseAuthorized:false,practiceId:id,cardId:p.type+":"+p.cardId,title:p.title,grades,gradeLabel:stage.short,age,status,priority:status==="revision"?"要修正の再制作":status==="candidate"?"既存候補を監修":p.type==="movement"?"原画制作候補":"専門監修に合わせて制作",composition:"対象学年"+stage.short+"（約"+age.min+"〜"+age.max+"歳）。学校体育の自然な年齢相応の体格で描写。幼児化や成人選手の縮小コピーを避ける。3場面を同じ視点・尺度・人物・用具で比較できる横長の生成原画候補。画像全体は3場面を左から順に並べ、各場面を独立して確認できるようにする。画面UI、教材全体のポスター、説明文字は含めない。"+p.storyboard.camera+"。"+SPEC[id],scenes,review:p.storyboard.review+"。"+SPEC[id],criteria:R.checks(),outputs:["無加工の生成原本PNG","原本から作成したWebP軽量版","生成ID・実寸・ハッシュ・状態を含む台帳記録"],notice:"制作指示であり、実技の手順・フォームや安全を保証するものではない。専門指導者の監修・権利確認前は児童向け公開・掲示不可。誤りや曖昧さがあれば採用しない。"}
+}
+function list({status="all",grade=0}={}){if(!["all","candidate","revision","planned","released"].includes(status)||!Number.isInteger(grade)||grade<0||grade>9)return [];return P.profiles.map(p=>brief(p.id)).filter(b=>b&&(status==="all"||b.status===status)&&(grade===0||b.grades.includes(grade)))}
+function bundle(ids){if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!brief(id)))throw Error("制作対象が不正です");return {schemaVersion:1,appId:"taiiku-navi",purpose:"sequence-art-production-briefs",reviewOnly:true,releaseAuthorized:false,items:ids.map(brief)}}
+globalThis.TAIKU_SEQUENCE_PRODUCTION={brief,list,bundle};
+})();

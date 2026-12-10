@@ -1,0 +1,13 @@
+(()=>{"use strict";
+const M=globalThis.TAIKU_SEQUENCE_PRODUCTION,$=id=>document.getElementById(id);let status="all",grade=0,current=null;
+function add(p,t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;p.append(e);return e}
+function btn(p,label,fn){const b=add(p,"button","",label);b.type="button";b.addEventListener("click",fn);return b}
+function group(root,rows,fn){return rows.map(([id,label])=>[id,btn(root,label,()=>fn(id))])}
+function press(rows,v){for(const [id,b] of rows)b.setAttribute("aria-pressed",String(id===v))}
+function exportIds(ids){try{const data=M.bundle(ids),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=ids.length===1?"taiiku-"+ids[0]+"-sequence-brief.json":"taiiku-sequence-production-briefs.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$("prodMessage").textContent=ids.length+"件の制作指示を出力。監修・公開承認は行いません。"}catch(e){$("prodMessage").textContent=e.message}}
+const states=group($("prodStatus"),[["all","すべて"],["revision","要修正"],["candidate","監修待ち"],["planned","未制作"],["released","公開条件"]],v=>{status=v;render()});
+const grades=group($("prodGrades"),[[0,"全学年"],...Array.from({length:9},(_,i)=>[i+1,i<6?"小"+(i+1):"中"+(i-5)])],v=>{grade=v;render()});
+function open(id){const b=M.brief(id);if(!b)return;current=id;$("prodTitle").textContent=b.title+"｜"+b.gradeLabel;$("prodText").textContent=b.composition+"\n\n"+b.scenes.map(s=>s.index+"｜"+s.label+"\n"+s.prompt).join("\n\n")+"\n\n監修："+b.review+"\n\n"+b.notice;$("prodDetail").hidden=false;$("prodDetail").focus({preventScroll:true});$("prodDetail").scrollIntoView({block:"start"})}
+function render(){press(states,status);press(grades,grade);const rows=M.list({status,grade}),root=$("prodCards");root.replaceChildren();$("prodCount").textContent=rows.length+"技能の制作指示";$("prodExportAll").disabled=!rows.length;if(current&&!rows.some(b=>b.practiceId===current)){current=null;$("prodDetail").hidden=true}for(const b of rows){const a=add(root,"article","hub-result");add(a,"p","small",b.gradeLabel+"｜"+b.priority);add(a,"h3","",b.title);add(a,"p","small",b.scenes.map(s=>s.label).join(" → "));btn(a,"制作指示を確認",()=>open(b.practiceId));btn(a,"JSONを保存",()=>exportIds([b.practiceId]))}if(!rows.length)add(root,"p","muted","該当する技能はありません。")}
+$("prodExportAll").addEventListener("click",()=>exportIds(M.list({status,grade}).map(b=>b.practiceId)));$("prodExportOne").addEventListener("click",()=>{if(current)exportIds([current])});$("prodClose").addEventListener("click",()=>{current=null;$("prodDetail").hidden=true});render();
+})();
