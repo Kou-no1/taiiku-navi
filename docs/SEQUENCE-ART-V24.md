@@ -6,3 +6,5 @@
 日本陸上競技連盟 指導の手引き用語集p.102 https://www.jaaf.or.jp/files/upload/202003/jhs-008.pdf#page=2
 本文p.26 https://www.pref.shimane.lg.jp/education/kyoiku/taiiku/sport/index.data/rikujou.pdf#page=26
 2026-12-10に本文と図を確認。画像の公開・掲示は行わない。既存データ・main・公開ゲート不変。
+
+方式別の比較教材：小3・4、小5・6、中1・2の既存リレー関連3カードに、上から渡す・押し渡す・下から渡すの切替、手の向きの確認問題、2資料へのリンクを追加。新規の手の拡大原画、専門監修、実ブラウザ検証は未実施。記録は保持せず、未監修画像は表示しない。

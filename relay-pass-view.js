@@ -1,0 +1,12 @@
+(()=>{"use strict";const M=globalThis.TAIKU_RELAY_PASS;
+function add(p,t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;p.append(e);return e}
+function btn(p,label,fn){const e=add(p,"button","",label);e.type="button";e.addEventListener("click",fn);return e}
+function group(p,label){const e=add(p,"div","track-study-buttons no-print");e.setAttribute("role","group");e.setAttribute("aria-label",label);return e}
+function mount(parent,card){let state=M.initial(card);const root=add(parent,"section","track-study relay-pass");root.setAttribute("aria-label","バトンパスの手の向き");add(root,"p","eyebrow","BATON / HAND");add(root,"h4","","バトンパス｜手の向きと渡す方向");add(root,"p","small","方式を変えると、手のひらの向きも変わります。");
+const bar=group(root,"受け渡し方式"),methods=M.methods().map(m=>[m.id,btn(bar,m.name,()=>change({type:"method",value:m.id}))]);const title=add(root,"h5"),diagram=add(root,"div","relay-direction"),palm=add(diagram,"div"),dir=add(diagram,"div");add(palm,"span","","受け手の手のひら");const pv=add(palm,"strong");add(dir,"span","","バトンの移動方向");const dv=add(dir,"strong");const hint=add(root,"p","track-study-focus");
+add(root,"p","track-study-question","この方式で手のひらをどちらへ向ける？");const answers=group(root,"手の向きを選ぶ"),ab=M.view(state).options.map(v=>[v,btn(answers,v,()=>change({type:"answer",value:v}))]);const feedback=add(root,"p","track-study-feedback");feedback.setAttribute("role","status");add(root,"h5","","先生と確かめること");const ul=add(root,"ul");for(const c of M.view(state).checks)add(ul,"li","",c);
+const refs=add(root,"div","stack");for(const s of M.view(state).sources){const a=add(refs,"a","",s.title);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer"}add(root,"p","safety small",M.view(state).notice);
+function change(a){state=M.transition(state,a);render()}
+function render(){const v=M.view(state);for(const [id,b] of methods)b.setAttribute("aria-pressed",String(id===state.method));for(const [id,b] of ab)b.setAttribute("aria-pressed",String(id===state.answer));title.textContent=v.method.name;pv.textContent=v.method.palm;dv.textContent=v.method.direction;hint.textContent=v.method.hint;feedback.textContent=v.feedback?(v.feedback.match?"確認できたね。":"方式と手の向きをもう一度比べよう。")+v.feedback.text:"方式ごとの手の向きを確かめよう。"}render();return root}
+globalThis.TAIKU_RELAY_PASS_VIEW={mount};
+})();
