@@ -89,10 +89,10 @@ globalThis.TAIKU_CARD_ART = {
       "id": "apparatus:b-hang",
       "kind": "activity-identification",
       "title": "さる",
-      "reviewStatus": "review-pending",
+      "reviewStatus": "needs-revision",
       "deploymentStatus": "package-only",
       "rightsStatus": "pending",
-      "note": "小学校低学年の「さる（ぶら下がる）」を識別する独立原画。旧候補の足がマットについている描写を改めた。技の手本や安全な器具配置の見本ではない。鉄棒の高さ・器具の固定・着地マット・握り方・先生の補助位置を専門監修で確認する。実際は先生が準備し安全を確認した場所で行う。内容・権利確認前。",
+      "note": "要再生成・採用不可。児童が脚を伸ばしてぶら下がる高い鉄棒になっており、小1・2の低鉄棒遊びの導入画像には不適切。児童が立った状態で胸〜肩程度を目安に自分で手が届く低い鉄棒と、両ひざを曲げて足を少し浮かせる場面を、側面から見える構図で再生成する。高さは一律の安全基準ではない。教師が児童・器具・着地場所に合わせて安全を確認する。技や補助・器具設置の見本ではない。内容・権利未確認。",
       "alt": "体育館で児童が鉄棒に両手でぶら下がり、両足がマットから離れている場面。左側に先生が立つ生成イラスト。",
       "thumbnail": {
         "path": "assets/card-art/drafts/b-hang-v2.webp",
