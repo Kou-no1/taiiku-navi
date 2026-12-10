@@ -190,10 +190,279 @@ const TOPICS={
         "tip": "回転を中止し先生に伝える。ゆりかごなど先生が選んだ課題や見学に戻る。"
       }
     ]
-  }
+  },
+"back":{
+  "title": "後転｜丸まりと両手の支え",
+  "goal": "後ろへ転がる動きと、両手でマットを押す場面をつなげて観察する。",
+  "question": "後転の起き上がりに向かう場面では、何を観察する？",
+  "correct": "hands",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.80）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=84"
+    },
+    {
+      "title": "スポーツ庁 小3・4 器械運動（動画・連続図の資料）",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "体を丸める",
+      "diagram": "sequence",
+      "phases": [
+        "体を丸める",
+        "後ろへ転がる",
+        "両手で押す・起き上がる"
+      ],
+      "active": 0,
+      "explain": "尻から背中へ動きがつながる場面に注目。頭や首に荷重する練習ではない。"
+    },
+    {
+      "id": "phase1",
+      "label": "後ろへ転がる",
+      "diagram": "sequence",
+      "phases": [
+        "体を丸める",
+        "後ろへ転がる",
+        "両手で押す・起き上がる"
+      ],
+      "active": 1,
+      "explain": "回転中の体の丸まりと、手がマットに触れる前後を先生の見本で比べる。"
+    },
+    {
+      "id": "phase2",
+      "label": "両手で押す・起き上がる",
+      "diagram": "sequence",
+      "phases": [
+        "体を丸める",
+        "後ろへ転がる",
+        "両手で押す・起き上がる"
+      ],
+      "active": 2,
+      "explain": "両手でマットを押す動きと起き上がりとのつながりを観察する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "head",
+      "label": "頭だけで支えること"
+    },
+    {
+      "id": "hands",
+      "label": "両手で押す動きと起き上がり"
+    },
+    {
+      "id": "speed",
+      "label": "速く回ることだけ"
+    }
+  ],
+  "feedback": "資料では体を丸めて後方へ回転し、両手で押して起き上がる動きが示されている。頭や首への荷重を目標にせず、先生が適切な練習を選ぶ。",
+  "issues": [
+    {
+      "label": "手を使う場面が分からない",
+      "tip": "先生の見本を止めて手の位置と接地前後を比べる。"
+    },
+    {
+      "label": "回転がこわい・首が気になる",
+      "tip": "活動を止め、先生に伝えてゆりかごなどの前段階や見学を選ぶ。"
+    }
+  ]
+},
+"side":{
+  "title": "側方倒立回転｜手足の順番",
+  "goal": "横へ移動する中で片手ずつ着き、片足ずつ着地する関係を観察する。",
+  "question": "通常の側方倒立回転の着手・着地を順に見ると？",
+  "correct": "order",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.80）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=84"
+    },
+    {
+      "title": "スポーツ庁 小3・4 器械運動（動画・連続図の資料）",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "最初の手",
+      "diagram": "sequence",
+      "phases": [
+        "最初の手",
+        "次の手",
+        "最初の足",
+        "次の足"
+      ],
+      "active": 0,
+      "explain": "最初にマットに着く手と進行方向を観察する。左右のどちらから始めるかは一律に決めない。"
+    },
+    {
+      "id": "phase1",
+      "label": "次の手",
+      "diagram": "sequence",
+      "phases": [
+        "最初の手",
+        "次の手",
+        "最初の足",
+        "次の足"
+      ],
+      "active": 1,
+      "explain": "続いて着く手と、体が通過する場所を観察する。"
+    },
+    {
+      "id": "phase2",
+      "label": "最初の足",
+      "diagram": "sequence",
+      "phases": [
+        "最初の手",
+        "次の手",
+        "最初の足",
+        "次の足"
+      ],
+      "active": 2,
+      "explain": "最初に着地する足を見つけ、手の支持から足への変化を考える。"
+    },
+    {
+      "id": "phase3",
+      "label": "次の足",
+      "diagram": "sequence",
+      "phases": [
+        "最初の手",
+        "次の手",
+        "最初の足",
+        "次の足"
+      ],
+      "active": 3,
+      "explain": "次の足が着く場面と、起き上がった姿勢を見比べる。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "feet",
+      "label": "足・足・手・手"
+    },
+    {
+      "id": "both",
+      "label": "両手も両足も同時"
+    },
+    {
+      "id": "order",
+      "label": "手・手・足・足"
+    }
+  ],
+  "feedback": "基本の側方倒立回転では、片手ずつの着手と片足ずつの着地に注目する。接地点の間隔・実際に手を離す時刻・足の高さをこの表示から決めない。",
+  "issues": [
+    {
+      "label": "手足の順番が分からない",
+      "tip": "動作の見本を止め、最初の手と次の手、着地の足を言葉で確認する。"
+    },
+    {
+      "label": "腕で支えるのが不安",
+      "tip": "無理に逆さにならず、先生が選ぶ支持遊びや観察へ戻る。"
+    }
+  ]
+},
+"rollvault":{
+  "title": "台上前転｜着手・腰・回転",
+  "goal": "着手時の腰の位置と、前方への回転から着地へのつながりを見る。",
+  "question": "開脚跳びと台上前転の違いに注目すると？",
+  "correct": "roll",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.85）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=89"
+    },
+    {
+      "title": "スポーツ庁 小3・4 器械運動（動画・連続図の資料）",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "踏み切り",
+      "diagram": "sequence",
+      "phases": [
+        "踏み切り",
+        "着手・腰の位置",
+        "前方への回転",
+        "着地"
+      ],
+      "active": 0,
+      "explain": "助走から踏み切る場面を資料で観察する。"
+    },
+    {
+      "id": "phase1",
+      "label": "着手・腰の位置",
+      "diagram": "sequence",
+      "phases": [
+        "踏み切り",
+        "着手・腰の位置",
+        "前方への回転",
+        "着地"
+      ],
+      "active": 1,
+      "explain": "着手する場面で腰が高くなる関係に注目する。頭や首を支点にするよう指示する図ではない。"
+    },
+    {
+      "id": "phase2",
+      "label": "前方への回転",
+      "diagram": "sequence",
+      "phases": [
+        "踏み切り",
+        "着手・腰の位置",
+        "前方への回転",
+        "着地"
+      ],
+      "active": 2,
+      "explain": "台上で前方へ回転する動きが開脚跳びとは異なる。先生が選ぶ場と補助で学ぶ。"
+    },
+    {
+      "id": "phase3",
+      "label": "着地",
+      "diagram": "sequence",
+      "phases": [
+        "踏み切り",
+        "着手・腰の位置",
+        "前方への回転",
+        "着地"
+      ],
+      "active": 3,
+      "explain": "着地場所と前の人が離れたことを確認し、先生と活動後の動線を考える。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "same",
+      "label": "どちらも全く同じ動き"
+    },
+    {
+      "id": "roll",
+      "label": "台上で前方へ回転する動き"
+    },
+    {
+      "id": "height",
+      "label": "跳び箱の高さだけ"
+    }
+  ],
+  "feedback": "台上前転では着手時の腰の位置と台上での前方回転、着地をつなげて観察する。難しい場合は先生が選ぶマット上の課題などに戻る。",
+  "issues": [
+    {
+      "label": "台の上で回るのがこわい",
+      "tip": "高さを上げず、先生とマット上の前転や見学など自分に合う課題を選ぶ。"
+    },
+    {
+      "label": "回転の途中で止まる",
+      "tip": "強い勢いで解決しようとせず、先生と着手や体の丸まりの場面を観察し、課題を見直す。"
+    }
+  ]
+}
 };
 
-const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
+const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"],"m-back":["back"],"m-side":["side"],"v-roll":["rollvault"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
 function allowed(card){return Object.hasOwn(TARGETS,card)&&D.cards.some(c=>c.id===card)?[...TARGETS[card]]:[]}
 function initial(card,topic){const ids=allowed(card);if(!ids.length)throw Error("対象外の教材です");const t=ids.includes(topic)?topic:ids[0];return {card,topic:t,example:TOPICS[t].examples[0].id,answer:null,issue:null,next:null}}
 function valid(s){if(!s||!allowed(s.card).includes(s.topic))return false;const t=TOPICS[s.topic];return t.examples.some(x=>x.id===s.example)&&(s.answer===null||t.answers.some(x=>x.id===s.answer))&&(s.issue===null||Number.isInteger(s.issue)&&s.issue>=0&&s.issue<t.issues.length)&&(s.next===null||NEXT.some(x=>x.id===s.next))}
