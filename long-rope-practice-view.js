@@ -1,0 +1,17 @@
+(()=>{"use strict";const M=globalThis.TAIKU_LONG_ROPE_PRACTICE;
+function add(p,t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;p.append(e);return e}
+function button(p,label,fn){const b=add(p,"button","",label);b.type="button";b.addEventListener("click",fn);return b}
+function mount(parent,onPhase){let state=M.initial();const root=add(parent,"section","rope-practice");root.setAttribute("aria-label","長なわの段階練習とふり返り");add(root,"p","eyebrow","TRY / REFLECT");add(root,"h4","","自分に合う練習を選ぼう");add(root,"p","small","順番は目安。先生と相談して、どの課題からでも選べます。記録はこの画面を閉じると消えます。");
+const stages=add(root,"div","rope-practice-stages no-print");stages.setAttribute("role","group");stages.setAttribute("aria-label","練習課題");
+const levelButtons=M.levels().map((l,i)=>{const b=button(stages,"",()=>change({type:"level",value:l.id}));add(b,"span","rope-step-number",String(i+1));add(b,"strong","",l.title);return [l.id,b]});
+const lesson=add(root,"div","rope-practice-summary");const lessonTitle=add(lesson,"strong"),lessonText=add(lesson,"p");button(lesson,"観察ボードでこの場面を見る",()=>onPhase?.(M.view(state).level.phase)).className="no-print";
+add(root,"h5","","今日の役割");const roleBar=add(root,"div","long-rope-buttons no-print");roleBar.setAttribute("role","group");roleBar.setAttribute("aria-label","今日の役割");
+const roleButtons=M.roles().map(r=>[r.id,button(roleBar,r.title,()=>change({type:"role",value:r.id}))]);const roleTitle=add(root,"strong"),roleFocus=add(root,"p","small");
+const checkArea=add(root,"fieldset","rope-practice-checks");add(checkArea,"legend","","気づいたこと・確認したこと");const checks=add(checkArea,"div");
+add(root,"h5","","次にどうする？");const nextBar=add(root,"div","long-rope-buttons no-print");nextBar.setAttribute("role","group");nextBar.setAttribute("aria-label","次の行動");const nextButtons=M.nextOptions().map(n=>[n.id,button(nextBar,n.label,()=>change({type:"next",value:n.id}))]);const nextText=add(root,"p","rope-next-text");const status=add(root,"p","small");status.setAttribute("role","status");const notice=add(root,"p","safety small");const foot=add(root,"div","long-rope-buttons no-print");button(foot,"記録をリセット",()=>{if((state.checked.length||state.next!==null)&&!window.confirm("今の確認記録を消しますか？"))return;change({type:"reset"})});
+function change(a){state=M.transition(state,a);render(a.type!=="check"&&a.type!=="next")}
+function render(rebuild=true){const v=M.view(state);for(const [id,b] of levelButtons)b.setAttribute("aria-pressed",String(id===state.level));for(const [id,b] of roleButtons)b.setAttribute("aria-pressed",String(id===state.role));for(const [id,b] of nextButtons)b.setAttribute("aria-pressed",String(id===state.next));lessonTitle.textContent=v.level.title;lessonText.textContent=v.level.summary;roleTitle.textContent=v.role.title;roleFocus.textContent=v.role.focus;
+if(rebuild){checks.replaceChildren();for(const c of v.items){const label=add(checks,"label","rope-check");const box=add(label,"input");box.type="checkbox";box.checked=c.checked;box.addEventListener("change",()=>change({type:"check",id:c.id,checked:box.checked}));add(label,"span","",c.text)}}nextText.textContent=v.next?"次の行動："+v.next.label:"次の行動：まだ選んでいません";status.textContent="確認記録 "+state.checked.length+"件（達成度の点数ではありません）";notice.textContent=v.notice}
+render();return root}
+globalThis.TAIKU_LONG_ROPE_PRACTICE_VIEW={mount};
+})();
