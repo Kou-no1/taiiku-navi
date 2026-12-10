@@ -81,6 +81,33 @@ globalThis.TAIKU_VISUALS = {
         "width": 1629,
         "height": 543
       }
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "relay-sequence-v1",
+      "practiceId": "relay",
+      "source": "GPT Images",
+      "generatedAt": "2026-12-10",
+      "generationId": "fe94d376-9780-4c93-a6eb-b83f2fa1d7fc",
+      "reviewStatus": "rejected",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "alt": "校庭で赤帽子の渡し手と白帽子の受け手が、接近・バトン受け渡し・受け渡し後に移動する3場面の写真調生成イラスト。中央場面で渡し手の足が画面端に切れている。要修正のため採用不可。",
+      "note": "要再生成。中央場面で渡し手の後足が画面外に切れており、全身・足元を比較できない。左場面も足元の余白が少ない。赤白の帽子は別チームに見える可能性があるため、次案では同じ色にそろえ、髪型等で役割を識別する。教師が受け渡しの位置・合図・安全な走路と減速場所を確認する。児童向け公開・掲示・動作見本には使用しない。",
+      "original": {
+        "path": "assets/visuals/originals/relay-v1.png",
+        "sha256": "25e2ea7e3116739ec9fb414b5e59caf9f6352c3f403f233cd74da4a5aa37f053",
+        "bytes": 2547208,
+        "width": 2172,
+        "height": 724
+      },
+      "web": {
+        "path": "assets/visuals/drafts/relay-v1.webp",
+        "sha256": "e36238d58b86be897b89ccc6fa32755c427ac68a0336145c7fb3ae0a9c726412",
+        "bytes": 186410,
+        "width": 1629,
+        "height": 543
+      }
     }
   ],
   "reviewChecks": [
@@ -165,14 +192,6 @@ globalThis.TAIKU_VISUALS = {
       "camera": "側面の固定カメラ",
       "frames": "開始・静止・終了",
       "review": "倒立系は必ず教師の安全確認と補助"
-    },
-    {
-      "practiceId": "relay",
-      "title": "リレー",
-      "status": "planned",
-      "camera": "受け渡し区域の外から側面",
-      "frames": "接近・受け渡し・離れる",
-      "review": "安全な走路と減速場所"
     },
     {
       "practiceId": "hurdle",
