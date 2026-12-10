@@ -108,6 +108,60 @@ globalThis.TAIKU_VISUALS = {
         "width": 1629,
         "height": 543
       }
+    },
+    {
+      "schemaVersion": 1,
+      "source": "GPT Images",
+      "generatedAt": "2026-12-10",
+      "reviewStatus": "rejected",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "assetId": "relay-sequence-v2",
+      "practiceId": "relay",
+      "generationId": "dd2b6ba3-ac15-441b-ad50-262e8a8ec388",
+      "alt": "同色の赤帽子を着用した二人の児童のリレー3場面。受け手の手とバトンが横から描かれ、左場面の渡し手の足が画面外に切れている。要修正の候補。",
+      "note": "要再生成。同じチームの帽子は改善したが、左端に渡し手の足の欠けが残る。中央のバトンはほぼ水平で、受け手の手のひら・親指・渡す方向の組み合わせが明確に確認できず、方式別の正しい手本にできない。別途、手の拡大原画を方式別に制作し教員が照合する。児童向け公開・掲示禁止。",
+      "original": {
+        "path": "assets/visuals/originals/relay-v2.png",
+        "sha256": "3aede048c684c5d6c0017f0cd8c88d353482bfc2f1cb470c15dde481e9a2a39a",
+        "bytes": 2814768,
+        "width": 2172,
+        "height": 724
+      },
+      "web": {
+        "path": "assets/visuals/drafts/relay-v2.webp",
+        "sha256": "f50c7f2105c14d356eeafdc6d67c32f806904fc88a2d8fd814eafc80d77fb171",
+        "bytes": 266058,
+        "width": 1629,
+        "height": 543
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "source": "GPT Images",
+      "generatedAt": "2026-12-10",
+      "reviewStatus": "rejected",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "assetId": "hurdle-sequence-v1",
+      "practiceId": "hurdle",
+      "generationId": "8f982156-bb64-4292-8741-22c28b201874",
+      "alt": "校庭の低いハードルの接近・越える場面・走り続ける場面を同一児童の写真調で並べた生成イラスト。要修正の候補。",
+      "note": "要再生成。靴にブランド標章に似た形があり、越える場面の脚の動きと器具との位置関係、走りの連続性の妥当性も未確認。無地の靴・用具、児童相応の縮尺、走路と器具の向き、全身と接地場所が分かる別原画を制作する。児童向け公開・掲示禁止。",
+      "original": {
+        "path": "assets/visuals/originals/hurdle-v1.png",
+        "sha256": "d14bc3a13021e224a2d83da1e0df7410a9679cda755d65434a2aaffc51e48369",
+        "bytes": 2468972,
+        "width": 2172,
+        "height": 724
+      },
+      "web": {
+        "path": "assets/visuals/drafts/hurdle-v1.webp",
+        "sha256": "a219dab6ab6ede300345c4e3f936cfac745d49f6a0b81883d8cbf9d917f09f91",
+        "bytes": 198306,
+        "width": 1629,
+        "height": 543
+      }
     }
   ],
   "reviewChecks": [
@@ -192,14 +246,6 @@ globalThis.TAIKU_VISUALS = {
       "camera": "側面の固定カメラ",
       "frames": "開始・静止・終了",
       "review": "倒立系は必ず教師の安全確認と補助"
-    },
-    {
-      "practiceId": "hurdle",
-      "title": "ハードル走",
-      "status": "planned",
-      "camera": "走路の外、越える前後が映る側面",
-      "frames": "接近・越える・次の走り",
-      "review": "器具の向き・高さ・間隔を教師が点検"
     },
     {
       "practiceId": "high-jump",
