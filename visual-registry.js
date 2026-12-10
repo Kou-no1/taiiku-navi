@@ -54,6 +54,33 @@ globalThis.TAIKU_VISUALS = {
         "width": 1629,
         "height": 543
       }
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "long-jump-sequence-v1",
+      "practiceId": "long-jump",
+      "source": "GPT Images",
+      "generatedAt": "2026-12-10",
+      "generationId": "2cbb0e65-a8cd-4068-bb17-cfe75ef8ee72",
+      "reviewStatus": "draft",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "alt": "同じ児童が校庭の助走路を走る場面、砂場の手前の白い目印付近で踏み切る場面、砂場に着地する場面を左から並べた写真調の生成イラスト。実演映像ではない。",
+      "note": "小5・6の走り幅跳びの3観察場面を識別する候補。助走・踏み切り・着地の区別、児童と用具の相対寸法、人物と視点の連続性を確認する。踏み切り板の位置・足の接地点、着地時の両足の描写、砂場の整備や助走路は専門指導者の確認が必要。競技ルール、実技フォームや安全性の見本ではない。児童向け公開・掲示不可。",
+      "original": {
+        "path": "assets/visuals/originals/long-jump-v1.png",
+        "sha256": "f93a1032fdfe6121497ed7855d6b9c40fe759fec22a6fafc623b3b85b3164d8c",
+        "bytes": 2534516,
+        "width": 2172,
+        "height": 724
+      },
+      "web": {
+        "path": "assets/visuals/drafts/long-jump-v1.webp",
+        "sha256": "7bbb784b3754fae29078c5f4b247d3dbe2e1267b5ffa2f71026244937d41e60a",
+        "bytes": 218032,
+        "width": 1629,
+        "height": 543
+      }
     }
   ],
   "reviewChecks": [
@@ -154,14 +181,6 @@ globalThis.TAIKU_VISUALS = {
       "camera": "走路の外、越える前後が映る側面",
       "frames": "接近・越える・次の走り",
       "review": "器具の向き・高さ・間隔を教師が点検"
-    },
-    {
-      "practiceId": "long-jump",
-      "title": "走り幅跳び",
-      "status": "planned",
-      "camera": "助走路・踏み切り・着地を横から",
-      "frames": "助走終盤・踏切・着地",
-      "review": "砂場等の着地条件、撮影位置を確認"
     },
     {
       "practiceId": "high-jump",
