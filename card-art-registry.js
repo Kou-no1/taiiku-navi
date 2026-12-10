@@ -240,6 +240,42 @@ globalThis.TAIKU_CARD_ART = {
         ]
       },
       "detail": null
+    },
+    {
+      "id": "movement:move-l-short",
+      "kind": "activity-identification",
+      "title": "短なわの前跳び遊び",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-10",
+        "generationId": "71bd63d7-f584-451a-917d-d29eac28267c"
+      },
+      "alt": "校庭で赤帽子と白・紺の体操着を着た児童が短なわを両手で持ち、両足が地面から離れた瞬間の生成イラスト。",
+      "note": "小1・2の短なわ遊びの識別候補。両手の持ち手、一本につながったなわ、両足と地面を確認できる。前回しの方向、跳ぶ高さ、腕の位置、タイミング、体格や安全な間隔をこの静止画だけから保証しない。動作の手本ではない。専門監修と権利確認前。",
+      "original": {
+        "path": "assets/card-art/originals/move-l-short-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2752984,
+        "sha256": "c0d8dcada997c200a1a4fc4d1c750ec3f3b8324591c6f7df8f6bb150cec401b8"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/move-l-short-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 84924,
+        "sha256": "3649998d71a878c510adbd4d2632b72486cc34f19d77801ad47f6dcc21f58786"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/move-l-short-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 325004,
+        "sha256": "22d914ce95a97ace4d74bf3270832edd6a77e79aea8b447211ab4c533737d54f"
+      }
     }
   ]
 };
