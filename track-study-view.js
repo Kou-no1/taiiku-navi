@@ -1,0 +1,19 @@
+(()=>{"use strict";const M=globalThis.TAIKU_TRACK_STUDY;
+function add(p,t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;p.append(e);return e}
+function button(p,text,fn){const e=add(p,"button","",text);e.type="button";e.addEventListener("click",fn);return e}
+function group(p,label,cls="track-study-buttons no-print"){const e=add(p,"div",cls);e.setAttribute("role","group");e.setAttribute("aria-label",label);return e}
+function press(rows,value){for(const [id,b] of rows)b.setAttribute("aria-pressed",String(id===value))}
+function mount(parent,card,preferred){let state=M.initial(card,preferred);const root=add(parent,"section","track-study");root.setAttribute("aria-label","陸上運動の観察・課題ナビ");add(root,"p","eyebrow","OBSERVE / COMPARE");add(root,"h4","","動きのどこを見よう？");const lead=add(root,"p","small"),sport=group(root,"種目の選択"),sports=M.profiles(card).map(p=>[p.id,button(sport,p.name,()=>change({type:"profile",value:p.id}))]);sport.hidden=sports.length<2;
+const flow=group(root,"観察する場面","track-study-phases no-print"),phaseTitle=add(root,"h5"),focus=add(root,"p","track-study-focus"),question=add(root,"p","track-study-question"),answerBar=group(root,"観察の問い"),feedback=add(root,"p","track-study-feedback");feedback.setAttribute("role","status");
+add(root,"h5","","うまくいかないとき");const issueBar=group(root,"つまずき"),advice=add(root,"p","track-study-focus");advice.setAttribute("aria-live","polite");
+add(root,"h5","","前回と今回を比べる");const conditionLabel=add(root,"p"),conditionBar=group(root,"測定・活動条件"),conditionTip=add(root,"p","track-study-focus");conditionTip.setAttribute("aria-live","polite");
+add(root,"h5","","次にどうする？");const nextBar=group(root,"次の行動"),next=add(root,"p","rope-next-text");next.setAttribute("aria-live","polite");const safety=add(root,"p","safety small"),notice=add(root,"p","small");button(group(root,"記録操作"),"観察をリセット",()=>{if((state.answer!==null||state.issue!==null||state.conditions!=="unknown"||state.next!==null)&&!window.confirm("今の観察内容をリセットしますか？"))return;change({type:"reset"})});
+let phaseButtons=[],answerButtons=[],issueButtons=[],conditionButtons=[],nextButtons=[];
+function change(a){if(a.type==="profile"&&a.value!==state.profile&&(state.answer!==null||state.issue!==null||state.conditions!=="unknown"||state.next!==null)&&!window.confirm("今の観察内容を消して種目を切り替えますか？"))return;state=M.transition(state,a);render(a.type==="profile"||a.type==="reset",["phase","issue","profile","reset"].includes(a.type))}
+function makeButtons(root,rows,type){root.replaceChildren();return rows.map(r=>[r.id,button(root,r.label,()=>change({type,value:r.id}))])}
+function render(full,updateAnswers){const v=M.view(state);lead.textContent=v.stage+"｜"+v.name+"。記録の順位だけではなく、自分の動きと条件に注目しよう。";press(sports,state.profile);
+if(full){phaseButtons=makeButtons(flow,v.phases,"phase");issueButtons=makeButtons(issueBar,v.issues,"issue");conditionButtons=makeButtons(conditionBar,v.conditionOptions,"conditions");nextButtons=makeButtons(nextBar,v.nextOptions,"next")}if(updateAnswers)answerButtons=makeButtons(answerBar,v.answers,"answer");
+press(phaseButtons,state.phase);press(answerButtons,state.answer);press(issueButtons,state.issue);press(conditionButtons,state.conditions);press(nextButtons,state.next);phaseTitle.textContent=v.phase.label;focus.textContent="観察するところ："+v.phase.focus;question.textContent=v.phase.question;feedback.textContent=v.feedback?(v.feedback.match?"その見方はよいね。":"別の見方も考えよう。")+v.feedback.text:"見るところを選んで考えよう。";advice.textContent=v.issue||"つまずきを選ぶと、観察する場面と先生に相談する課題が表示されます。";conditionLabel.textContent="そろえる条件："+v.conditions;conditionTip.textContent=v.conditionTip;next.textContent="次の行動："+(v.next||"まだ選んでいません");safety.textContent=v.safety;notice.textContent=v.notice}
+render(true,true);return root}
+globalThis.TAIKU_TRACK_STUDY_VIEW={mount};
+})();
