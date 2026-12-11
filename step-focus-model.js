@@ -153,9 +153,21 @@ const REFERENCE={
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
       "page": 1,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "前転",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
-    "movie": null
+    "movie": {
+      "id": "mid-mat",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=I3lmo8pAvfI",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
   },
   "mat-kouten": {
     "cardId": "m-back",
@@ -163,9 +175,21 @@ const REFERENCE={
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
       "page": 1,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "後転",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
-    "movie": null
+    "movie": {
+      "id": "mid-mat",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=I3lmo8pAvfI",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
   },
   "mat-kaikyaku": {
     "cardId": "m-open",
@@ -173,7 +197,10 @@ const REFERENCE={
       "title": "スポーツ庁：小5・6 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf#page=1",
       "page": 1,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と全2ページの図を確認。個別動画リンク先・再生未確認",
+      "indexLabel": "開きゃく前転",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "high-mat",
@@ -182,7 +209,7 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2012,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   },
@@ -192,9 +219,21 @@ const REFERENCE={
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
       "page": 1,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "側方とう立回転",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
-    "movie": null
+    "movie": {
+      "id": "mid-mat",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=I3lmo8pAvfI",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
   },
   "mat-toritsu": {
     "cardId": "m-balance",
@@ -202,7 +241,10 @@ const REFERENCE={
       "title": "スポーツ庁：小5・6 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf#page=1",
       "page": 1,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と全2ページの図を確認。個別動画リンク先・再生未確認",
+      "indexLabel": "かべとう立・補助とう立（先生が課題を選ぶ）",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "high-mat",
@@ -211,7 +253,7 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2012,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   },
@@ -219,9 +261,12 @@ const REFERENCE={
     "cardId": "b-front",
     "source": {
       "title": "スポーツ庁：小3・4 器械運動",
-      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf",
-      "page": null,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
+      "page": 1,
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "前回り下り",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "mid-bar",
@@ -230,7 +275,7 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2013,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   },
@@ -238,19 +283,34 @@ const REFERENCE={
     "cardId": "b-reverse",
     "source": {
       "title": "スポーツ庁：小5・6 器械運動",
-      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf",
-      "page": null,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf#page=2",
+      "page": 2,
+      "verification": "2026-12-11に公式掲載・本文と全2ページの図を確認。個別動画リンク先・再生未確認",
+      "indexLabel": "逆上がり",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
-    "movie": null
+    "movie": {
+      "id": "high-bar",
+      "title": "鉄棒運動",
+      "url": "https://www.youtube.com/watch?v=4hlF5OV-TaY",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
   },
   "tetsubo-ashikake": {
     "cardId": "b-knee",
     "source": {
       "title": "スポーツ庁：小3・4 器械運動",
-      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf",
-      "page": null,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
+      "page": 1,
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "ひざかけふり上がり",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "mid-bar",
@@ -259,7 +319,7 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2013,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   },
@@ -267,11 +327,23 @@ const REFERENCE={
     "cardId": "b-support",
     "source": {
       "title": "スポーツ庁：小5・6 器械運動",
-      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf",
-      "page": null,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf#page=2",
+      "page": 2,
+      "verification": "2026-12-11に公式掲載・本文と全2ページの図を確認。個別動画リンク先・再生未確認",
+      "indexLabel": "後方支持回転",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
-    "movie": null
+    "movie": {
+      "id": "high-bar",
+      "title": "鉄棒運動",
+      "url": "https://www.youtube.com/watch?v=4hlF5OV-TaY",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
   },
   "tobibako-kaikyaku": {
     "cardId": "v-open",
@@ -279,7 +351,10 @@ const REFERENCE={
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2",
       "page": 2,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "開きゃくとび",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "mid-vault",
@@ -288,7 +363,7 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2013,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   },
@@ -298,7 +373,10 @@ const REFERENCE={
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2",
       "page": 2,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "かかえこみとび",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "mid-vault",
@@ -307,7 +385,7 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2013,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   },
@@ -317,7 +395,10 @@ const REFERENCE={
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2",
       "page": 2,
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認",
+      "indexLabel": "台上前転",
+      "kind": "official-skill-video-index",
+      "publishedYear": 2023
     },
     "movie": {
       "id": "mid-vault",
@@ -326,13 +407,13 @@ const REFERENCE={
       "provider": "文部科学省 mextchannel",
       "publishedYear": 2013,
       "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
-      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "scope": "旧課程の種目全体の動画（選んだ技・段階の収録や再生は未確認）",
       "embedAllowed": false
     }
   }
 };
 function entries(){return copy(D)}
-function references(s){if(!valid(s))throw Error("観察の状態が不正です");const r=REFERENCE[s.skillId],d=get(s.skillId);if(!r||r.cardId!==d.card)return null;return {...copy(r),focus:d.steps[s.index].cue,notice:r.movie?"先生と動画を確認し、選んだ観察点が映る場面を探そう。特定の技や段階の収録・再生は未確認です。":"この学年・種目の個別動画は台帳未登録。資料または先生が確認した見本で観察しよう。"}}
+function references(s){if(!valid(s))throw Error("観察の状態が不正です");const r=REFERENCE[s.skillId],d=get(s.skillId);if(!r||r.cardId!==d.card)return null;return {...copy(r),focus:d.steps[s.index].cue,notice:r.movie?"まず2023年版の技別動画資料で技名を探そう。補足の種目全体動画は旧課程のもので、特定の技や段階の収録・再生は未確認です。":"この学年・種目の個別動画は台帳未登録。資料または先生が確認した見本で観察しよう。"}}
 function study(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId),t=STUDY[d.steps[s.index].id];if(!t)return null;const href="../apparatus.html?skill="+encodeURIComponent(d.card)+"&focus="+encodeURIComponent(t.focus)+"&example="+encodeURIComponent(t.example)+(t.phase?"&phase="+encodeURIComponent(t.phase):"");return {...copy(t),href}}
 function compatible(skill){const d=get(skill?.id);return !!d&&Array.isArray(skill.steps)&&skill.steps.length===d.steps.length&&skill.steps.every((s,i)=>plain(s.title)===d.steps[i].title)&&Array.isArray(skill.advices)&&skill.advices.length===d.issues.length&&skill.advices.every((a,i)=>plain(a.problem)===d.issues[i].label)}
 function initial(id){if(!get(id))throw Error("技能が不正です");return {skillId:id,index:0,issue:null}}
