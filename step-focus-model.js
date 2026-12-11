@@ -29,6 +29,8 @@ const STUDY={
   "mat-sokuten:01": {"focus":"side","example":"phase0","label":"進む方向と手足の接地順序を比べる"},
   "mat-sokuten:02": {"focus":"support","example":"hands-knees","label":"両手で体を支える場面を比べる"},
   "mat-toritsu:01": {"focus":"support","example":"hands-knees","label":"両手と膝・足の位置を比べる"},
+  "mat-toritsu:02": {"focus":"alignment","example":"example-a","label":"肩と手の前後の位置を比べる"},
+  "mat-toritsu:04": {"focus":"alignment","example":"example-b","label":"手と肩の位置を観察する"},
   "tobibako-kaikyaku:03": {"focus":"support","example":"hands-knees","label":"支持遊びの手と膝・足を比べる"},
   "mat-sokuten:03": {
     "focus": "side",

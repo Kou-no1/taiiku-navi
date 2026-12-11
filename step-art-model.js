@@ -219,6 +219,34 @@ const ASSETS=[ASSET,{
     "sha256": "a1b2ce65ee7117a9247d07fc3b466b1c3c4bd91df2aafe4cfbdda19a33a819a2"
   },
   "reviewLabel": "両手と両膝の位置（静止観察候補）"
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "mat-toritsu-step-02-v1",
+  "stepId": "mat-toritsu:02",
+  "kind": "position-reference",
+  "generationId": "ecfdc6bc-855a-49fb-9afa-ade2c4aca5b8",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "青いマット上で四つばいになった児童の両肩・腕・手のひらを斜め正面から写した写真調の生成画像。",
+  "note": "両肩と両手を同じ画面で観察する静止候補。斜めからの遠近があるため肩幅や手幅、前後の正確な距離、垂直位置は測定できない。倒立・側転の完成姿勢、荷重配分や正しい腕の角度の見本ではない。指の形、手首、肩、体格、靴の扱い、マットの固定は教師が確認する。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/mat-toritsu-step-02-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2266571,
+    "sha256": "ccb6604b6e15a9a33d1b2961c29a6d8bec1499dd92acf5829894111151b22557"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/mat-toritsu-step-02-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 183156,
+    "sha256": "10544601095b317ea458c4b7d71fc22940c1862d4a132df441c5326621bc59ea"
+  },
+  "reviewLabel": "両肩と両手の位置（静止観察候補）"
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
