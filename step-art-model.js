@@ -107,6 +107,34 @@ const ASSETS=[ASSET,{
     "bytes": 127370,
     "sha256": "48349f17aeacaf461cb1417b3fa5a6e9d04cc84cdd96dc2519f86a98b6c87294"
   }
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "tobibako-kaikyaku-step-02-v1",
+  "stepId": "tobibako-kaikyaku:02",
+  "kind": "position-reference",
+  "generationId": "c2123516-354e-4bee-890b-a0076197f8f2",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館で児童が縦向きの低い跳び箱の短辺側に立ち、両手を上面の中央付近に置いている生成画像。反対側に着地マットがある。",
+  "note": "器具の長手方向と児童の立つ位置が分かる静止比較候補。両手は中央付近に見え、奥側への着手の正しい見本としては採用しない。進行方向と手の位置を比較する教師用素材に限定。踏み切り板・用具の固定・マットの接続・手の形・学年相応の体格は未確認。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/tobibako-kaikyaku-step-02-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2628448,
+    "sha256": "3fe5cd042b8f75c749988911b8da9290cb3296c0330389a6668a4d7194cf00b7"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/tobibako-kaikyaku-step-02-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 292908,
+    "sha256": "53e1ec58360bbdfca697b0807d7898356f8f0366afbc3d548a23809b83934bf0"
+  },
+  "reviewLabel": "中央付近の着手・器具の向き（比較候補）"
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;

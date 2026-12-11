@@ -2,6 +2,7 @@
 const TARGET="v-open",SOURCE={title:"鹿児島県・南薩教育事務所 小3・4跳び箱運動の実践例（3ページ）",url:"https://www.pref.kagoshima.jp/bb02/documents/97940_20220325113352-1.pdf#page=3"};
 const EXAMPLES=[
 {id:"near",name:"手前に両手",points:[{hand:"L",x:32,y:73},{hand:"R",x:68,y:73}],description:"両手が跳び箱の手前側にある例。",feedback:"手前側に着手した例です。資料の奥側に両手をそろえる例と位置を比べてみましょう。"},
+{id:"middle",name:"中央に両手",points:[{hand:"L",x:32,y:50},{hand:"R",x:68,y:50}],description:"両手が跳び箱の上面中央付近にある例。",feedback:"中央付近に着手した例です。この資料が示す奥側の着手位置と区別して、先生と進行方向を確認しましょう。"},
 {id:"far",name:"奥側に両手",points:[{hand:"L",x:32,y:27},{hand:"R",x:68,y:27}],description:"両手が跳び箱の奥側にそろっている例。",feedback:"この指導資料の例に対応しています。両手の位置と、踏み切りから着手・突き放し・着地までのつながりを先生と観察しましょう。"},
 {id:"offset",name:"前後にずれた両手",points:[{hand:"L",x:32,y:29},{hand:"R",x:68,y:67}],description:"左右の手の着く位置が前後にずれている例。",feedback:"両手の前後の位置が違う例です。資料の両手をそろえる例と比べ、先生と観察するポイントを考えましょう。"}
 ];
@@ -12,7 +13,7 @@ function initial(id=TARGET){if(id!==TARGET)throw Error("対象外の教材です
 function linked(card,phase,example){if(card!==TARGET||!get(STEPS,phase)||!get(EXAMPLES,example))return null;return {...initial(card),step:phase,example}}
 function valid(s){return !!s&&s.card===TARGET&&!!get(EXAMPLES,s.example)&&!!get(STEPS,s.step)&&(s.answer===null||!!get(EXAMPLES,s.answer))&&(s.next===null||!!get(NEXT,s.next))}
 function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");switch(a.type){
-case "example":if(!get(EXAMPLES,a.value))throw Error("例が不正です");return {...s,example:a.value};
+case "example":if(!get(EXAMPLES,a.value))throw Error("例が不正です");return {...s,example:a.value,answer:a.value===s.example?s.answer:null};
 case "step":if(!get(STEPS,a.value))throw Error("場面が不正です");return {...s,step:a.value};
 case "answer":if(!get(EXAMPLES,a.value))throw Error("回答が不正です");return {...s,answer:a.value,example:a.value,step:"contact"};
 case "next":if(!get(NEXT,a.value))throw Error("行動が不正です");return {...s,next:a.value};
