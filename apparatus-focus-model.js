@@ -1105,16 +1105,605 @@ const TOPICS={
       "tip": "活動を止めて先生に伝えよう。着地場所と用具を先生と確認し、易しい課題や見学を選ぼう。"
     }
   ]
+},
+"forwardflow":{
+  "title": "前転｜手の支えから起き上がりへ",
+  "goal": "手で支える、背中を丸めて回る、足が接地して立つ場面のつながりを観察する。",
+  "question": "前転の見本を見比べるとき、どんなつながりに注目する？",
+  "correct": "flow",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.80）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=84"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.81）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=85"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.85）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=89"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "手の支えと丸まり",
+      "diagram": "sequence",
+      "phases": [
+        "手の支えと丸まり",
+        "前方へ回る",
+        "足の接地・起き上がり",
+        "終わりの姿勢"
+      ],
+      "active": 0,
+      "explain": "回転前の手の支えと体の丸まりに注目する。頭や首だけで支える練習はしない。"
+    },
+    {
+      "id": "phase1",
+      "label": "前方へ回る",
+      "diagram": "sequence",
+      "phases": [
+        "手の支えと丸まり",
+        "前方へ回る",
+        "足の接地・起き上がり",
+        "終わりの姿勢"
+      ],
+      "active": 1,
+      "explain": "体を丸めながら背中を通って回る場面を観察する。頭や首への負担が気になる場合は中止して先生に伝える。"
+    },
+    {
+      "id": "phase2",
+      "label": "足の接地・起き上がり",
+      "diagram": "sequence",
+      "phases": [
+        "手の支えと丸まり",
+        "前方へ回る",
+        "足の接地・起き上がり",
+        "終わりの姿勢"
+      ],
+      "active": 2,
+      "explain": "足がマットに着く前後と、起き上がりへのつながりを見比べる。"
+    },
+    {
+      "id": "phase3",
+      "label": "終わりの姿勢",
+      "diagram": "sequence",
+      "phases": [
+        "手の支えと丸まり",
+        "前方へ回る",
+        "足の接地・起き上がり",
+        "終わりの姿勢"
+      ],
+      "active": 3,
+      "explain": "起き上がった姿勢と足元を確認し、先生と次の課題を選ぶ。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "flow",
+      "label": "手の支え・丸まり・足の接地"
+    },
+    {
+      "id": "speed",
+      "label": "回る速さだけ"
+    },
+    {
+      "id": "head",
+      "label": "頭だけで支えること"
+    }
+  ],
+  "feedback": "前転では体の丸まりと手の支え、足の接地から起き上がるまでの関係を観察します。",
+  "issues": [
+    {
+      "label": "丸まりや起き上がりが分からない",
+      "tip": "見本の場面を止め、先生と手の支え・背中の丸まり・足元を見比べよう。"
+    },
+    {
+      "label": "回転がこわい",
+      "tip": "無理に回らず、先生が設定したゆりかごなどの前段階や見学を選ぼう。"
+    }
+  ]
+},
+"backprepare":{
+  "title": "後転｜耳の近くの手の準備",
+  "goal": "回転前の両手と耳の位置、後の両手による押しを区別して観察する。",
+  "question": "後転の手の準備を観察する例で、両手を確かめる場所は？",
+  "correct": "ears",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.80）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=84"
+    },
+    {
+      "title": "大阪市立大隅東小学校 4年マット運動の指導例（2021年6月14日）",
+      "url": "https://swa.city-osaka.ed.jp/e651424/weblog/116266241?tm=20210614133723"
+    }
+  ],
+  "examples": [
+    {
+      "id": "ready",
+      "label": "手の準備",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "回転前",
+          "text": "耳の近くの両手"
+        },
+        {
+          "label": "回転中",
+          "text": "両手のひらがマットに触れる場面"
+        }
+      ],
+      "explain": "手の準備と、後に手のひらで押す場面は別の観察点です。手首やひじの具体的な位置は先生の見本で確認します。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "ears",
+      "label": "耳の近く"
+    },
+    {
+      "id": "feet",
+      "label": "足先だけ"
+    },
+    {
+      "id": "waist",
+      "label": "腰だけ"
+    }
+  ],
+  "feedback": "指導例では耳の近くの手の準備と、後でマットを手のひらで押す動きに注目します。",
+  "issues": [
+    {
+      "label": "手の準備が分からない",
+      "tip": "回転せずに見本を観察し、耳と両手の位置を先生と確かめよう。"
+    },
+    {
+      "label": "首が気になる",
+      "tip": "活動を中止し先生に伝えよう。頭や首を支点にした反復は行わない。"
+    }
+  ]
+},
+"legopen":{
+  "title": "開脚前転｜両足の開き方",
+  "goal": "左右に開く足の位置関係を言葉にする。静止した足の目印で比べる。",
+  "question": "この図の両足はどのように並んでいますか？",
+  "correct": "apart",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.80）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=84"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.124）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=128"
+    }
+  ],
+  "examples": [
+    {
+      "id": "apart",
+      "label": "例A",
+      "diagram": "legopen",
+      "feet": [
+        23,
+        77
+      ],
+      "correct": "apart",
+      "explain": "両足の目印の間隔を観察する。",
+      "feedback": "両足は左右に開いています。"
+    },
+    {
+      "id": "near",
+      "label": "例B",
+      "diagram": "legopen",
+      "feet": [
+        42,
+        58
+      ],
+      "correct": "near",
+      "explain": "両足の目印の間隔を観察する。",
+      "feedback": "両足は互いに近い位置にあります。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "apart",
+      "label": "左右に開いている"
+    },
+    {
+      "id": "near",
+      "label": "互いに近い"
+    }
+  ],
+  "feedback": "足の位置を比べる問題です。",
+  "issues": [
+    {
+      "label": "足を開くのが難しい",
+      "tip": "開く幅を無理に広げず、先生と自分に合う前段階や見本の観察を選ぼう。"
+    },
+    {
+      "label": "足が接地する場面が分からない",
+      "tip": "先生の見本で足が開く場面と足裏が着く場面を見比べよう。"
+    }
+  ]
+},
+"wall":{
+  "title": "壁倒立｜壁・手・足の関係",
+  "goal": "壁を使う倒立と補助のある倒立の違いを観察する。",
+  "question": "壁倒立の特徴として、足をもたせかける場所は？",
+  "correct": "wall",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.81）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=85"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.125）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=129"
+    }
+  ],
+  "examples": [
+    {
+      "id": "wall",
+      "label": "壁を使う場面",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "手",
+          "text": "マットなどの床で体を支える"
+        },
+        {
+          "label": "足",
+          "text": "壁に触れる"
+        },
+        {
+          "label": "先生",
+          "text": "場・補助・終わり方を確認"
+        }
+      ],
+      "explain": "壁倒立は壁を使う技です。壁があれば一人で安全にできるという意味ではありません。実技の姿勢と終了方法は先生の指導で確かめます。"
+    },
+    {
+      "id": "assisted",
+      "label": "補助のある場面",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "手",
+          "text": "体を支える部位"
+        },
+        {
+          "label": "補助",
+          "text": "指導者が課題に応じて決める"
+        },
+        {
+          "label": "観察",
+          "text": "手と体の位置の関係"
+        }
+      ],
+      "explain": "補助倒立では支えを受ける場面がある。壁倒立との違いを見比べ、補助の方法や課題は先生が判断する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "wall",
+      "label": "壁"
+    },
+    {
+      "id": "air",
+      "label": "何もない空間"
+    },
+    {
+      "id": "friend",
+      "label": "友達の肩を必ず使う"
+    }
+  ],
+  "feedback": "壁倒立は足を壁にもたせかける技です。壁の利用や補助は先生が判断します。",
+  "issues": [
+    {
+      "label": "足を上げるのがこわい",
+      "tip": "無理に逆さにならず、先生と支持遊びや観察を選ぼう。"
+    },
+    {
+      "label": "終わり方が分からない",
+      "tip": "活動を始める前に終了方法と中止の合図を先生に確認しよう。"
+    }
+  ]
+},
+"reverseflow":{
+  "title": "逆上がり｜足・腕・支持のつながり",
+  "goal": "足の振りと腕の動き、鉄棒上の支持に移る場面を見分ける。",
+  "question": "逆上がりを観察するとき、足の振り上げと一緒に注目することは？",
+  "correct": "arms",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.126）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=130"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.127）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=131"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "足と腕の動き",
+      "diagram": "sequence",
+      "phases": [
+        "足と腕の動き",
+        "後方への回転",
+        "鉄棒上の支持"
+      ],
+      "active": 0,
+      "explain": "足を振り上げる場面と腕を曲げて体を引きつける場面のつながりを観察する。足の高さは一律に指定しない。"
+    },
+    {
+      "id": "phase1",
+      "label": "後方への回転",
+      "diagram": "sequence",
+      "phases": [
+        "足と腕の動き",
+        "後方への回転",
+        "鉄棒上の支持"
+      ],
+      "active": 1,
+      "explain": "鉄棒に体を近づけながら上がる場面を先生の見本で観察する。実際の補助や回転の方法は先生が決める。"
+    },
+    {
+      "id": "phase2",
+      "label": "鉄棒上の支持",
+      "diagram": "sequence",
+      "phases": [
+        "足と腕の動き",
+        "後方への回転",
+        "鉄棒上の支持"
+      ],
+      "active": 2,
+      "explain": "鉄棒上で体を支えている終わりの姿勢を観察する。支持遊びの課題と完成技は区別する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "arms",
+      "label": "腕の動きと体の引きつけ"
+    },
+    {
+      "id": "height",
+      "label": "足の高さの数値だけ"
+    },
+    {
+      "id": "count",
+      "label": "回転の回数だけ"
+    }
+  ],
+  "feedback": "足の振りと腕による引きつけのつながりを観察し、最後の支持姿勢と比較します。",
+  "issues": [
+    {
+      "label": "足と腕の動きがつながらない",
+      "tip": "先生の見本を止め、足と腕の動きを比べよう。"
+    },
+    {
+      "label": "支持が不安",
+      "tip": "先生と無理のない支持遊びや観察に戻ろう。"
+    }
+  ]
+},
+"rearcontact":{
+  "title": "後方支持回転｜腹部と鉄棒の関係",
+  "goal": "支持から後方へ回り支持に戻る技で、腹部と鉄棒の関係を観察する。",
+  "question": "後方支持回転の指導例で回転中に注目する関係は？",
+  "correct": "belly",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.126）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=130"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.127）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=131"
+    }
+  ],
+  "examples": [
+    {
+      "id": "contact",
+      "label": "回転中の観察点",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "始め",
+          "text": "鉄棒上の支持"
+        },
+        {
+          "label": "途中",
+          "text": "腹部と鉄棒の関係"
+        },
+        {
+          "label": "終わり",
+          "text": "支持へ戻る"
+        }
+      ],
+      "explain": "資料では腹部を棒に掛けたまま後方へ回る技が示される。体の位置は先生が確認した見本で観察する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "belly",
+      "label": "腹部と鉄棒の関係"
+    },
+    {
+      "id": "height",
+      "label": "鉄棒の高さだけ"
+    },
+    {
+      "id": "speed",
+      "label": "回転の速さだけ"
+    }
+  ],
+  "feedback": "後方支持回転は腹部と鉄棒の関係を見ながら、支持から支持へのつながりを観察する技です。",
+  "issues": [
+    {
+      "label": "体が離れる・回転が不安",
+      "tip": "回転を無理に続けず先生と見本を見比べ、前段階を選ぼう。"
+    },
+    {
+      "label": "支持への戻りが分からない",
+      "tip": "始めと終わりの支持を先生と確かめよう。"
+    }
+  ]
+},
+"lessonchoice":{
+  "title": "先生と選ぶ｜自分に合う練習の場",
+  "goal": "観察したことや不安に応じて、先生と安全な課題・場所・補助を選ぶ。",
+  "question": "この場面で選ぶ対応はどれ？",
+  "correct": "consult",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.85）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=89"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.86）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=90"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.129）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=133"
+    }
+  ],
+  "examples": [
+    {
+      "id": "prepare",
+      "label": "活動場所・用具",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "気になること",
+          "text": "器具の固定やマットの位置が分からない"
+        },
+        {
+          "label": "確かめること",
+          "text": "先生による場・用具・周囲の確認"
+        }
+      ],
+      "explain": "活動を始める前に先生と確認する。自分だけで器具の高さや置き方を変えない。"
+    },
+    {
+      "id": "assist",
+      "label": "補助のある課題",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "気になること",
+          "text": "一人で技を行うのが不安"
+        },
+        {
+          "label": "確かめること",
+          "text": "先生が選んだ補助や前段階"
+        }
+      ],
+      "explain": "補助や補助具が必要な場合は先生が方法を決める。身体を器具に固定したり独自の補助をしたりしない。"
+    },
+    {
+      "id": "finish",
+      "label": "終わり方と合図",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "気になること",
+          "text": "中止の合図や終わり方が分からない"
+        },
+        {
+          "label": "確かめること",
+          "text": "始める前に先生と終了方法を確認"
+        }
+      ],
+      "explain": "活動する前に、開始・終了の方法と次の人が動く条件を先生と確かめる。"
+    },
+    {
+      "id": "easier",
+      "label": "自分に合う前段階",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "気になること",
+          "text": "今の技が難しい・こわい"
+        },
+        {
+          "label": "選ぶこと",
+          "text": "先生が設定した易しい場・支持遊び・見学"
+        }
+      ],
+      "explain": "高さや難しさを上げることを必須にしない。自分に合う課題を先生と選ぼう。"
+    },
+    {
+      "id": "next",
+      "label": "次の課題",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "気づいたこと",
+          "text": "見本と自分の動きで違うところがある"
+        },
+        {
+          "label": "選ぶこと",
+          "text": "先生と次に観察したいこと・易しい課題"
+        }
+      ],
+      "explain": "観察したことを先生に伝え、次に確かめる点を一つ選ぼう。見学や休息も選べる。"
+    },
+    {
+      "id": "neck",
+      "label": "頭・首への負担",
+      "diagram": "facts",
+      "items": [
+        {
+          "label": "気になること",
+          "text": "回転で頭や首が痛い・不安がある"
+        },
+        {
+          "label": "対応",
+          "text": "活動を中止し先生に伝える"
+        }
+      ],
+      "explain": "頭や首に痛みや不安がある場合は続けない。先生が状態と安全な課題を確認する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "consult",
+      "label": "先生に伝え、確認して課題を選ぶ"
+    },
+    {
+      "id": "alone",
+      "label": "一人で用具や補助を変える"
+    },
+    {
+      "id": "ignore",
+      "label": "不安や痛みを我慢して続ける"
+    }
+  ],
+  "feedback": "自分の気づきや不安を先生に伝え、必要なら中止してから、安全な場・補助・次の課題を一緒に確認します。",
+  "issues": [
+    {
+      "label": "難しさや不安がある",
+      "tip": "先生に伝え、無理をせず観察や前段階を選ぼう。"
+    },
+    {
+      "label": "何から練習するか分からない",
+      "tip": "先生の見本と自分の観察を比べ、次の課題を一つ決めよう。"
+    }
+  ]
 }
 };
 
-const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"b-front":["frontdown","grip"],"b-knee":["kneeswing","grip"],"b-support":["barcycle","grip"],"m-forward":["mat"],"m-open":["straddle"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support","vaultcompare","vaultphase"],"v-tuck":["vaultcompare","vaultphase","support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
+const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip","reverseflow","lessonchoice"],"b-front":["frontdown","grip"],"b-knee":["kneeswing","grip","lessonchoice"],"b-support":["barcycle","grip","rearcontact","lessonchoice"],"m-forward":["mat","forwardflow"],"m-open":["straddle","forwardflow","legopen"],"m-back":["back","backprepare","lessonchoice"],"m-side":["side","support","alignment","lessonchoice"],"v-roll":["rollvault","forwardflow","lessonchoice"],"m-balance":["support","alignment","wall","lessonchoice"],"v-open":["support","vaultcompare","vaultphase","lessonchoice"],"v-tuck":["vaultcompare","vaultphase","support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
 function allowed(card){return Object.hasOwn(TARGETS,card)&&D.cards.some(c=>c.id===card)?[...TARGETS[card]]:[]}
 function initial(card,topic){const ids=allowed(card);if(!ids.length)throw Error("対象外の教材です");const t=ids.includes(topic)?topic:ids[0];return {card,topic:t,example:TOPICS[t].examples[0].id,answer:null,issue:null,next:null}}
 function linked(card,topic,example){if(!allowed(card).includes(topic)||typeof example!=="string")return null;const t=TOPICS[topic];if(!t.examples.some(e=>e.id===example))return null;return {...initial(card,topic),example}}
 function valid(s){if(!s||!allowed(s.card).includes(s.topic))return false;const t=TOPICS[s.topic];return t.examples.some(x=>x.id===s.example)&&(s.answer===null||t.answers.some(x=>x.id===s.answer))&&(s.issue===null||Number.isInteger(s.issue)&&s.issue>=0&&s.issue<t.issues.length)&&(s.next===null||NEXT.some(x=>x.id===s.next))}
-function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle"||s.topic==="barcycle"||s.topic==="vaultcompare")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
+function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle"||s.topic==="barcycle"||s.topic==="vaultcompare"||s.topic==="legopen"||s.topic==="lessonchoice")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
 function contactMap(s,direction){if(!valid(s)||s.topic!=="side"||!["right","left"].includes(direction))throw Error("接地順序の観察状態が不正です");const e=TOPICS.side.examples.find(x=>x.id===s.example);return {direction,active:e.active,points:e.phases.map((label,i)=>({index:i,label,kind:i<2?"hand":"foot",x:direction==="right"?20+i*20:80-i*20,active:i===e.active})),description:(direction==="right"?"左から右へ":"右から左へ")+"進む例。手・手・足・足の順。いま注目するのは"+e.label+"。",notice:"接地の順番だけを示す模式図です。左右どちらの手足を使うか、接地点の間隔、手足が同時に接地している時間、体の向き・実技姿勢は指定しません。実際に試す課題や場は先生と選びましょう。"}}
-function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":(s.topic==="barcycle"||s.topic==="vaultcompare")?" 技の特徴を区別する問題で、実技の合否を判定しません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
+function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle"||s.topic==="legopen")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":(s.topic==="barcycle"||s.topic==="vaultcompare")?" 技の特徴を区別する問題で、実技の合否を判定しません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
 globalThis.TAIKU_APPARATUS_FOCUS={allowed,initial,linked,valid,transition,view,contactMap};
 })();
