@@ -146,12 +146,198 @@ const STUDY={
     "label": "着地の観察点を見る"
   }
 };
+const REFERENCE={
+  "mat-zenten": {
+    "cardId": "m-forward",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
+      "page": 1,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": null
+  },
+  "mat-kouten": {
+    "cardId": "m-back",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
+      "page": 1,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": null
+  },
+  "mat-kaikyaku": {
+    "cardId": "m-open",
+    "source": {
+      "title": "スポーツ庁：小5・6 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf#page=1",
+      "page": 1,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "high-mat",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=Nk-eQdGtL-8",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  },
+  "mat-sokuten": {
+    "cardId": "m-side",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=1",
+      "page": 1,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": null
+  },
+  "mat-toritsu": {
+    "cardId": "m-balance",
+    "source": {
+      "title": "スポーツ庁：小5・6 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf#page=1",
+      "page": 1,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "high-mat",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=Nk-eQdGtL-8",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  },
+  "tetsubo-maemawari": {
+    "cardId": "b-front",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf",
+      "page": null,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "mid-bar",
+      "title": "鉄棒運動",
+      "url": "https://www.youtube.com/watch?v=0pmmEpSViVk",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  },
+  "tetsubo-sakaagari": {
+    "cardId": "b-reverse",
+    "source": {
+      "title": "スポーツ庁：小5・6 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf",
+      "page": null,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": null
+  },
+  "tetsubo-ashikake": {
+    "cardId": "b-knee",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf",
+      "page": null,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "mid-bar",
+      "title": "鉄棒運動",
+      "url": "https://www.youtube.com/watch?v=0pmmEpSViVk",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  },
+  "tetsubo-kuchuu": {
+    "cardId": "b-support",
+    "source": {
+      "title": "スポーツ庁：小5・6 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf",
+      "page": null,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": null
+  },
+  "tobibako-kaikyaku": {
+    "cardId": "v-open",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2",
+      "page": 2,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "mid-vault",
+      "title": "跳び箱運動",
+      "url": "https://www.youtube.com/watch?v=CUCUo_GHDRY",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  },
+  "tobibako-heikkyaku": {
+    "cardId": "v-tuck",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2",
+      "page": 2,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "mid-vault",
+      "title": "跳び箱運動",
+      "url": "https://www.youtube.com/watch?v=CUCUo_GHDRY",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  },
+  "tobibako-daijo": {
+    "cardId": "v-roll",
+    "source": {
+      "title": "スポーツ庁：小3・4 器械運動",
+      "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf#page=2",
+      "page": 2,
+      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+    },
+    "movie": {
+      "id": "mid-vault",
+      "title": "跳び箱運動",
+      "url": "https://www.youtube.com/watch?v=CUCUo_GHDRY",
+      "provider": "文部科学省 mextchannel",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元を確認、再生未確認",
+      "scope": "種目全体の動画（選んだ技・段階の収録や再生は未確認）",
+      "embedAllowed": false
+    }
+  }
+};
 function entries(){return copy(D)}
+function references(s){if(!valid(s))throw Error("観察の状態が不正です");const r=REFERENCE[s.skillId],d=get(s.skillId);if(!r||r.cardId!==d.card)return null;return {...copy(r),focus:d.steps[s.index].cue,notice:r.movie?"先生と動画を確認し、選んだ観察点が映る場面を探そう。特定の技や段階の収録・再生は未確認です。":"この学年・種目の個別動画は台帳未登録。資料または先生が確認した見本で観察しよう。"}}
 function study(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId),t=STUDY[d.steps[s.index].id];if(!t)return null;const href="../apparatus.html?skill="+encodeURIComponent(d.card)+"&focus="+encodeURIComponent(t.focus)+"&example="+encodeURIComponent(t.example)+(t.phase?"&phase="+encodeURIComponent(t.phase):"");return {...copy(t),href}}
 function compatible(skill){const d=get(skill?.id);return !!d&&Array.isArray(skill.steps)&&skill.steps.length===d.steps.length&&skill.steps.every((s,i)=>plain(s.title)===d.steps[i].title)&&Array.isArray(skill.advices)&&skill.advices.length===d.issues.length&&skill.advices.every((a,i)=>plain(a.problem)===d.issues[i].label)}
 function initial(id){if(!get(id))throw Error("技能が不正です");return {skillId:id,index:0,issue:null}}
 function valid(s){const d=get(s?.skillId);return !!d&&Number.isInteger(s.index)&&s.index>=0&&s.index<d.steps.length&&(s.issue===null||d.issues.some(x=>x.id===s.issue&&x.step===s.index))}
 function transition(s,a){if(!valid(s)||!a)throw Error("観察の状態が不正です");const d=get(s.skillId);switch(a.type){case "step":if(!Number.isInteger(a.index)||a.index<0||a.index>=d.steps.length)throw Error("段階が不正です");return {...s,index:a.index,issue:null};case "issue":{const x=d.issues.find(x=>x.id===a.id);if(!x)throw Error("つまずきが不正です");return {...s,index:x.step,issue:x.id}}case "reset":return initial(s.skillId);default:throw Error("操作が不正です")}}
-function view(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId);return {title:d.title,steps:copy(d.steps),issues:copy(d.issues),step:copy(d.steps[s.index]),cardHref:"../apparatus.html?skill="+encodeURIComponent(d.card),study:study(s),notice:"この観察ナビは練習の合否や安全性を判定しません。先生と見本・用具・自分に合う課題を確認しよう。観察の選択は保存しません。以前の記録は当時の内容として扱います。"}}
+function view(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId);return {title:d.title,steps:copy(d.steps),issues:copy(d.issues),step:copy(d.steps[s.index]),cardHref:"../apparatus.html?skill="+encodeURIComponent(d.card),study:study(s),references:references(s),notice:"この観察ナビは練習の合否や安全性を判定しません。先生と見本・用具・自分に合う課題を確認しよう。観察の選択は保存しません。以前の記録は当時の内容として扱います。"}}
 globalThis.TAIKU_STEP_FOCUS={entries,compatible,initial,valid,transition,view};
 })();

@@ -275,6 +275,34 @@ const ASSETS=[ASSET,{
     "bytes": 161820,
     "sha256": "87c1cf35061721a2bab0b907806b7bad3e7925746eed013f8d81aa7a48c8a977"
   }
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "tobibako-heikkyaku-step-03-v1",
+  "stepId": "tobibako-heikkyaku:03",
+  "kind": "position-reference",
+  "generationId": "86418d05-1bb2-40af-b4ef-6ca043477e86",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館の青いマットに座り、膝を曲げて両手で脚を抱えた児童の側面からの写真調生成画像。",
+  "note": "腰・膝・足の位置を観察する座位の静止参考候補。両手で脚を抱えているため、跳び箱への着手や空中でのかかえ込み跳びの正しいフォームを示さない。手で脚を持つ動作を跳躍中に行う見本として使用しない。脚の一部は側面から重なり、両足の正確な間隔は判定できない。靴、体格、マットの固定も教師が確認する。児童向け公開・掲示不可。",
+  "reviewLabel": "腰と膝の位置（座位の静止参考候補）",
+  "original": {
+    "path": "assets/step-art/originals/tobibako-heikkyaku-step-03-v1.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 2106283,
+    "sha256": "391540814c153f8c6010af897fd0c0c4362446e03b5358453f2b2d30630515ba"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/tobibako-heikkyaku-step-03-v1.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 122978,
+    "sha256": "5114d067b4d2275ee49051a4b1cbfbc809bd17d8cd2c947893b9c095bca0911b"
+  }
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
