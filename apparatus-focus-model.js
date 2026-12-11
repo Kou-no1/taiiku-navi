@@ -459,10 +459,101 @@ const TOPICS={
       "tip": "強い勢いで解決しようとせず、先生と着手や体の丸まりの場面を観察し、課題を見直す。"
     }
   ]
+},
+"support":{
+  "title": "体を支える運動｜どこがマットについている？",
+  "goal": "両手を使って体を支える場面で、手と膝・足の位置関係を観察する。",
+  "question": "四つばいの姿勢で、両手と一緒に注目する部位は？",
+  "correct": "knees",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.81 体を支える運動遊びの配慮例）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=85"
+    },
+    {
+      "title": "同解説（p.125 倒立グループと配慮例）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=129"
+    }
+  ],
+  "examples": [
+    {
+      "id": "hands-knees",
+      "label": "両手と両膝",
+      "diagram": "support",
+      "parts": [
+        {
+          "label": "左手",
+          "kind": "hand"
+        },
+        {
+          "label": "右手",
+          "kind": "hand"
+        },
+        {
+          "label": "左膝",
+          "kind": "lower"
+        },
+        {
+          "label": "右膝",
+          "kind": "lower"
+        }
+      ],
+      "explain": "四つばいの静止姿勢で、両手と両膝の位置に注目する例です。足先の接地なども見本で確かめましょう。"
+    },
+    {
+      "id": "hands-feet",
+      "label": "両手と両足",
+      "diagram": "support",
+      "parts": [
+        {
+          "label": "左手",
+          "kind": "hand"
+        },
+        {
+          "label": "右手",
+          "kind": "hand"
+        },
+        {
+          "label": "左足",
+          "kind": "lower"
+        },
+        {
+          "label": "右足",
+          "kind": "lower"
+        }
+      ],
+      "explain": "両手と両足がマットに接している別の例です。膝をつく姿勢との違いを観察しましょう。どちらを実際に行うかは先生と決めます。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "knees",
+      "label": "両膝（ひざ）"
+    },
+    {
+      "id": "head",
+      "label": "頭だけ"
+    },
+    {
+      "id": "elbows",
+      "label": "両ひじだけ"
+    }
+  ],
+  "feedback": "四つばいでは両手と両膝に注目できます。実際には足先などの接地も見本で確かめます。この比較は体重の配分や安全な姿勢を判定するものではありません。",
+  "issues": [
+    {
+      "label": "腕で体を支えるのが不安",
+      "tip": "無理に逆さにならず、先生と見本を観察したり、自分に合う支持遊びや見学を選んだりしましょう。"
+    },
+    {
+      "label": "手や肩の位置が分からない",
+      "tip": "静止した見本で、両手・肩・膝や足の位置を先生と確認しましょう。痛みや不安があるときは中止して伝えます。"
+    }
+  ]
 }
 };
 
-const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"],"m-back":["back"],"m-side":["side"],"v-roll":["rollvault"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
+const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"],"m-back":["back"],"m-side":["side","support"],"v-roll":["rollvault"],"m-balance":["support"],"v-open":["support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
 function allowed(card){return Object.hasOwn(TARGETS,card)&&D.cards.some(c=>c.id===card)?[...TARGETS[card]]:[]}
 function initial(card,topic){const ids=allowed(card);if(!ids.length)throw Error("対象外の教材です");const t=ids.includes(topic)?topic:ids[0];return {card,topic:t,example:TOPICS[t].examples[0].id,answer:null,issue:null,next:null}}
 function linked(card,topic,example){if(!allowed(card).includes(topic)||typeof example!=="string")return null;const t=TOPICS[topic];if(!t.examples.some(e=>e.id===example))return null;return {...initial(card,topic),example}}

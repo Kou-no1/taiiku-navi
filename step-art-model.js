@@ -191,6 +191,34 @@ const ASSETS=[ASSET,{
     "sha256": "795faffecb3c65fa66b6cafd4352a05c1da18b448f885e928f46651fd146ac62"
   },
   "reviewLabel": "マットの向きと開始位置（静止比較候補）"
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "mat-toritsu-step-01-v1",
+  "stepId": "mat-toritsu:01",
+  "kind": "position-reference",
+  "generationId": "9c0a0601-63d0-4d4f-8ee2-ac7fdc198bc5",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館の青いマット上で児童が両手と両膝をついた四つばいの静止姿勢をとっている写真調の生成画像。",
+  "note": "両手と両膝の位置を観察する静止候補。倒立や側方倒立回転の完成姿勢・荷重配分・腕の角度の見本ではない。靴の扱い、手首と肩の位置、マットの固定、体格、周囲の安全は教師が確認する。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/mat-toritsu-step-01-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2273015,
+    "sha256": "d938a10180f29303e3e9fc0b8bd4ea4232f2ae6e49cb7553931cdb4baa9e1b63"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/mat-toritsu-step-01-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 184494,
+    "sha256": "a1b2ce65ee7117a9247d07fc3b466b1c3c4bd91df2aafe4cfbdda19a33a819a2"
+  },
+  "reviewLabel": "両手と両膝の位置（静止観察候補）"
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
