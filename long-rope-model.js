@@ -55,5 +55,35 @@ function turnView(s,pass,id,answer=null){
  return {id:c.id,title:c.title,previous:{...previous,place:c.previous},next:{...next},signal:c.signal,turners:r.turners.map(x=>({...x})),travel:p.travel.map(x=>({...x})),outside:p.outside.map(x=>({...x})),choices:TURN_CHOICES.map(x=>({...x})),feedback:answer===null?null:{match:answer===c.answer,text:c.detail},notice:"止めた模式図で順番を考える問題です。なわの回転・実際の距離・時間・安全を判定せず、合図だけで入ることを許可しません。活動は先生が確認します。"};
 }
 
-globalThis.TAIKU_LONG_ROPE={TARGET,initial,valid,transition,view,steps,tasks,route,observationCues,turnCases,turnView};
+
+const MOTION_STEPS=[
+ {id:"run",label:"走る",foot:"左右の足を使って移動",detail:"入口から中央付近へ移動する場面。走る速さを競わず、先生が選んだ課題で観察する。"},
+ {id:"hop",label:"片足で跳ぶ",foot:"片足で踏み切る例",detail:"中央付近で片足で踏み切ってなわを越える指導例。片足跳びを全員の必須条件にせず、自分に合う前段階を先生と選ぶ。"},
+ {id:"exit",label:"走り抜ける",foot:"着地から次の移動へ",detail:"跳んだ後は反対側へ移動し、活動範囲の外へ出る。次の人の動線と戻る道を先生と確認する。"}
+];
+const ROPE_MODES=[
+ {id:"kaburi",label:"かぶり回し",entryMotion:"down",direction:"入口側では上から下へ",order:["top","near","bottom","far"]},
+ {id:"mukae",label:"むかえ回し",entryMotion:"up",direction:"入口側では下から上へ",order:["bottom","near","top","far"]}
+];
+const MOTION_REFS=[
+ {title:"豊中市立東豊中小学校 研究紀要（2019）p.14：長なわの回し方",url:"https://www.city.toyonaka.osaka.jp/kosodate/kosodatetorikumi/tairokukoujyou-plan.files/H29.30higasitoyonaka.pdf#page=16"},
+ {title:"教育zine：八の字跳びの指導（2016）",url:"https://www.meijitosho.co.jp/eduzine/pe4class/?id=20160940"}
+];
+function motionSteps(){return MOTION_STEPS.map(x=>({...x}))}
+function ropeModes(){return ROPE_MODES.map(x=>({...x,order:[...x.order]}))}
+function motionView(s,pass,id){
+ if(!valid(s)||![0,1].includes(pass)||!MOTION_STEPS.some(x=>x.id===id))throw Error("動きの観察状態が不正です");
+ const r=route(s,pass),p=r.passes[pass],i=MOTION_STEPS.findIndex(x=>x.id===id);
+ return {step:{...MOTION_STEPS[i]},index:i,positions:p.travel.map((point,j)=>({...point,id:MOTION_STEPS[j].id,label:MOTION_STEPS[j].label,active:j===i})),turners:r.turners,notice:"走る・跳ぶ・抜ける順序を整理した模式図です。片足跳びは発展の一例で、姿勢、実際の跳躍位置、速度、なわと足の接触時刻を指定しません。"};
+}
+function rotationView(s,mode,index){
+ if(!valid(s)||!ROPE_MODES.some(x=>x.id===mode)||!Number.isInteger(index)||index<0||index>3)throw Error("なわの回転の観察状態が不正です");
+ const m=ROPE_MODES.find(x=>x.id===mode),mirror=x=>s.entry==="left"?x:100-x;
+ const fixed={top:{x:50,y:18,label:"上"},near:{x:20,y:50,label:"入口側"},bottom:{x:50,y:82,label:"下"},far:{x:80,y:50,label:"反対側"}};
+ const points=m.order.map((id,i)=>({id,x:mirror(fixed[id].x),y:fixed[id].y,label:fixed[id].label,active:i===index}));
+ return {mode:m.id,label:m.label,index,points,current:{...points[index]},next:{...points[(index+1)%4]},entry:s.entry,entryMotion:m.entryMotion,direction:m.direction,notice:"回し手を結ぶ方向から見た断面の概念図です。丸印は縄の中央付近の一部分で、縄全体の形や回転半径、床への接触、速さ、児童が入る合図を表しません。実際の課題は先生と確認します。"};
+}
+function motionReferences(){return MOTION_REFS.map(x=>({...x}))}
+
+globalThis.TAIKU_LONG_ROPE={TARGET,initial,valid,transition,view,steps,tasks,route,observationCues,turnCases,turnView,motionSteps,ropeModes,motionView,rotationView,motionReferences};
 })();

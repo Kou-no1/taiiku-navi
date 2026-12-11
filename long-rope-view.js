@@ -8,7 +8,7 @@ let routePass=0;
 const routeFigure=add(root,"figure","long-rope-route");routeFigure.tabIndex=-1;routeFigure.setAttribute("aria-label","八の字の道すじ");
 add(routeFigure,"h5","","八の字の道すじを上から見る");
 const passBar=add(routeFigure,"div","long-rope-buttons no-print");passBar.setAttribute("role","group");passBar.setAttribute("aria-label","通る道すじ");
-const passButtons=[button(passBar,"① 回し手A側から",()=>{routePass=0;turnAnswer=null;drawRoute();drawTurn()}),button(passBar,"② 回し手B側から",()=>{routePass=1;turnAnswer=null;drawRoute();drawTurn()})];
+const passButtons=[button(passBar,"① 回し手A側から",()=>{routePass=0;turnAnswer=null;drawRoute();drawTurn();drawMotion()}),button(passBar,"② 回し手B側から",()=>{routePass=1;turnAnswer=null;drawRoute();drawTurn();drawMotion()})];
 const routeCanvas=add(routeFigure,"div","long-rope-route-canvas");
 const routeCaption=add(routeFigure,"figcaption","small");routeCaption.setAttribute("aria-live","polite");
 const routeNotice=add(routeFigure,"p","small");
@@ -24,6 +24,61 @@ const [a,b,c]=p.travel,arrow={x:b.x+(c.x-b.x)*.58,y:b.y+(c.y-b.y)*.58},angle=Mat
 for(const [i,t] of v.turners.entries()){svg(s,"circle",{cx:x(t),cy:y(t),r:14,fill:"#173c59",stroke:"#fff","stroke-width":2});svg(s,"text",{x:x(t),y:y(t)+5,"text-anchor":"middle","font-weight":"bold","font-size":14,fill:"white"},i===0?"A":"B")}
 svg(s,"circle",{cx:x(v.center),cy:y(v.center),r:10,fill:"#fff",stroke:"#173c59","stroke-width":2});svg(s,"circle",{cx:x(v.highlight),cy:y(v.highlight),r:7,fill:"#e2a329",stroke:"#173c59","stroke-width":2});
 routeCaption.textContent=v.description;routeNotice.textContent=v.notice;
+}
+const motionPanel=add(root,"section","long-rope-motion");motionPanel.setAttribute("aria-label","走る・跳ぶ・抜けると縄の回し方");
+add(motionPanel,"h5","","走る・跳ぶ・抜ける");
+const motionTabs=add(motionPanel,"div","long-rope-buttons no-print");motionTabs.setAttribute("role","group");motionTabs.setAttribute("aria-label","見比べる内容");
+let motionTab="body",motionStep="run",ropeMode="kaburi",ropeIndex=0;
+const motionTabBtns=[["body",button(motionTabs,"動きの流れ",()=>{motionTab="body";drawMotion()})],["rope",button(motionTabs,"なわの回し方",()=>{motionTab="rope";drawMotion()})]];
+const bodyPanel=add(motionPanel,"div","lr-motion-body"),ropePanel=add(motionPanel,"div","lr-motion-rope");
+const bodyBar=add(bodyPanel,"div","long-rope-buttons no-print");bodyBar.setAttribute("role","group");bodyBar.setAttribute("aria-label","走る・跳ぶ・抜けるの場面");
+const bodyBtns=M.motionSteps().map((c,i)=>[c.id,button(bodyBar,(i+1)+" "+c.label,()=>{motionStep=c.id;drawMotion()})]);
+const bodyMap=add(bodyPanel,"div","lr-motion-canvas");bodyMap.setAttribute("aria-hidden","true");
+const bodyStatus=add(bodyPanel,"p","lr-motion-status");bodyStatus.setAttribute("role","status");
+const bodyNote=add(bodyPanel,"p","small");
+const ropeBar=add(ropePanel,"div","long-rope-buttons no-print");ropeBar.setAttribute("role","group");ropeBar.setAttribute("aria-label","回し方");
+const modeBtns=M.ropeModes().map(c=>[c.id,button(ropeBar,c.label,()=>{ropeMode=c.id;ropeIndex=0;drawMotion()})]);
+const ropeMap=add(ropePanel,"div","lr-motion-canvas");ropeMap.setAttribute("aria-hidden","true");
+const ropeStatus=add(ropePanel,"p","lr-motion-status");ropeStatus.setAttribute("role","status");
+const frameBar=add(ropePanel,"div","long-rope-buttons no-print");frameBar.setAttribute("role","group");frameBar.setAttribute("aria-label","なわの観察コマ");
+button(frameBar,"← 前のコマ",()=>{ropeIndex=(ropeIndex+3)%4;drawMotion()});button(frameBar,"次のコマ →",()=>{ropeIndex=(ropeIndex+1)%4;drawMotion()});button(frameBar,"最初のコマ",()=>{ropeIndex=0;drawMotion()});
+const ropeNote=add(ropePanel,"p","small");
+const motionRefs=add(motionPanel,"details","long-rope-route-refs");add(motionRefs,"summary","","先生向け：動きと回し方の参考資料");for(const r of M.motionReferences()){const a=add(motionRefs,"a","",r.title);a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer"}
+function drawMotion(){
+ for(const [id,b] of motionTabBtns)b.setAttribute("aria-pressed",String(id===motionTab));
+ bodyPanel.hidden=motionTab!=="body";ropePanel.hidden=motionTab!=="rope";
+ if(motionTab==="body"){
+ const v=M.motionView(state,routePass,motionStep);
+ for(const [id,b] of bodyBtns)b.setAttribute("aria-pressed",String(id===motionStep));
+ bodyMap.replaceChildren();const s=svg(bodyMap,"svg",{viewBox:"0 0 320 230","aria-hidden":"true"}),x=p=>22+p.x*2.76,y=p=>18+p.y*1.94;
+ svg(s,"rect",{x:4,y:4,width:312,height:222,rx:12,fill:"#eef5f8",stroke:"#829ca8"});
+ svg(s,"line",{x1:x(v.turners[0]),y1:y(v.turners[0]),x2:x(v.turners[1]),y2:y(v.turners[1]),stroke:"#73848c","stroke-width":3,"stroke-dasharray":"5 5"});
+ svg(s,"polyline",{points:v.positions.map(p=>x(p)+","+y(p)).join(" "),fill:"none",stroke:"#176480","stroke-width":6,"stroke-linecap":"round"});
+ for(const [i,t] of v.turners.entries()){svg(s,"circle",{cx:x(t),cy:y(t),r:13,fill:"#173c59",stroke:"white","stroke-width":2});svg(s,"text",{x:x(t),y:y(t)+4,"text-anchor":"middle","font-size":12,"font-weight":"bold",fill:"white"},i===0?"A":"B")}
+ for(const [i,p] of v.positions.entries()){svg(s,"circle",{cx:x(p),cy:y(p),r:p.active?22:17,fill:p.active?"#e2a329":"white",stroke:"#173c59","stroke-width":p.active?3:2});svg(s,"text",{x:x(p),y:y(p)+5,"text-anchor":"middle","font-size":15,"font-weight":"bold",fill:"#173c59"},String(i+1))}
+ svg(s,"text",{x:160,y:215,"text-anchor":"middle","font-size":13,fill:"#173c59"},"入口 → 中央付近 → 出口");
+ bodyStatus.textContent=v.step.label+"｜"+v.step.foot+"。"+v.step.detail;
+ bodyNote.textContent=v.notice;
+ }else{
+ const v=M.rotationView(state,ropeMode,ropeIndex);
+ for(const [id,b] of modeBtns)b.setAttribute("aria-pressed",String(id===ropeMode));
+ ropeMap.replaceChildren();const s=svg(ropeMap,"svg",{viewBox:"0 0 320 270","aria-hidden":"true"}),x=p=>25+p.x*2.7,y=p=>22+p.y*2.16;
+ svg(s,"rect",{x:4,y:4,width:312,height:262,rx:12,fill:"#eef5f8",stroke:"#829ca8"});
+ svg(s,"ellipse",{cx:160,cy:130,rx:81,ry:69,fill:"none",stroke:"#8da2ad","stroke-width":3,"stroke-dasharray":"5 5"});
+ svg(s,"circle",{cx:160,cy:130,r:5,fill:"#526e80"});
+ svg(s,"text",{x:160,y:35,"text-anchor":"middle","font-size":13,"font-weight":"bold",fill:"#173c59"},"上");
+ svg(s,"text",{x:160,y:228,"text-anchor":"middle","font-size":13,"font-weight":"bold",fill:"#173c59"},"下");
+ const near=v.points.find(p=>p.id==="near"),far=v.points.find(p=>p.id==="far");
+ svg(s,"text",{x:x(near),y:53,"text-anchor":"middle","font-size":12,"font-weight":"bold",fill:"#173c59"},"入口側");
+ svg(s,"text",{x:x(far),y:53,"text-anchor":"middle","font-size":12,fill:"#526e80"},"反対側");
+ const ax=x(near)+(v.entry==="left"?-29:29),down=v.entryMotion==="down",start=down?92:167,end=down?167:92;
+ svg(s,"line",{x1:ax,y1:start,x2:ax,y2:end,stroke:"#176480","stroke-width":4,"stroke-linecap":"round"});
+ svg(s,"path",{d:"M "+(ax-8)+" "+(end+(down?-11:11))+" L "+ax+" "+end+" L "+(ax+8)+" "+(end+(down?-11:11)),fill:"none",stroke:"#176480","stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"});
+ for(const p of v.points)svg(s,"circle",{cx:x(p),cy:y(p),r:p.active?10:4,fill:p.active?"#ac5726":"#8da2ad",stroke:"white","stroke-width":2});
+ svg(s,"text",{x:160,y:251,"text-anchor":"middle","font-size":12,fill:"#173c59"},"縄の一部分の位置（断面の模式図）");
+ ropeStatus.textContent=v.label+"｜"+v.direction+"。 "+(v.index+1)+"/4コマ："+v.current.label+" → "+v.next.label;
+ ropeNote.textContent=v.notice;
+ }
 }
 const turnPanel=add(root,"section","long-rope-turn-panel");turnPanel.setAttribute("aria-label","次の人との順番を考える");
 add(turnPanel,"h5","","次の人はどうする？");
@@ -58,7 +113,7 @@ const figure=add(root,"figure","long-rope-figure"),map=add(figure,"div","long-ro
 const learning=add(root,"div","long-rope-learning"),title=add(learning,"strong"),focus=add(learning,"p"),question=add(learning,"p","long-rope-question");
 const issue=add(root,"div","long-rope-issue");add(issue,"h5","","うまくいかないときは？");const choices=add(issue,"div","long-rope-buttons no-print");choices.setAttribute("role","group");choices.setAttribute("aria-label","つまずきから考える");const taskButtons=M.tasks().map(t=>[t.id,button(choices,t.title,()=>change({type:"task",value:t.id}))]);const advice=add(issue,"p","long-rope-advice");
 const safety=add(root,"p","safety small");button(controls,"最初から",()=>change({type:"reset"}));figure.tabIndex=-1;globalThis.TAIKU_LONG_ROPE_PRACTICE_VIEW?.mount(root,phase=>{change({type:"step",value:phase});routeFigure.focus({preventScroll:true});routeFigure.scrollIntoView({block:"start"});});
-function change(action){state=M.transition(state,action);if(action.type==="reset"){routePass=0;turnCase="center";turnAnswer=null}if(action.type==="entry")turnAnswer=null;render()}
-function render(){const v=M.view(state);for(const [id,b] of stepButtons)b.setAttribute("aria-pressed",String(id===state.step));for(const [id,b] of sideButtons)b.setAttribute("aria-pressed",String(id===state.entry));for(const [id,b] of taskButtons)b.setAttribute("aria-pressed",String(id===state.task));markers.replaceChildren();for(const p of v.positions){const marker=add(markers,"div","long-rope-marker "+p.kind,p.label);marker.style.left=p.x+"%";marker.style.top=p.y+"%"}caption.textContent=v.description+" 黄色の「注目」は"+v.step.role+"。";title.textContent=v.step.title+"｜"+v.step.role;focus.textContent=v.step.focus;question.textContent="考えよう："+v.step.question;advice.textContent=v.task?v.task.idea:"困っていることを選んで、次に先生と確認することを考えよう。";safety.textContent=v.warning;drawRoute();drawTurn()}render();return root}
+function change(action){state=M.transition(state,action);if(action.type==="reset"){routePass=0;turnCase="center";turnAnswer=null;motionTab="body";motionStep="run";ropeMode="kaburi";ropeIndex=0}if(action.type==="entry")turnAnswer=null;render()}
+function render(){const v=M.view(state);for(const [id,b] of stepButtons)b.setAttribute("aria-pressed",String(id===state.step));for(const [id,b] of sideButtons)b.setAttribute("aria-pressed",String(id===state.entry));for(const [id,b] of taskButtons)b.setAttribute("aria-pressed",String(id===state.task));markers.replaceChildren();for(const p of v.positions){const marker=add(markers,"div","long-rope-marker "+p.kind,p.label);marker.style.left=p.x+"%";marker.style.top=p.y+"%"}caption.textContent=v.description+" 黄色の「注目」は"+v.step.role+"。";title.textContent=v.step.title+"｜"+v.step.role;focus.textContent=v.step.focus;question.textContent="考えよう："+v.step.question;advice.textContent=v.task?v.task.idea:"困っていることを選んで、次に先生と確認することを考えよう。";safety.textContent=v.warning;drawRoute();drawTurn();drawMotion()}render();return root}
 globalThis.TAIKU_LONG_ROPE_VIEW={mount};
 })();
