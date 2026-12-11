@@ -162,6 +162,33 @@ globalThis.TAIKU_VISUALS = {
         "width": 1629,
         "height": 543
       }
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "short-rope-sequence-v1",
+      "practiceId": "short-rope",
+      "source": "GPT Images",
+      "generatedAt": "2026-12-11",
+      "generationId": "ad957cee-7234-420e-a6ce-0ad920d05a44",
+      "reviewStatus": "rejected",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "alt": "体育館で同じ児童が短なわの準備、跳躍、着地を行う三場面の写真調生成画像。縄の接続と通過位置が曖昧なため採用不可。",
+      "note": "要再生成。3場面に全身と両持ち手は写るが、準備時のなわと足の重なり、跳躍時のなわの正確な通過位置、着地時の右持ち手からなわへの接続を判別できない。一本のなわの連続した経路を確認できる原画に描き直す。児童向け公開・掲示・動作見本に使用しない。",
+      "original": {
+        "path": "assets/visuals/originals/short-rope-v1.png",
+        "sha256": "7222adc8545406d713b9ecc977290178490736155f48a094e8dab00ab982ccce",
+        "bytes": 2138623,
+        "width": 2172,
+        "height": 724
+      },
+      "web": {
+        "path": "assets/visuals/drafts/short-rope-v1.webp",
+        "sha256": "248d6f5f4543abd64f5ab33a64e607cf6f7201d7a0b999c51131a5aea876d7ab",
+        "bytes": 131940,
+        "width": 1629,
+        "height": 543
+      }
     }
   ],
   "reviewChecks": [
@@ -262,14 +289,6 @@ globalThis.TAIKU_VISUALS = {
       "camera": "走路外から周回の様子",
       "frames": "開始・途中・終了",
       "review": "顔や個人情報の映り込み・暑さ・休息を確認"
-    },
-    {
-      "practiceId": "short-rope",
-      "title": "短なわ",
-      "status": "planned",
-      "camera": "全身と縄が入る側面",
-      "frames": "準備・縄の通過・着地",
-      "review": "縄の長さ、周囲との間隔"
     },
     {
       "practiceId": "long-rope",

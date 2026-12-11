@@ -7,9 +7,11 @@ const SKILLS=[
 {id:"cross",name:"交差跳び",reading:"こうさとび",direction:"前回し",pattern:["cross"],turns:1,description:"腕を体の前で交差した状態を保って跳び続ける。",focus:"あや跳びのように毎回開くのではなく、交差を保つ点を観察する。",prepare:"なわを止めた状態で、交差した腕となわの位置を先生と確かめる。",practice:"先生と、交差する動きや自分に合う跳び方を選ぶ。",reflect:"あや跳びとの違いを説明できた？",issues:[["switch","あや跳びと混ざってしまう","開く・交差を繰り返す技と、交差を保つ技を比べてから課題を選ぶ。"],["catch","なわが引っかかる","なわの位置と長さを先生に確認し、易しい基本技に戻る。"]]},
 {id:"double",name:"二重跳び",reading:"にじゅうとび",direction:"前回し",pattern:["open"],turns:2,description:"1回のジャンプの間に、なわを2回足元に通す。",focus:"ジャンプの回数となわが通る回数が違うことを観察する。",prepare:"実演などを見て、1回のジャンプに何回なわが通るかを数える。",practice:"前跳びなどの基礎と体調を確認し、挑戦するかは先生と相談して選ぶ。高く跳ぶことや回数を競うことを求めない。",reflect:"ジャンプ1回となわ2回の違いを説明できた？",issues:[["turns","なわが2回通る感覚が分からない","画面で回数の違いを比べ、先生の実演や監修済み動画を観察する。"],["rhythm","力んでしまう・疲れる","休憩や観察を選び、先生と基本技に戻るなど課題を調整する。"]]}
 ];
+const PASS_SCENES=[{"id":"before","label":"通る前","foot":"足元","rope":"なわの注目点","zone":"front","explain":"前回しでは、なわが前方から足元へ近づく場面があります。"},{"id":"under","label":"足元を通る","foot":"足元","rope":"なわの注目点","zone":"under","explain":"足元をなわが通る場面です。足となわの前後の位置を見比べよう。"},{"id":"after","label":"通った後","foot":"足元","rope":"なわの注目点","zone":"back","explain":"なわは後方へ通り過ぎます。足の着地と次の動きを見本で観察しよう。"}];
 const PHASES=[{id:"observe",label:"違いを見る"},{id:"prepare",label:"準備を確かめる"},{id:"practice",label:"先生と試す"},{id:"reflect",label:"ふり返る"}];
 const NEXT=[{id:"again",label:"同じ課題をもう一度"},{id:"easy",label:"易しい課題に戻る"},{id:"ask",label:"先生と相談する"},{id:"rest",label:"休む・観察する"}];
 const get=id=>SKILLS.find(s=>s.id===id),clone=s=>({...s,pattern:[...s.pattern],issues:s.issues.map(([id,title,tip])=>({id,title,tip}))});
+function passScenes(s){if(!valid(s)||s.skill!=="forward")return [];return PASS_SCENES.map(x=>({...x}))}
 function targets(){return Object.keys(TARGETS)}
 function allowed(card){return Object.hasOwn(TARGETS,card)?[...TARGETS[card]]:[]}
 function aliases(card){return allowed(card).flatMap(id=>{const s=get(id);return [s.name,s.reading]})}
@@ -29,5 +31,5 @@ case "reset":return initial(s.card,s.skill);
 default:throw Error("操作が不正です")}}
 function sequence(sk){return Array.from({length:4},(_,i)=>({hop:i+1,arms:sk.pattern[i%sk.pattern.length],turns:sk.turns,turnLabel:sk.turns===1?"1回":"2回"}))}
 function view(s){if(!valid(s))throw Error("状態が不正です");const sk=get(s.skill),seq=sequence(sk),phase=PHASES.find(p=>p.id===s.phase),tip={observe:sk.focus,prepare:sk.prepare,practice:sk.practice,reflect:sk.reflect}[s.phase];return {skill:clone(sk),phase:{...phase},tip,sequence:seq,current:seq[s.hop],totalTurns:seq.reduce((n,x)=>n+x.turns,0),comparisons:skills(s.card).map(v=>({id:v.id,name:v.name,direction:v.direction,pattern:v.pattern.map(a=>a==="open"?"開く":"交差"),turns:v.turns})),issue:sk.issues.find(x=>x[0]===s.issue)?.[2]||null,checks:checkItems(s).map(x=>({...x,checked:s.checked.includes(x.id)})),next:NEXT.find(x=>x.id===s.next)?.label||null,notice:"回数と腕の状態の違いを考える模式表示です。人体・なわの軌道・跳ぶ高さ・速度・タイミングの見本ではありません。実技の達成判定や進級許可ではなく、先生と自分に合う課題を選びます。",countNote:"この表示はジャンプと、なわが足元を通る回数を別々に数えます。あや跳びなどの学校・大会の数え方は異なることがあるので、計測前に先生とそろえましょう。"}}
-globalThis.TAIKU_SHORT_ROPE={targets,allowed,aliases,skills,phases,nextOptions,initial,valid,transition,view};
+globalThis.TAIKU_SHORT_ROPE={targets,allowed,aliases,skills,phases,nextOptions,initial,valid,transition,view,passScenes};
 })();
