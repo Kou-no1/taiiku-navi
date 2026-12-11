@@ -953,16 +953,168 @@ const TOPICS={
       "tip": "発展技を一人で試さず、先生と見学や支持遊びなど自分に合う課題を選ぼう。"
     }
   ]
+},
+"vaultcompare":{
+  "title": "跳び箱｜開脚跳びとかかえ込み跳び",
+  "goal": "二つの技に共通する動きと、足の動きの違いを見つける。かかえ込み跳びは開脚跳びの発展技。",
+  "question": "この足の動きが見られるのは、どちらの技？",
+  "correct": "tuck",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.84 基本技と発展技）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=88"
+    },
+    {
+      "title": "同解説（p.128 かかえ込み跳びと配慮例）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=132"
+    }
+  ],
+  "examples": [
+    {
+      "id": "tuck",
+      "label": "例A",
+      "diagram": "vaultcompare",
+      "legMotion": "足をかかえ込む",
+      "correct": "tuck",
+      "explain": "助走・両足の踏み切り・着手から跳び越し・着地。足の動きは、かかえ込む例です。",
+      "feedback": "かかえ込み跳びです。足をかかえ込んで跳び越す点に注目します。"
+    },
+    {
+      "id": "open",
+      "label": "例B",
+      "diagram": "vaultcompare",
+      "legMotion": "足を左右に開く",
+      "correct": "open",
+      "explain": "助走・両足の踏み切り・着手から跳び越し・着地。足の動きは、左右に開く例です。",
+      "feedback": "開脚跳びです。足を左右に開く点に注目します。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "open",
+      "label": "開脚跳び"
+    },
+    {
+      "id": "tuck",
+      "label": "かかえ込み跳び"
+    }
+  ],
+  "feedback": "足の動きの違いを観察する問題です。",
+  "issues": [
+    {
+      "label": "足をかかえ込む動きが分からない",
+      "tip": "先生の見本や確認した資料で、着手と足の位置の変化を見よう。先生が用意した易しい課題に戻ることもできます。"
+    },
+    {
+      "label": "開脚跳びと同じ動きになる",
+      "tip": "両足で踏み切ることなどの共通点と、足を開くか、かかえ込むかの違いを見比べよう。発展技を無理に行う必要はありません。"
+    }
+  ]
+},
+"vaultphase":{
+  "title": "跳び箱｜共通する四つの観察場面",
+  "goal": "助走、両足の踏み切り、着手と跳び越し、着地のつながりを知り、自分の課題を先生と選ぶ。",
+  "question": "開脚跳びとかかえ込み跳びに共通する踏み切りは？",
+  "correct": "both",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.84 基本技と発展技）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=88"
+    },
+    {
+      "title": "同解説（p.128 かかえ込み跳びと配慮例）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=132"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "助走",
+      "diagram": "sequence",
+      "phases": [
+        "助走",
+        "両足で踏み切る",
+        "着手・跳び越し",
+        "着地"
+      ],
+      "active": 0,
+      "explain": "先生の見本で助走と次の踏み切りのつながりを観察する。走る速さや助走距離を一律に決めない。"
+    },
+    {
+      "id": "phase1",
+      "label": "両足で踏み切る",
+      "diagram": "sequence",
+      "phases": [
+        "助走",
+        "両足で踏み切る",
+        "着手・跳び越し",
+        "着地"
+      ],
+      "active": 1,
+      "explain": "二つの技とも助走から両足で踏み切る場面がある。踏み切りと着手のつながりを観察する。"
+    },
+    {
+      "id": "phase2",
+      "label": "着手・跳び越し",
+      "diagram": "sequence",
+      "phases": [
+        "助走",
+        "両足で踏み切る",
+        "着手・跳び越し",
+        "着地"
+      ],
+      "active": 2,
+      "explain": "手で支える場面から跳び越す場面を見比べる。開脚跳びでは足を左右に開き、かかえ込み跳びでは足をかかえ込む。手足の接地点や離れる時刻はこの表示から決めない。"
+    },
+    {
+      "id": "phase3",
+      "label": "着地",
+      "diagram": "sequence",
+      "phases": [
+        "助走",
+        "両足で踏み切る",
+        "着手・跳び越し",
+        "着地"
+      ],
+      "active": 3,
+      "explain": "足元と着地場所、終わりの姿勢を先生の見本で確かめる。着地の前後を含めて動きを振り返る。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "both",
+      "label": "両足で踏み切る"
+    },
+    {
+      "id": "one",
+      "label": "必ず片足で踏み切る"
+    },
+    {
+      "id": "none",
+      "label": "踏み切りはない"
+    }
+  ],
+  "feedback": "どちらも助走から両足で踏み切り、着手して跳び越え、着地する技です。器具や補助、練習の場は先生が判断します。",
+  "issues": [
+    {
+      "label": "踏み切りから着手がつながらない",
+      "tip": "先生が設定した前段階や跳び越しやすい場で、動きのつながりを観察しよう。段数や速さを競わなくてよい。"
+    },
+    {
+      "label": "着地がこわい・不安がある",
+      "tip": "活動を止めて先生に伝えよう。着地場所と用具を先生と確認し、易しい課題や見学を選ぼう。"
+    }
+  ]
 }
 };
 
-const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"b-front":["frontdown","grip"],"b-knee":["kneeswing","grip"],"b-support":["barcycle","grip"],"m-forward":["mat"],"m-open":["straddle"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
+const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"b-front":["frontdown","grip"],"b-knee":["kneeswing","grip"],"b-support":["barcycle","grip"],"m-forward":["mat"],"m-open":["straddle"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support","vaultcompare","vaultphase"],"v-tuck":["vaultcompare","vaultphase","support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
 function allowed(card){return Object.hasOwn(TARGETS,card)&&D.cards.some(c=>c.id===card)?[...TARGETS[card]]:[]}
 function initial(card,topic){const ids=allowed(card);if(!ids.length)throw Error("対象外の教材です");const t=ids.includes(topic)?topic:ids[0];return {card,topic:t,example:TOPICS[t].examples[0].id,answer:null,issue:null,next:null}}
 function linked(card,topic,example){if(!allowed(card).includes(topic)||typeof example!=="string")return null;const t=TOPICS[topic];if(!t.examples.some(e=>e.id===example))return null;return {...initial(card,topic),example}}
 function valid(s){if(!s||!allowed(s.card).includes(s.topic))return false;const t=TOPICS[s.topic];return t.examples.some(x=>x.id===s.example)&&(s.answer===null||t.answers.some(x=>x.id===s.answer))&&(s.issue===null||Number.isInteger(s.issue)&&s.issue>=0&&s.issue<t.issues.length)&&(s.next===null||NEXT.some(x=>x.id===s.next))}
-function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle"||s.topic==="barcycle")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
+function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle"||s.topic==="barcycle"||s.topic==="vaultcompare")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
 function contactMap(s,direction){if(!valid(s)||s.topic!=="side"||!["right","left"].includes(direction))throw Error("接地順序の観察状態が不正です");const e=TOPICS.side.examples.find(x=>x.id===s.example);return {direction,active:e.active,points:e.phases.map((label,i)=>({index:i,label,kind:i<2?"hand":"foot",x:direction==="right"?20+i*20:80-i*20,active:i===e.active})),description:(direction==="right"?"左から右へ":"右から左へ")+"進む例。手・手・足・足の順。いま注目するのは"+e.label+"。",notice:"接地の順番だけを示す模式図です。左右どちらの手足を使うか、接地点の間隔、手足が同時に接地している時間、体の向き・実技姿勢は指定しません。実際に試す課題や場は先生と選びましょう。"}}
-function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":s.topic==="barcycle"?" 技の特徴を区別する問題で、実技の合否を判定しません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
+function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":(s.topic==="barcycle"||s.topic==="vaultcompare")?" 技の特徴を区別する問題で、実技の合否を判定しません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
 globalThis.TAIKU_APPARATUS_FOCUS={allowed,initial,linked,valid,transition,view,contactMap};
 })();

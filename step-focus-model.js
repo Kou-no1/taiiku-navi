@@ -1,6 +1,12 @@
 (()=>{"use strict";
 const D=globalThis.TAIKU_STEP_FOCUS_DATA,copy=x=>JSON.parse(JSON.stringify(x)),get=id=>D.find(x=>x.id===id),plain=s=>String(s).replace(/<rt>[\s\S]*?<\/rt>/g,"").replace(/<[^>]*>/g,"").trim();
 const STUDY={
+  "tobibako-heikkyaku:01": {"focus":"vaultcompare","example":"open","label":"開脚跳びとかかえ込み跳びを比べる"},
+  "tobibako-heikkyaku:02": {"focus":"vaultphase","example":"phase1","label":"両足の踏み切りを確認する"},
+  "tobibako-heikkyaku:03": {"focus":"vaultcompare","example":"tuck","label":"足をかかえ込む動きの特徴を見る"},
+  "tobibako-heikkyaku:04": {"focus":"support","example":"hands-knees","label":"両手で体を支える観察教材を見る"},
+  "tobibako-heikkyaku:05": {"focus":"vaultphase","example":"phase2","label":"着手から跳び越しのつながりを見る"},
+  "tobibako-heikkyaku:06": {"focus":"vaultphase","example":"phase3","label":"着地の観察点を見る"},
   "tetsubo-maemawari:01": {"focus":"frontdown","example":"phase0","label":"支持の姿勢を観察する"},
   "tetsubo-maemawari:02": {"focus":"grip","example":"over","label":"親指と握り方を確認する"},
   "tetsubo-maemawari:03": {"focus":"frontdown","example":"phase1","label":"前へ回る場面を観察する"},
