@@ -85,5 +85,24 @@ function rotationView(s,mode,index){
 }
 function motionReferences(){return MOTION_REFS.map(x=>({...x}))}
 
-globalThis.TAIKU_LONG_ROPE={TARGET,initial,valid,transition,view,steps,tasks,route,observationCues,turnCases,turnView,motionSteps,ropeModes,motionView,rotationView,motionReferences};
+
+const RHYTHM_CASES=[
+ {id:"aligned",label:"例A",a:[1,2,3,4],b:[1,2,3,4],answer:"aligned",detail:"二人の目印は同じ拍でそろっているね。回し手同士で合図とリズムを確かめよう。"},
+ {id:"offset",label:"例B",a:[1,2,3,4],b:[4,1,2,3],answer:"offset",detail:"二人とも順に動いているけれど、動きの位置が1拍ずれている例だね。いったん活動を止め、先生と合図をそろえよう。"},
+ {id:"stopped",label:"例C",a:[1,2,3,4],b:[1,2,null,null],answer:"stopped",detail:"Bの目印が途中で止まっているね。片方だけで続けず、先生と決めた中止の合図で二人とも止まり、周りを確認しよう。"}
+];
+const RHYTHM_ANSWERS=[{id:"aligned",label:"二人がそろっている"},{id:"offset",label:"動きの位置がずれている"},{id:"stopped",label:"片方が途中で止まる"}];
+const RHYTHM_REFS=[
+ {title:"明治図書『楽しい体育の授業』2023年12月号：長なわ指導の基礎基本（公開本文抜粋）",url:"https://www.meijitosho.co.jp/edudb/detail.asp?code=11411_036.1"},
+ {title:"日本スポーツ協会 ACP：大波、小波（リズムと周囲の確認）",url:"https://www.japan-sports.or.jp/Portals/0/acp/parentandchildren_20.html"}
+];
+function rhythmCases(){return RHYTHM_CASES.map(x=>({id:x.id,label:x.label}))}
+function rhythmView(id,beat,answer=null){
+ const c=RHYTHM_CASES.find(x=>x.id===id);
+ if(!c||!Number.isInteger(beat)||beat<0||beat>3||!(answer===null||RHYTHM_ANSWERS.some(x=>x.id===answer)))throw Error("回し手のリズムの観察状態が不正です");
+ const cell=(value,index)=>({value,label:value===null?"停止":String(value),active:index===beat});
+ return {id:c.id,beat,rows:[{id:"A",label:"回し手A",cells:c.a.map(cell)},{id:"B",label:"回し手B",cells:c.b.map(cell)}],choices:RHYTHM_ANSWERS.map(x=>({...x})),status:(beat+1)+"拍目：A "+(c.a[beat]??"停止")+" ／ B "+(c.b[beat]??"停止"),feedback:answer===null?null:{match:answer===c.answer,text:c.detail},notice:"数字は二人の動きを比べるための目印です。実際の腕の角度、回転の速さ、回数、縄の形や入る合図を表しません。実技は先生と確認します。",sources:RHYTHM_REFS.map(x=>({...x}))};
+}
+
+globalThis.TAIKU_LONG_ROPE={TARGET,initial,valid,transition,view,steps,tasks,route,observationCues,turnCases,turnView,motionSteps,ropeModes,motionView,rotationView,motionReferences,rhythmCases,rhythmView};
 })();

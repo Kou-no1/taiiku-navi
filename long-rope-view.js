@@ -25,11 +25,11 @@ for(const [i,t] of v.turners.entries()){svg(s,"circle",{cx:x(t),cy:y(t),r:14,fil
 svg(s,"circle",{cx:x(v.center),cy:y(v.center),r:10,fill:"#fff",stroke:"#173c59","stroke-width":2});svg(s,"circle",{cx:x(v.highlight),cy:y(v.highlight),r:7,fill:"#e2a329",stroke:"#173c59","stroke-width":2});
 routeCaption.textContent=v.description;routeNotice.textContent=v.notice;
 }
-const motionPanel=add(root,"section","long-rope-motion");motionPanel.setAttribute("aria-label","走る・跳ぶ・抜けると縄の回し方");
-add(motionPanel,"h5","","走る・跳ぶ・抜ける");
+const motionPanel=add(root,"section","long-rope-motion");motionPanel.setAttribute("aria-label","動き・縄の回し方・回し手のリズム");
+add(motionPanel,"h5","","動きとなわのリズム");motionPanel.tabIndex=-1;
 const motionTabs=add(motionPanel,"div","long-rope-buttons no-print");motionTabs.setAttribute("role","group");motionTabs.setAttribute("aria-label","見比べる内容");
-let motionTab="body",motionStep="run",ropeMode="kaburi",ropeIndex=0;
-const motionTabBtns=[["body",button(motionTabs,"動きの流れ",()=>{motionTab="body";drawMotion()})],["rope",button(motionTabs,"なわの回し方",()=>{motionTab="rope";drawMotion()})]];
+let motionTab="body",motionStep="run",ropeMode="kaburi",ropeIndex=0,rhythmCase="aligned",rhythmBeat=0,rhythmAnswer=null;
+const motionTabBtns=[["body",button(motionTabs,"動きの流れ",()=>{motionTab="body";drawMotion()})],["rope",button(motionTabs,"なわの回し方",()=>{motionTab="rope";drawMotion()})],["rhythm",button(motionTabs,"回し手のリズム",()=>{motionTab="rhythm";drawMotion()})]];
 const bodyPanel=add(motionPanel,"div","lr-motion-body"),ropePanel=add(motionPanel,"div","lr-motion-rope");
 const bodyBar=add(bodyPanel,"div","long-rope-buttons no-print");bodyBar.setAttribute("role","group");bodyBar.setAttribute("aria-label","走る・跳ぶ・抜けるの場面");
 const bodyBtns=M.motionSteps().map((c,i)=>[c.id,button(bodyBar,(i+1)+" "+c.label,()=>{motionStep=c.id;drawMotion()})]);
@@ -43,10 +43,39 @@ const ropeStatus=add(ropePanel,"p","lr-motion-status");ropeStatus.setAttribute("
 const frameBar=add(ropePanel,"div","long-rope-buttons no-print");frameBar.setAttribute("role","group");frameBar.setAttribute("aria-label","なわの観察コマ");
 button(frameBar,"← 前のコマ",()=>{ropeIndex=(ropeIndex+3)%4;drawMotion()});button(frameBar,"次のコマ →",()=>{ropeIndex=(ropeIndex+1)%4;drawMotion()});button(frameBar,"最初のコマ",()=>{ropeIndex=0;drawMotion()});
 const ropeNote=add(ropePanel,"p","small");
+const rhythmPanel=add(motionPanel,"div","lr-rhythm-panel");
+add(rhythmPanel,"h5","","二人のリズムを見比べよう");
+const rhythmBar=add(rhythmPanel,"div","long-rope-buttons no-print");rhythmBar.setAttribute("role","group");rhythmBar.setAttribute("aria-label","回し手のリズムの例");
+const rhythmBtns=M.rhythmCases().map(c=>[c.id,button(rhythmBar,c.label,()=>{if(rhythmCase!==c.id){rhythmCase=c.id;rhythmBeat=0;rhythmAnswer=null}drawMotion()})]);
+const rhythmGrid=add(rhythmPanel,"div","lr-rhythm-grid");
+const beatBar=add(rhythmPanel,"div","long-rope-buttons no-print");beatBar.setAttribute("role","group");beatBar.setAttribute("aria-label","観察する拍");
+const beatBtns=Array.from({length:4},(_,i)=>button(beatBar,(i+1)+"拍目",()=>{rhythmBeat=i;drawMotion()}));
+const rhythmStatus=add(rhythmPanel,"p","lr-rhythm-status");rhythmStatus.setAttribute("role","status");
+add(rhythmPanel,"p","lr-rhythm-question","4拍を通して、二人の動きはどうなっている？");
+const rhythmAnswers=add(rhythmPanel,"div","long-rope-buttons no-print");rhythmAnswers.setAttribute("role","group");rhythmAnswers.setAttribute("aria-label","リズムの比較問題");
+const rhythmAnswerBtns=M.rhythmView(rhythmCase,rhythmBeat).choices.map(c=>[c.id,button(rhythmAnswers,c.label,()=>{rhythmAnswer=c.id;drawMotion()})]);
+const rhythmFeedback=add(rhythmPanel,"p","lr-rhythm-feedback");rhythmFeedback.setAttribute("role","status");
+const rhythmNotice=add(rhythmPanel,"p","small");
+const rhythmRefs=add(rhythmPanel,"details","long-rope-route-refs");add(rhythmRefs,"summary","","先生向け：リズムの参考資料");for(const r of M.rhythmView(rhythmCase,0).sources){const a=add(rhythmRefs,"a","",r.title);a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer"}
+function drawRhythm(){
+ const v=M.rhythmView(rhythmCase,rhythmBeat,rhythmAnswer);
+ for(const [id,b] of rhythmBtns)b.setAttribute("aria-pressed",String(id===rhythmCase));
+ for(const [i,b] of beatBtns.entries())b.setAttribute("aria-pressed",String(i===rhythmBeat));
+ for(const [id,b] of rhythmAnswerBtns)b.setAttribute("aria-pressed",String(id===rhythmAnswer));
+ rhythmGrid.replaceChildren();
+ const table=add(rhythmGrid,"table","lr-rhythm-table");const caption=add(table,"caption","","4拍の動きの目印");
+ const header=add(add(table,"thead"),"tr");add(header,"th","","回し手").scope="col";
+ for(let i=0;i<4;i++){const th=add(header,"th",i===rhythmBeat?"current":"",(i+1)+"拍");th.scope="col"}
+ const tbody=add(table,"tbody");
+ for(const row of v.rows){const tr=add(tbody,"tr");add(tr,"th","",row.label).scope="row";for(const cell of row.cells){const td=add(tr,"td",cell.active?"current":"");const mark=add(td,"span","lr-rhythm-mark"+(cell.value===null?" stopped":""),cell.label);if(cell.active)mark.setAttribute("aria-label","選択中の拍："+cell.label)}}
+ rhythmStatus.textContent=v.status;
+ rhythmFeedback.textContent=v.feedback?(v.feedback.match?"動きの違いを見つけたね！ ":"二人の4拍をもう一度比べよう。 ")+v.feedback.text:"例を選び、二人の数字の並びを見比べよう。";
+ rhythmNotice.textContent=v.notice;
+}
 const motionRefs=add(motionPanel,"details","long-rope-route-refs");add(motionRefs,"summary","","先生向け：動きと回し方の参考資料");for(const r of M.motionReferences()){const a=add(motionRefs,"a","",r.title);a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.referrerPolicy="no-referrer"}
 function drawMotion(){
  for(const [id,b] of motionTabBtns)b.setAttribute("aria-pressed",String(id===motionTab));
- bodyPanel.hidden=motionTab!=="body";ropePanel.hidden=motionTab!=="rope";
+ bodyPanel.hidden=motionTab!=="body";ropePanel.hidden=motionTab!=="rope";rhythmPanel.hidden=motionTab!=="rhythm";
  if(motionTab==="body"){
  const v=M.motionView(state,routePass,motionStep);
  for(const [id,b] of bodyBtns)b.setAttribute("aria-pressed",String(id===motionStep));
@@ -59,7 +88,7 @@ function drawMotion(){
  svg(s,"text",{x:160,y:215,"text-anchor":"middle","font-size":13,fill:"#173c59"},"入口 → 中央付近 → 出口");
  bodyStatus.textContent=v.step.label+"｜"+v.step.foot+"。"+v.step.detail;
  bodyNote.textContent=v.notice;
- }else{
+ }else if(motionTab==="rope"){
  const v=M.rotationView(state,ropeMode,ropeIndex);
  for(const [id,b] of modeBtns)b.setAttribute("aria-pressed",String(id===ropeMode));
  ropeMap.replaceChildren();const s=svg(ropeMap,"svg",{viewBox:"0 0 320 270","aria-hidden":"true"}),x=p=>25+p.x*2.7,y=p=>22+p.y*2.16;
@@ -78,7 +107,7 @@ function drawMotion(){
  svg(s,"text",{x:160,y:251,"text-anchor":"middle","font-size":12,fill:"#173c59"},"縄の一部分の位置（断面の模式図）");
  ropeStatus.textContent=v.label+"｜"+v.direction+"。 "+(v.index+1)+"/4コマ："+v.current.label+" → "+v.next.label;
  ropeNote.textContent=v.notice;
- }
+ }else{drawRhythm()}
 }
 const turnPanel=add(root,"section","long-rope-turn-panel");turnPanel.setAttribute("aria-label","次の人との順番を考える");
 add(turnPanel,"h5","","次の人はどうする？");
@@ -112,8 +141,8 @@ function drawTurn(){
 const figure=add(root,"figure","long-rope-figure"),map=add(figure,"div","long-rope-map");map.setAttribute("aria-hidden","true");add(map,"div","long-rope-zone","活動する場所");add(map,"div","long-rope-axis");const markers=add(map,"div","long-rope-markers");const caption=add(figure,"figcaption","small");caption.setAttribute("aria-live","polite");
 const learning=add(root,"div","long-rope-learning"),title=add(learning,"strong"),focus=add(learning,"p"),question=add(learning,"p","long-rope-question");
 const issue=add(root,"div","long-rope-issue");add(issue,"h5","","うまくいかないときは？");const choices=add(issue,"div","long-rope-buttons no-print");choices.setAttribute("role","group");choices.setAttribute("aria-label","つまずきから考える");const taskButtons=M.tasks().map(t=>[t.id,button(choices,t.title,()=>change({type:"task",value:t.id}))]);const advice=add(issue,"p","long-rope-advice");
-const safety=add(root,"p","safety small");button(controls,"最初から",()=>change({type:"reset"}));figure.tabIndex=-1;globalThis.TAIKU_LONG_ROPE_PRACTICE_VIEW?.mount(root,phase=>{change({type:"step",value:phase});routeFigure.focus({preventScroll:true});routeFigure.scrollIntoView({block:"start"});});
-function change(action){state=M.transition(state,action);if(action.type==="reset"){routePass=0;turnCase="center";turnAnswer=null;motionTab="body";motionStep="run";ropeMode="kaburi";ropeIndex=0}if(action.type==="entry")turnAnswer=null;render()}
+const safety=add(root,"p","safety small");button(controls,"最初から",()=>change({type:"reset"}));figure.tabIndex=-1;globalThis.TAIKU_LONG_ROPE_PRACTICE_VIEW?.mount(root,phase=>{change({type:"step",value:phase});routeFigure.focus({preventScroll:true});routeFigure.scrollIntoView({block:"start"});},()=>{motionTab="rhythm";drawMotion();motionPanel.focus({preventScroll:true});motionPanel.scrollIntoView({block:"start"});});
+function change(action){state=M.transition(state,action);if(action.type==="reset"){routePass=0;turnCase="center";turnAnswer=null;motionTab="body";motionStep="run";ropeMode="kaburi";ropeIndex=0;rhythmCase="aligned";rhythmBeat=0;rhythmAnswer=null}if(action.type==="entry")turnAnswer=null;render()}
 function render(){const v=M.view(state);for(const [id,b] of stepButtons)b.setAttribute("aria-pressed",String(id===state.step));for(const [id,b] of sideButtons)b.setAttribute("aria-pressed",String(id===state.entry));for(const [id,b] of taskButtons)b.setAttribute("aria-pressed",String(id===state.task));markers.replaceChildren();for(const p of v.positions){const marker=add(markers,"div","long-rope-marker "+p.kind,p.label);marker.style.left=p.x+"%";marker.style.top=p.y+"%"}caption.textContent=v.description+" 黄色の「注目」は"+v.step.role+"。";title.textContent=v.step.title+"｜"+v.step.role;focus.textContent=v.step.focus;question.textContent="考えよう："+v.step.question;advice.textContent=v.task?v.task.idea:"困っていることを選んで、次に先生と確認することを考えよう。";safety.textContent=v.warning;drawRoute();drawTurn();drawMotion()}render();return root}
 globalThis.TAIKU_LONG_ROPE_VIEW={mount};
 })();
