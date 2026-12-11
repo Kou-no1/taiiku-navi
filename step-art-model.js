@@ -135,6 +135,34 @@ const ASSETS=[ASSET,{
     "sha256": "53e1ec58360bbdfca697b0807d7898356f8f0366afbc3d548a23809b83934bf0"
   },
   "reviewLabel": "中央付近の着手・器具の向き（比較候補）"
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "tetsubo-sakaagari-step-03-v1",
+  "stepId": "tetsubo-sakaagari:03",
+  "kind": "position-reference",
+  "generationId": "9a827f09-8b1f-4a2c-a560-27479e4ca824",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "校庭の低い鉄棒を両手で握り、両足を地面につけ、ひじを曲げて上体を棒の方へ傾けた児童の生成画像。",
+  "note": "低鉄棒・両足の接地・ひじの曲がり・腹部と棒の相対位置を確認する静止比較候補。上体が棒の向こう側へ傾いており、逆上がりの引きつけの正しい姿勢や回転の見本ではない。同じ視点の遠い例は未制作。手指、器具の高さ・固定・地面の状態、学年相応の体格は教師が確認する。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/tetsubo-sakaagari-step-03-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 3022072,
+    "sha256": "e6bcd1834adc0c217b99a5125543451d464cb8f88e91de1bcefd0284a774e695"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/tetsubo-sakaagari-step-03-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 402864,
+    "sha256": "56af795f422a65ab194eb6149b0f165024eca7cf0e6b5593dd885d3b6fdde9fe"
+  },
+  "reviewLabel": "低鉄棒・ひじと体の位置（静止比較候補）"
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
