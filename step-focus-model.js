@@ -1,6 +1,9 @@
 (()=>{"use strict";
 const D=globalThis.TAIKU_STEP_FOCUS_DATA,copy=x=>JSON.parse(JSON.stringify(x)),get=id=>D.find(x=>x.id===id),plain=s=>String(s).replace(/<rt>[\s\S]*?<\/rt>/g,"").replace(/<[^>]*>/g,"").trim();
 const STUDY={
+  "mat-kaikyaku:03": {"focus":"straddle","example":"inside","label":"足の接地と両手の支えを観察する"},
+  "mat-kaikyaku:04": {"focus":"straddle","example":"inside","label":"脚の間の両手と足を比べる"},
+  "mat-kaikyaku:05": {"focus":"straddle","example":"standing","label":"開脚立ちの終わりを観察する"},
   "mat-zenten:01": {
     "focus": "mat",
     "example": "shoulder",

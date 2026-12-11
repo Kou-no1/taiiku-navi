@@ -247,6 +247,34 @@ const ASSETS=[ASSET,{
     "sha256": "10544601095b317ea458c4b7d71fc22940c1862d4a132df441c5326621bc59ea"
   },
   "reviewLabel": "両肩と両手の位置（静止観察候補）"
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "mat-kaikyaku-step-05-v1",
+  "stepId": "mat-kaikyaku:05",
+  "kind": "position-reference",
+  "generationId": "a77cdbc1-9282-406f-bbc4-def6cebe7d61",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館の青いマットの上で児童が両足を左右に開いて立っている正面からの写真調生成画像。",
+  "note": "開脚立ちの静止姿勢と両足の位置を観察する候補。前転からの足裏の接地、両手による支え、荷重移動、起き上がりの連続動作の見本ではない。正確な開脚幅・足の向き・安定性は画像から判定しない。靴の扱い、マットの固定、体格は教師が確認する。児童向け公開・掲示不可。",
+  "reviewLabel": "開脚立ち・両足の位置（静止観察候補）",
+  "original": {
+    "path": "assets/step-art/originals/mat-kaikyaku-step-05-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2175306,
+    "sha256": "ae73410221823156c75201869e14101598c9b634c66fc502d05133ba4ac299f4"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/mat-kaikyaku-step-05-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 161820,
+    "sha256": "87c1cf35061721a2bab0b907806b7bad3e7925746eed013f8d81aa7a48c8a977"
+  }
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;

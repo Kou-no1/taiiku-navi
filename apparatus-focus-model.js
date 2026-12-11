@@ -623,16 +623,104 @@ const TOPICS={
       "tip": "倒立などを無理に試さず、先生と支持遊びや見学から課題を選ぼう。"
     }
   ]
+},
+"straddle":{
+  "title": "開脚前転｜足の接地と両手の支え",
+  "goal": "足を開いて接地する場面、脚の間の両手の支え、開脚立ちの関係を観察する。",
+  "question": "図の例では、両手はどこにありますか？",
+  "correct": "inside",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.124 開脚前転）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=128"
+    },
+    {
+      "title": "同解説（p.80 易しい場での開脚前転）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=84"
+    }
+  ],
+  "examples": [
+    {
+      "id": "inside",
+      "label": "足の接地と手の支え",
+      "diagram": "straddle",
+      "feet": [
+        24,
+        76
+      ],
+      "hands": [
+        43,
+        57
+      ],
+      "correct": "inside",
+      "explain": "足を左右に開いた位置と、その間の両手の目印を見比べる。足が接地する場面と手の支えを一緒に観察する例です。",
+      "feedback": "両手は脚の間にあります。指導資料では足が接地する場面で股の近くに両手を着く動きが示されています。手を使うこと自体を失敗と考えません。"
+    },
+    {
+      "id": "outside",
+      "label": "手の位置が違う比較例",
+      "diagram": "straddle",
+      "feet": [
+        24,
+        76
+      ],
+      "hands": [
+        9,
+        91
+      ],
+      "correct": "outside",
+      "explain": "足の目印と両手の目印がどのように並んでいるか比べる。資料の例とは異なる位置の模式図です。",
+      "feedback": "この図では手が脚の外側にあります。脚の間に手を着く資料の例と比べ、先生と観察点を確認しましょう。"
+    },
+    {
+      "id": "standing",
+      "label": "開脚立ちの終わり",
+      "diagram": "straddle",
+      "feet": [
+        24,
+        76
+      ],
+      "hands": [],
+      "correct": "off",
+      "explain": "開脚立ちになった静止場面を表す例。図には足だけが接地点として表示され、両手はマットから離れています。",
+      "feedback": "両手はマットから離れています。足の接地と両手による支えの場面から、開脚立ちにつながる様子を先生の見本で観察しましょう。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "inside",
+      "label": "両脚の間"
+    },
+    {
+      "id": "outside",
+      "label": "両脚の外側"
+    },
+    {
+      "id": "off",
+      "label": "マットから離れている"
+    }
+  ],
+  "feedback": "手と足の位置関係を考える問題です。",
+  "issues": [
+    {
+      "label": "足を開くタイミングが分からない",
+      "tip": "先生の見本で足が開く場面、足裏の接地、両手で支える場面を見比べよう。速さを競わず、自分に合う課題を選びましょう。"
+    },
+    {
+      "label": "手をついてしまう・立ち上がりにくい",
+      "tip": "開脚前転では手を使うことも大切です。手の位置と足の接地の関係を先生と確認し、易しい場や前段階を選ぼう。"
+    }
+  ]
 }
 };
 
-const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
+const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"],"m-open":["straddle"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
 function allowed(card){return Object.hasOwn(TARGETS,card)&&D.cards.some(c=>c.id===card)?[...TARGETS[card]]:[]}
 function initial(card,topic){const ids=allowed(card);if(!ids.length)throw Error("対象外の教材です");const t=ids.includes(topic)?topic:ids[0];return {card,topic:t,example:TOPICS[t].examples[0].id,answer:null,issue:null,next:null}}
 function linked(card,topic,example){if(!allowed(card).includes(topic)||typeof example!=="string")return null;const t=TOPICS[topic];if(!t.examples.some(e=>e.id===example))return null;return {...initial(card,topic),example}}
 function valid(s){if(!s||!allowed(s.card).includes(s.topic))return false;const t=TOPICS[s.topic];return t.examples.some(x=>x.id===s.example)&&(s.answer===null||t.answers.some(x=>x.id===s.answer))&&(s.issue===null||Number.isInteger(s.issue)&&s.issue>=0&&s.issue<t.issues.length)&&(s.next===null||NEXT.some(x=>x.id===s.next))}
-function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:s.topic==="alignment"&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
+function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
 function contactMap(s,direction){if(!valid(s)||s.topic!=="side"||!["right","left"].includes(direction))throw Error("接地順序の観察状態が不正です");const e=TOPICS.side.examples.find(x=>x.id===s.example);return {direction,active:e.active,points:e.phases.map((label,i)=>({index:i,label,kind:i<2?"hand":"foot",x:direction==="right"?20+i*20:80-i*20,active:i===e.active})),description:(direction==="right"?"左から右へ":"右から左へ")+"進む例。手・手・足・足の順。いま注目するのは"+e.label+"。",notice:"接地の順番だけを示す模式図です。左右どちらの手足を使うか、接地点の間隔、手足が同時に接地している時間、体の向き・実技姿勢は指定しません。実際に試す課題や場は先生と選びましょう。"}}
-function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+(s.topic==="alignment"?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
+function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
 globalThis.TAIKU_APPARATUS_FOCUS={allowed,initial,linked,valid,transition,view,contactMap};
 })();
