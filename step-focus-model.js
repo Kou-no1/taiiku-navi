@@ -1,6 +1,20 @@
 (()=>{"use strict";
 const D=globalThis.TAIKU_STEP_FOCUS_DATA,copy=x=>JSON.parse(JSON.stringify(x)),get=id=>D.find(x=>x.id===id),plain=s=>String(s).replace(/<rt>[\s\S]*?<\/rt>/g,"").replace(/<[^>]*>/g,"").trim();
 const STUDY={
+  "tetsubo-maemawari:01": {"focus":"frontdown","example":"phase0","label":"支持の姿勢を観察する"},
+  "tetsubo-maemawari:02": {"focus":"grip","example":"over","label":"親指と握り方を確認する"},
+  "tetsubo-maemawari:03": {"focus":"frontdown","example":"phase1","label":"前へ回る場面を観察する"},
+  "tetsubo-maemawari:04": {"focus":"frontdown","example":"phase1","label":"腰と鉄棒の関係を観察する"},
+  "tetsubo-maemawari:05": {"focus":"frontdown","example":"phase2","label":"両足の着地と終わりを観察する"},
+  "tetsubo-ashikake:01": {"focus":"kneeswing","example":"phase0","label":"掛ける膝と鉄棒の関係を観察する"},
+  "tetsubo-ashikake:02": {"focus":"grip","example":"over","label":"両手と握り方を確認する"},
+  "tetsubo-ashikake:03": {"focus":"kneeswing","example":"phase1","label":"掛けていない足の振りを観察する"},
+  "tetsubo-ashikake:04": {"focus":"kneeswing","example":"phase1","label":"振りと腕の動きを観察する"},
+  "tetsubo-ashikake:06": {"focus":"kneeswing","example":"phase2","label":"支持へのつながりを観察する"},
+  "tetsubo-kuchuu:01": {"focus":"barcycle","example":"case-b","label":"逆上がりと後方支持回転を比べる"},
+  "tetsubo-kuchuu:02": {"focus":"barcycle","example":"case-c","label":"支持から始まる技を観察する"},
+  "tetsubo-kuchuu:03": {"focus":"barcycle","example":"case-c","label":"後方へ回る技の特徴を確認する"},
+  "tetsubo-kuchuu:06": {"focus":"barcycle","example":"case-c","label":"支持に戻る技を確認する"},
   "mat-kaikyaku:03": {"focus":"straddle","example":"inside","label":"足の接地と両手の支えを観察する"},
   "mat-kaikyaku:04": {"focus":"straddle","example":"inside","label":"脚の間の両手と足を比べる"},
   "mat-kaikyaku:05": {"focus":"straddle","example":"standing","label":"開脚立ちの終わりを観察する"},

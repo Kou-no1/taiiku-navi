@@ -711,16 +711,258 @@ const TOPICS={
       "tip": "開脚前転では手を使うことも大切です。手の位置と足の接地の関係を先生と確認し、易しい場や前段階を選ぼう。"
     }
   ]
+},
+"frontdown":{
+  "title": "前回り下り｜始めと終わり",
+  "goal": "支持姿勢から前方へ回り、開始した側に両足で着地する関係を観察する。",
+  "question": "前回り下りでは、回った後にどちらへ着地する？",
+  "correct": "same",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.82）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=86"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.83）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=87"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "支持の姿勢",
+      "diagram": "sequence",
+      "phases": [
+        "支持の姿勢",
+        "前方への回転",
+        "両足で着地"
+      ],
+      "active": 0,
+      "explain": "鉄棒上で体を支えている姿勢から始まる。両手と腹部、鉄棒の位置を先生の見本で観察する。"
+    },
+    {
+      "id": "phase1",
+      "label": "前方への回転",
+      "diagram": "sequence",
+      "phases": [
+        "支持の姿勢",
+        "前方への回転",
+        "両足で着地"
+      ],
+      "active": 1,
+      "explain": "腰を曲げたまま前方へ回る場面に注目する。補助の仕方や実際の回り方をこの模式図から決めない。"
+    },
+    {
+      "id": "phase2",
+      "label": "両足で着地",
+      "diagram": "sequence",
+      "phases": [
+        "支持の姿勢",
+        "前方への回転",
+        "両足で着地"
+      ],
+      "active": 2,
+      "explain": "両足をそろえ、開始した側へ下りる場面。着地場所と終わりの姿勢を観察する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "same",
+      "label": "開始した側へ両足で着地する"
+    },
+    {
+      "id": "opposite",
+      "label": "必ず反対側へ着地する"
+    },
+    {
+      "id": "support",
+      "label": "鉄棒の上の支持姿勢に戻る"
+    }
+  ],
+  "feedback": "資料の前回り下りは、支持姿勢から前に回って開始側に両足で下りる技です。支持に戻る前方支持回転とは区別します。",
+  "issues": [
+    {
+      "label": "回るのがこわい・手が外れそう",
+      "tip": "不安を先生に伝え、足を地面につけた握りの確認や見学など、先生が選ぶ易しい課題に戻ろう。"
+    },
+    {
+      "label": "体の丸まりや着地が分からない",
+      "tip": "先生の見本を止めて、腰と鉄棒の位置、両足が着く場所を比べよう。"
+    }
+  ]
+},
+"kneeswing":{
+  "title": "膝掛け振り上がり｜二つの足の役割",
+  "goal": "掛けた膝と掛けていない足、腕の動きのつながりを観察する。",
+  "question": "膝掛け振り上がりで、掛けていない足の役割は？",
+  "correct": "swing",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.82）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=86"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.83）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=87"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.126）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=130"
+    }
+  ],
+  "examples": [
+    {
+      "id": "phase0",
+      "label": "片膝を掛ける場面",
+      "diagram": "sequence",
+      "phases": [
+        "片膝を掛ける場面",
+        "振りと腕の引きつけ",
+        "前方回転から支持へ"
+      ],
+      "active": 0,
+      "explain": "片膝と鉄棒の位置を確認する。もう一方の足との役割の違いを見つける。左右を一律に決めない。"
+    },
+    {
+      "id": "phase1",
+      "label": "振りと腕の引きつけ",
+      "diagram": "sequence",
+      "phases": [
+        "片膝を掛ける場面",
+        "振りと腕の引きつけ",
+        "前方回転から支持へ"
+      ],
+      "active": 1,
+      "explain": "掛けていない足の前後の振りと、腕が体を鉄棒に引きつける動きを見比べる。足の高さや勢いを競わない。"
+    },
+    {
+      "id": "phase2",
+      "label": "前方回転から支持へ",
+      "diagram": "sequence",
+      "phases": [
+        "片膝を掛ける場面",
+        "振りと腕の引きつけ",
+        "前方回転から支持へ"
+      ],
+      "active": 2,
+      "explain": "振りに合わせた前方回転と、支持姿勢に移る場面の関係を観察する。発展技への移行や補助は先生が判断する。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "swing",
+      "label": "前後の振りに使う"
+    },
+    {
+      "id": "both",
+      "label": "必ず両膝を掛ける"
+    },
+    {
+      "id": "still",
+      "label": "常に動かさない"
+    }
+  ],
+  "feedback": "掛ける膝と掛けていない足では役割が異なります。膝掛け振り上がりは、走り込みから膝を掛ける発展技の膝掛け上がりとは区別します。",
+  "issues": [
+    {
+      "label": "膝を掛けるのが難しい",
+      "tip": "器具の高さや補助を自分で変えず先生に相談し、易しい支持遊びや見学などを選ぼう。"
+    },
+    {
+      "label": "振りと引きつけがつながらない",
+      "tip": "先生の見本で掛けていない足と腕をそれぞれ観察し、無理のない課題を選ぼう。"
+    }
+  ]
+},
+"barcycle":{
+  "title": "鉄棒の技くらべ｜始め・回転・終わり",
+  "goal": "前回り下り・逆上がり・後方支持回転を、最初と最後の姿勢および回転方向から区別する。",
+  "question": "この始め・回転・終わりの組み合わせは、どの技？",
+  "correct": "down",
+  "sources": [
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.82）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=86"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.126）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=130"
+    },
+    {
+      "title": "文部科学省 小学校学習指導要領解説 体育編（p.127）",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf#page=131"
+    }
+  ],
+  "examples": [
+    {
+      "id": "case-a",
+      "label": "例A",
+      "diagram": "barcycle",
+      "start": "支持",
+      "rotation": "前方",
+      "end": "開始側へ両足で着地",
+      "correct": "down",
+      "explain": "鉄棒上の支持から前方へ回り、地面に下りる例。",
+      "feedback": "前回り下りの特徴です。"
+    },
+    {
+      "id": "case-b",
+      "label": "例B",
+      "diagram": "barcycle",
+      "start": "鉄棒の下・手で握る",
+      "rotation": "後方",
+      "end": "鉄棒上の支持",
+      "correct": "reverse",
+      "explain": "鉄棒に上がる前の姿勢から後方へ回って支持に移る例。",
+      "feedback": "逆上がりの特徴です。"
+    },
+    {
+      "id": "case-c",
+      "label": "例C",
+      "diagram": "barcycle",
+      "start": "支持",
+      "rotation": "後方",
+      "end": "鉄棒上の支持",
+      "correct": "rear",
+      "explain": "鉄棒上の支持から始まり、後方へ回って支持に戻る例。",
+      "feedback": "後方支持回転の特徴です。通常の逆上がりとは最初の姿勢が異なります。"
+    }
+  ],
+  "answers": [
+    {
+      "id": "down",
+      "label": "前回り下り"
+    },
+    {
+      "id": "reverse",
+      "label": "逆上がり"
+    },
+    {
+      "id": "rear",
+      "label": "後方支持回転"
+    }
+  ],
+  "feedback": "始めと終わりの姿勢を比べる問題です。",
+  "issues": [
+    {
+      "label": "逆上がりとの違いが分からない",
+      "tip": "最初の姿勢と最後の姿勢を比べよう。支持から支持に戻る技と、鉄棒に上がる技を区別する。"
+    },
+    {
+      "label": "回転するのが不安",
+      "tip": "発展技を一人で試さず、先生と見学や支持遊びなど自分に合う課題を選ぼう。"
+    }
+  ]
 }
 };
 
-const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"m-forward":["mat"],"m-open":["straddle"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
+const TARGETS={"b-hang":["grip"],"b-swallow":["grip"],"b-assist":["distance","grip"],"b-reverse":["distance","grip"],"b-front":["frontdown","grip"],"b-knee":["kneeswing","grip"],"b-support":["barcycle","grip"],"m-forward":["mat"],"m-open":["straddle"],"m-back":["back"],"m-side":["side","support","alignment"],"v-roll":["rollvault"],"m-balance":["support","alignment"],"v-open":["support"]},D=globalThis.TAIKU_APPARATUS,NEXT=[{id:"watch",label:"先生の見本を観察する"},{id:"ask",label:"先生と課題を選ぶ"},{id:"rest",label:"休む・見学する"}],copy=x=>JSON.parse(JSON.stringify(x));
 function allowed(card){return Object.hasOwn(TARGETS,card)&&D.cards.some(c=>c.id===card)?[...TARGETS[card]]:[]}
 function initial(card,topic){const ids=allowed(card);if(!ids.length)throw Error("対象外の教材です");const t=ids.includes(topic)?topic:ids[0];return {card,topic:t,example:TOPICS[t].examples[0].id,answer:null,issue:null,next:null}}
 function linked(card,topic,example){if(!allowed(card).includes(topic)||typeof example!=="string")return null;const t=TOPICS[topic];if(!t.examples.some(e=>e.id===example))return null;return {...initial(card,topic),example}}
 function valid(s){if(!s||!allowed(s.card).includes(s.topic))return false;const t=TOPICS[s.topic];return t.examples.some(x=>x.id===s.example)&&(s.answer===null||t.answers.some(x=>x.id===s.answer))&&(s.issue===null||Number.isInteger(s.issue)&&s.issue>=0&&s.issue<t.issues.length)&&(s.next===null||NEXT.some(x=>x.id===s.next))}
-function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
+function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");const t=TOPICS[s.topic];switch(a.type){case "topic":if(!allowed(s.card).includes(a.value))throw Error("対象外の観察です");return a.value===s.topic?s:initial(s.card,a.value);case "example":if(!t.examples.some(x=>x.id===a.value))throw Error("例が不正です");return {...s,example:a.value,answer:(s.topic==="alignment"||s.topic==="straddle"||s.topic==="barcycle")&&s.example!==a.value?null:s.answer};case "answer":if(!t.answers.some(x=>x.id===a.value))throw Error("回答が不正です");return {...s,answer:a.value};case "issue":if(!Number.isInteger(a.value)||a.value<0||a.value>=t.issues.length)throw Error("課題が不正です");return {...s,issue:a.value};case "next":if(!NEXT.some(x=>x.id===a.value))throw Error("行動が不正です");return {...s,next:a.value};case "reset":return initial(s.card,s.topic);default:throw Error("操作が不正です")}}
 function contactMap(s,direction){if(!valid(s)||s.topic!=="side"||!["right","left"].includes(direction))throw Error("接地順序の観察状態が不正です");const e=TOPICS.side.examples.find(x=>x.id===s.example);return {direction,active:e.active,points:e.phases.map((label,i)=>({index:i,label,kind:i<2?"hand":"foot",x:direction==="right"?20+i*20:80-i*20,active:i===e.active})),description:(direction==="right"?"左から右へ":"右から左へ")+"進む例。手・手・足・足の順。いま注目するのは"+e.label+"。",notice:"接地の順番だけを示す模式図です。左右どちらの手足を使うか、接地点の間隔、手足が同時に接地している時間、体の向き・実技姿勢は指定しません。実際に試す課題や場は先生と選びましょう。"}}
-function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
+function view(s){if(!valid(s))throw Error("状態が不正です");const t=TOPICS[s.topic],example=t.examples.find(x=>x.id===s.example);return {topic:s.topic,title:t.title,goal:t.goal,topics:allowed(s.card).map(id=>({id,label:TOPICS[id].title})),examples:t.examples.map(x=>({id:x.id,label:x.label})),example:copy(example),question:t.question,answers:copy(t.answers),feedback:s.answer===null?null:{match:s.answer===(example.correct||t.correct),text:(example.feedback||t.feedback)+((s.topic==="alignment"||s.topic==="straddle")?" これは位置関係の答えで、実技姿勢の良し悪しではありません。":s.topic==="barcycle"?" 技の特徴を区別する問題で、実技の合否を判定しません。":"")},issues:t.issues.map((x,i)=>({id:i,label:x.label})),issue:s.issue===null?null:t.issues[s.issue].tip,nextOptions:copy(NEXT),next:NEXT.find(x=>x.id===s.next)?.label||null,sources:copy(t.sources),notice:"位置や向きの関係を学ぶ模式表示です。手や人体の正確な形、距離・高さ・実技フォームを再現していません。先生が用具・補助・体調を確認し、痛みや不安があれば中止・相談しましょう。記録は画面内のみです。"}}
 globalThis.TAIKU_APPARATUS_FOCUS={allowed,initial,linked,valid,transition,view,contactMap};
 })();
