@@ -27,13 +27,44 @@ const ASSET={
   "note": "座位で両手と両脚の位置関係を確認するための静止姿勢。前転後の足裏接地や荷重移動、開脚立ちの動作見本ではない。手の位置が股から前方に離れて見えるため、実技の正確な着手位置として採用しない。靴・マット・体格・開脚幅も教師の確認が必要。児童向け公開・掲示不可。"
 };
 
+const ASSETS=[ASSET,{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "tetsubo-sakaagari-step-01-v1",
+  "stepId": "tetsubo-sakaagari:01",
+  "kind": "position-reference",
+  "generationId": "9df2af21-2399-46e4-aa55-2125a7a239d2",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "校庭の鉄棒を児童が両手で上から握り、親指が棒の下側に回る様子を近くから描いた生成イラスト。",
+  "note": "順手と親指の位置を観察するための手元候補。足元は画面外で、鉄棒の高さ・接地・器具全体は確認できない。指の本数・親指の接触・握りの形を教師が確認する。ぶら下がり・逆上がりの実技や安全な器具設置の見本ではない。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/tetsubo-sakaagari-step-01-v1.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 2163183,
+    "sha256": "f5c1dc356dac7a44a58b99fb6c11536e70dd740e48216ba6380c5ef8fc742925"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/tetsubo-sakaagari-step-01-v1.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 211476,
+    "sha256": "5127ec59e733447bc5eda9b4406249124296cb2e31201f44a440e80bb90fd742"
+  }
+}];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
+const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
+function assets(){return copy(ASSETS)}
+function candidateForStep(id){return copy(ASSETS.filter(a=>a.stepId===id))}
+function requireAsset(id){const a=byId(id);if(!a)throw Error("原画候補IDが不正です");return a}
 const CHECKS=["対象学年相応の体格","用具・床と児童の縮尺","手足と身体の自然さ","観察ポイントとの対応","姿勢と動作見本の区別","安全性と権利"];
-function list(){return M.entries().flatMap(e=>e.steps.map(s=>({stepId:s.id,skillId:e.id,skill:e.title,card:e.card,grades:e.grades,step:s.index+1,title:s.title,cue:s.cue,scene:s.scene,camera:s.camera,status:s.id===ASSET.stepId?"review-pending":"planned"})))}
+function list(){return M.entries().flatMap(e=>e.steps.map(s=>({stepId:s.id,skillId:e.id,skill:e.title,card:e.card,grades:e.grades,step:s.index+1,title:s.title,cue:s.cue,scene:s.scene,camera:s.camera,status:ASSETS.some(a=>a.stepId===s.id&&a.reviewStatus==="review-pending")?"review-pending":"planned"})))}
 function brief(id){const s=list().find(x=>x.stepId===id);if(!s)return null;return {...s,reviewOnly:true,releaseAuthorized:false,prompt:"小学校"+s.grades.join("・")+"年生相応（およそ"+(s.grades[0]+5)+"〜"+(s.grades.at(-1)+6)+"歳）の自然な体格。学校体育の独立した写真調原画。観察対象："+s.scene+"。視点："+s.camera+"。全身・手足・器具・床を必要に応じて同じ尺度で確認できる構図。文字・ロゴ・矢印なし。幼児化、過大な器具、頭頸部への荷重や単独での危険な実技を促す描写は不可。危険な中間場面は専門監修後に制作。",checks:[...CHECKS],notice:"制作指示であり、生成・採用・実技の安全保証ではありません。確認済みの原画だけを別の公開審査に回す。"}}
 function bundle(ids){if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(x=>!brief(x)))throw Error("制作対象が不正です");return {schemaVersion:1,appId:"taiiku-navi",purpose:"step-art-production",reviewOnly:true,releaseAuthorized:false,items:ids.map(brief)}}
-function candidate(){return copy(ASSET)}
-function match(hash,bytes,w,h){const a=["original","web"].filter(k=>{const v=ASSET[k];return v.sha256===hash&&v.bytes===bytes&&v.width===w&&v.height===h});return a.length===1?a[0]:null}
-function memo(seen,note,at){if(!Array.isArray(seen)||!seen.length||new Set(seen).size!==seen.length||seen.some(x=>!["original","web"].includes(x))||typeof note!=="string"||note.length>1000||typeof at!=="string"||!Number.isFinite(Date.parse(at)))throw Error("確認メモが不正です");return {schemaVersion:1,appId:"taiiku-navi",purpose:"step-art-review",assetId:ASSET.assetId,stepId:ASSET.stepId,variants:["original","web"].filter(k=>seen.includes(k)).map(k=>({variant:k,...copy(ASSET[k])})),note,checkedAt:at,reviewStatus:"review-pending",releaseAuthorized:false}}
-globalThis.TAIKU_STEP_ART={list,brief,bundle,candidate,match,memo};
+function candidate(id=defaultId){return copy(requireAsset(id))}
+function match(hash,bytes,w,h,id=defaultId){const asset=requireAsset(id);const a=["original","web"].filter(k=>{const v=asset[k];return v.sha256===hash&&v.bytes===bytes&&v.width===w&&v.height===h});return a.length===1?a[0]:null}
+function memo(seen,note,at,id=defaultId){const asset=requireAsset(id);if(!Array.isArray(seen)||!seen.length||new Set(seen).size!==seen.length||seen.some(x=>!["original","web"].includes(x))||typeof note!=="string"||note.length>1000||typeof at!=="string"||!Number.isFinite(Date.parse(at)))throw Error("確認メモが不正です");return {schemaVersion:1,appId:"taiiku-navi",purpose:"step-art-review",assetId:asset.assetId,stepId:asset.stepId,variants:["original","web"].filter(k=>seen.includes(k)).map(k=>({variant:k,...copy(asset[k])})),note,checkedAt:at,reviewStatus:"review-pending",releaseAuthorized:false}}
+globalThis.TAIKU_STEP_ART={list,brief,bundle,assets,candidateForStep,candidate,match,memo};
 })();
