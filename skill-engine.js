@@ -37,6 +37,8 @@
     function render() {
       root.innerHTML = "";
       root.appendChild(buildGoal());
+      const observation = document.createElement("div");
+      if (globalThis.TAIKU_STEP_FOCUS_VIEW?.mount(observation, SKILL)) root.appendChild(observation);
       root.appendChild(buildSteps());
       root.appendChild(buildCheck());
       if (SKILL.rubric) root.appendChild(buildRubric());
@@ -107,6 +109,8 @@
         const status = state.stepStatus[i] || "not";
         const statusColor = status === "done" ? "var(--lv-done)" : status === "try" ? "var(--lv-try)" : "var(--muted)";
         const card = el("div", "");
+        card.id = "legacy-step-" + i;
+        card.tabIndex = -1;
         card.style.cssText = `background:white;border:3px solid ${statusColor};border-radius:14px;padding:14px;margin-bottom:12px;position:relative;box-shadow:var(--shadow-sm);`;
         card.innerHTML = `
           <div style="display:flex;gap:10px;align-items:flex-start;">
