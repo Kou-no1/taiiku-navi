@@ -80,6 +80,33 @@ const ASSETS=[ASSET,{
     "bytes": 134496,
     "sha256": "1332f03b47d0b9eac15c5576220e1899537b0b60bea0d33944c5d103c81f35de"
   }
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "mat-kouten-step-02-v1",
+  "stepId": "mat-kouten:02",
+  "kind": "position-reference",
+  "generationId": "ae7deccf-32db-4914-9357-8e94ba87c9f5",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館のマットに膝を曲げて座った児童が、両手を耳の近くに構えている写真調の生成イラスト。",
+  "note": "後転の回転前に耳と両手の位置を観察する静止姿勢の候補。手のひら・指の向き、手首とひじの位置は専門監修が必要。回転時の着手、頭頸部への荷重、両手で押す動作や実技の安全性を示さない。マットの固定状態・靴の扱い・学年相応の体格も教師が確認する。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/mat-kouten-step-02-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2096769,
+    "sha256": "828128846471d8e72191ef8539b90b8eb999beef07be372d4b63583efcb39d24"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/mat-kouten-step-02-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 127370,
+    "sha256": "48349f17aeacaf461cb1417b3fa5a6e9d04cc84cdd96dc2519f86a98b6c87294"
+  }
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
