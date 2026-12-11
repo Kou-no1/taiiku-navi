@@ -189,6 +189,33 @@ globalThis.TAIKU_VISUALS = {
         "width": 1629,
         "height": 543
       }
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "long-rope-sequence-v1",
+      "practiceId": "long-rope",
+      "source": "GPT Images",
+      "generatedAt": "2026-12-11",
+      "generationId": "b66c530b-fede-4ad5-820d-81eea3c10198",
+      "reviewStatus": "rejected",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "generated-original; check before commercial publication",
+      "alt": "体育館で二人の回し手と一人の跳び手を三場面で描いた生成画像。八の字の動線と縄の回転が不明確なため不採用。",
+      "note": "三場面とも縄がほぼ同じ低い弧を描き、入口・出口と斜めの通過方向を判別できない。中央は両足をそろえた跳躍で、片足で走り抜ける指導例とは一致しない。回し手を結ぶ方向に移動して見えるため、正しい八の字の動作見本としない。待機・戻る経路も不明。児童向け公開・掲示不可。",
+      "original": {
+        "path": "assets/visuals/originals/long-rope-v1.png",
+        "width": 2172,
+        "height": 724,
+        "bytes": 2193490,
+        "sha256": "39574edf4083bb390d7247e1f5968fad20056754c95c013878b64996cd65cd78"
+      },
+      "web": {
+        "path": "assets/visuals/drafts/long-rope-v1.webp",
+        "width": 1629,
+        "height": 543,
+        "bytes": 140718,
+        "sha256": "9be2179cdb01bd9c460f71a0d1298627924f8afc77a1c05e13b9303c45ea1ec7"
+      }
     }
   ],
   "reviewChecks": [
@@ -289,14 +316,6 @@ globalThis.TAIKU_VISUALS = {
       "camera": "走路外から周回の様子",
       "frames": "開始・途中・終了",
       "review": "顔や個人情報の映り込み・暑さ・休息を確認"
-    },
-    {
-      "practiceId": "long-rope",
-      "title": "長なわ・八の字",
-      "status": "planned",
-      "camera": "全体を安全な外側の固定位置から",
-      "frames": "回し手・入る場面・出る場面",
-      "review": "周囲・待機位置・回し手の安全を確認"
     }
   ]
 };
