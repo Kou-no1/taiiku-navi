@@ -24,6 +24,7 @@
       partnerComment: ""
     };
     let state = TaiikuNavi.load(skillId, DEFAULT);
+    let observationState = null, folds = new Map();
 
     // 旧技能の詳しい動作・助言は教師と内容を確かめる資料として提示する。
     const notice = document.createElement("section");
@@ -34,18 +35,70 @@
     notice.append(heading, explanation, open); root.replaceChildren(notice);
     open.addEventListener("click", () => render(), {once:true});
 
-    function render() {
-      root.innerHTML = "";
-      root.appendChild(buildGoal());
-      const observation = document.createElement("div");
-      if (globalThis.TAIKU_STEP_FOCUS_VIEW?.mount(observation, SKILL)) root.appendChild(observation);
-      root.appendChild(buildSteps());
-      root.appendChild(buildCheck());
-      if (SKILL.rubric) root.appendChild(buildRubric());
-      root.appendChild(buildAIAdvisor());
-      root.appendChild(buildVideoRecord());
-      if (SKILL.troubles && SKILL.troubles.length) root.appendChild(buildTroubles());
-      root.appendChild(buildRecord());
+    // Presentation state only: not part of the learner's saved record.
+    let printStates=null;
+    window.addEventListener("beforeprint",()=>{if(printStates)return;printStates=new Map([...folds].map(([id,fold])=>[id,fold.open]));for(const fold of folds.values())fold.open=true});
+    window.addEventListener("afterprint",()=>{if(!printStates)return;for(const [id,open] of printStates)if(folds.has(id))folds.get(id).open=open;printStates=null});
+
+    function reveal(id,targetId){
+      const fold=folds.get(id);
+      if(!fold)return false;
+      fold.open=true;
+      const target=targetId?document.getElementById(targetId):fold.firstElementChild;
+      if(target&&fold.contains(target)){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}
+      return true;
+    }
+
+    function render(){
+      const previous=new Map([...folds].map(([id,fold])=>[id,fold.open]));
+      const active=document.activeElement;
+      const recordFocus=active&&root.contains(active)?{
+        id:active.id||null,
+        step:active.classList.contains("step-btn")?[active.dataset.i,active.dataset.s]:null,
+        check:active.classList.contains("check-btn")?[active.dataset.id,active.dataset.r]:null
+      }:null;
+      root.innerHTML="";
+      folds=new Map();
+      const observation=document.createElement("div");
+      const nav=globalThis.TAIKU_STEP_FOCUS_VIEW?.mount(observation, SKILL, {
+        initialState:observationState,
+        onChange:next=>{observationState=next},
+        onStepDetail:index=>reveal("steps","legacy-step-"+index)
+      });
+      if(nav){
+        const note=el("p","skill-compact-safety");
+        note.textContent="先生と安全・用具・補助を確認してから活動しよう。痛みや不安があれば中止し、見学・休息も選べます。";
+        root.appendChild(note);root.appendChild(observation);
+        const shortcuts=el("nav","skill-section-shortcuts");
+        shortcuts.setAttribute("aria-label","詳しい教材と記録");
+        for(const [id,label] of [["steps","段階の記録"],["check","ペアチェック"],["video","登録動画"],["record","ふりかえり"]]){
+          const button=el("button","");button.type="button";button.textContent=label;button.addEventListener("click",()=>reveal(id));shortcuts.appendChild(button);
+        }
+        root.appendChild(shortcuts);
+      }
+      const sections=[
+        ["goal","完成のイメージ",buildGoal],
+        ["steps","詳しいステップ・記録",buildSteps],
+        ["check","ペアでチェック",buildCheck],
+        ...(SKILL.rubric?[["rubric","レベルの記録",buildRubric]]:[]),
+        ["advice","詳しいアドバイス",buildAIAdvisor],
+        ["video","先生が登録した動画",buildVideoRecord],
+        ...(SKILL.troubles&&SKILL.troubles.length?[["troubles","こまったときは",buildTroubles]]:[]),
+        ["record","今日のふりかえり",buildRecord]
+      ];
+      for(const [id,label,build] of sections){
+        const fold=el("details","skill-fold");fold.dataset.section=id;
+        const summary=el("summary","skill-fold-title");summary.textContent=label;
+        fold.appendChild(summary);fold.appendChild(build());
+        fold.open=previous.has(id)?previous.get(id):!nav;
+        folds.set(id,fold);root.appendChild(fold);
+      }
+      if(recordFocus){
+        const candidate=recordFocus.step?[...root.querySelectorAll(".step-btn")].find(b=>b.dataset.i===recordFocus.step[0]&&b.dataset.s===recordFocus.step[1]):
+          recordFocus.check?[...root.querySelectorAll(".check-btn")].find(b=>b.dataset.id===recordFocus.check[0]&&b.dataset.r===recordFocus.check[1]):
+          recordFocus.id?document.getElementById(recordFocus.id):null;
+        if(candidate&&root.contains(candidate))candidate.focus({preventScroll:true});
+      }
     }
 
     /* ---- ①完成のイメージ ---- */
@@ -132,9 +185,9 @@
             </div>
           </div>
           <div style="display:flex;gap:6px;margin-top:10px;">
-            <button class="step-btn" data-i="${i}" data-s="not"  style="${stepBtnStyle(status==='not', 'var(--muted)')}">まだ</button>
-            <button class="step-btn" data-i="${i}" data-s="try"  style="${stepBtnStyle(status==='try', 'var(--lv-try)')}">れんしゅう中</button>
-            <button class="step-btn" data-i="${i}" data-s="done" style="${stepBtnStyle(status==='done','var(--lv-done)')}">できました！</button>
+            <button class="step-btn" data-i="${i}" data-s="not" aria-pressed="${status==='not'}" style="${stepBtnStyle(status==='not', 'var(--muted)')}">まだ</button>
+            <button class="step-btn" data-i="${i}" data-s="try" aria-pressed="${status==='try'}" style="${stepBtnStyle(status==='try', 'var(--lv-try)')}">れんしゅう中</button>
+            <button class="step-btn" data-i="${i}" data-s="done" aria-pressed="${status==='done'}" style="${stepBtnStyle(status==='done','var(--lv-done)')}">できました！</button>
           </div>
         `;
         sec.appendChild(card);
@@ -154,9 +207,9 @@
     function stepBtnStyle(active, color) {
       const isColored = active && color !== "var(--muted)";
       return [
-        "flex:1;padding:8px 4px;",
+        "flex:1;padding:8px 4px;min-height:48px;min-width:0;overflow-wrap:anywhere;",
         "border:2.5px solid var(--line);border-radius:10px;",
-        "font-family:var(--font-body);font-weight:700;font-size:12px;cursor:pointer;",
+        "font-family:var(--font-body);font-weight:700;font-size:14px;cursor:pointer;",
         `box-shadow:${active ? "var(--shadow-sm)" : "none"};`,
         `background:${active ? color : "var(--bg)"};`,
         `color:${isColored ? "white" : "var(--ink)"};`,
@@ -180,8 +233,8 @@
           <div style="background:white;border:2.5px solid ${result==="ok"?"var(--lv-done)":result==="soso"?"var(--lv-try)":"var(--muted)"};border-radius:12px;padding:12px;margin-bottom:8px;">
             <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${H(cp.text)}</div>
             <div style="display:flex;gap:6px;">
-              <button class="check-btn" data-id="${cp.id}" data-r="ok"   style="${stepBtnStyle(result==="ok",  "var(--lv-done)")}">⭕ できています</button>
-              <button class="check-btn" data-id="${cp.id}" data-r="soso" style="${stepBtnStyle(result==="soso","var(--lv-try)")}">🔺 もう少しです</button>
+              <button class="check-btn" data-id="${cp.id}" data-r="ok" aria-pressed="${result==='ok'}" style="${stepBtnStyle(result==="ok",  "var(--lv-done)")}">⭕ できています</button>
+              <button class="check-btn" data-id="${cp.id}" data-r="soso" aria-pressed="${result==='soso'}" style="${stepBtnStyle(result==="soso","var(--lv-try)")}">🔺 もう少しです</button>
             </div>
           </div>
         `;
@@ -428,6 +481,7 @@
         document.getElementById("clearAllBtn").addEventListener("click", () => {
           if (!confirm("この技の記録をすべてリセットしますか？")) return;
           state = JSON.parse(JSON.stringify(DEFAULT));
+          observationState = null;
           TaiikuNavi.clear(skillId);
           render();
         });

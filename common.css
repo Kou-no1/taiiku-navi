@@ -313,3 +313,28 @@ input:focus, textarea:focus, select:focus { outline: none; background: #fffcf0; 
 
 /* v44: source-aware external observation references */
 .sf-media{margin:16px 0;padding:14px;border:1px solid #527280;border-radius:12px;background:#fff;color:#173c59}.sf-media[hidden],.sf-media-link[hidden]{display:none!important}.sf-media h3{font-size:18px;margin:0 0 10px}.sf-media-focus{font-weight:800;font-size:17px;margin:8px 0}.sf-media-link{display:flex;align-items:center;min-height:48px;padding:8px 12px;border:2px solid #527280;border-radius:10px;color:#173c59;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.sf-media-link:focus-visible{outline:3px solid #a05215;outline-offset:3px}.sf-media-note{font-size:13px;line-height:1.6;margin:8px 0 12px;overflow-wrap:anywhere}@media print{.sf-media{break-inside:avoid}}
+
+/* v52: one observation at a time; detailed legacy records stay accessible. */
+.skill-compact-safety{margin:12px 0;padding:12px;border-left:4px solid #a05215;background:#fff8e0;color:#38250f;font-size:14px;line-height:1.6;border-radius:8px}
+.skill-section-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.skill-section-shortcuts button,.skill-fold-title{min-height:52px;padding:10px;border:2px solid #527280;border-radius:10px;background:#fff;color:#173c59;font:inherit;font-weight:800;line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
+.skill-fold{margin:10px 0;border:1px solid #527280;border-radius:12px;background:#fff;color:var(--ink);padding:8px}
+.skill-fold-title{display:list-item;padding:12px 14px;list-style-position:inside}
+.skill-fold[open]>.skill-fold-title{background:#edf4f6}
+.skill-fold>.section{margin:10px 0 0;box-shadow:none}
+.skill-fold-title:focus-visible,.skill-section-shortcuts button:focus-visible,.sf-panel summary:focus-visible,.sf-focus:focus-visible{outline:3px solid #a05215;outline-offset:3px}
+.sf-stage-tag{display:inline-block;padding:4px 8px;background:#173c59;color:white;border-radius:6px;font-weight:800;font-size:13px}
+.sf-panel .sf-focus h3{font-size:clamp(20px,4vw,28px);line-height:1.45;overflow-wrap:anywhere;margin:8px 0}
+.sf-paging button{flex:1 1 40%}.sf-panel button:disabled{opacity:.48;cursor:default}
+.sf-phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sf-phase-grid button{min-height:72px;min-width:0;display:grid;gap:4px;align-content:center;text-align:center;padding:8px}
+.sf-number{font-size:22px;line-height:1.1}.sf-mini-cue{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.sf-step-detail{width:100%;margin:6px 0 12px}.sf-issue-fold,.sf-media-supplement{border:1px solid #527280;border-radius:10px;background:#fff;padding:8px;margin:8px 0;color:#173c59}
+.sf-issue-fold summary,.sf-media-supplement summary{min-height:48px;padding:12px 8px;cursor:pointer;font-weight:800;line-height:1.5}
+.sf-issue-status{font-size:14px;font-weight:700;color:#173c59;margin:8px 0;overflow-wrap:anywhere}
+.sf-panel [hidden]{display:none!important}.sf-media-supplement .sf-media-link{margin:8px 0}
+.step-btn[aria-pressed=true],.check-btn[aria-pressed=true]{outline:2px solid #173c59;outline-offset:2px}
+.step-btn:focus-visible,.check-btn:focus-visible{outline:3px solid #a05215;outline-offset:2px}
+@media(max-width:480px){.skill-section-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-mini-cue{font-size:14px}.skill-fold{padding:6px}}
+@media(max-width:340px){.sf-phase-grid{grid-template-columns:1fr}}
+@media print{.skill-section-shortcuts,.sf-paging,.sf-phase-grid{display:none!important}.skill-fold{break-inside:auto}}
