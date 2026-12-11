@@ -412,13 +412,711 @@ const REFERENCE={
     }
   }
 };
+// Compact read-only snapshot of the exact linked observation examples. No answer or motion claim.
+const PREVIEW={
+  "mat||shoulder": {
+    "kind": "points",
+    "title": "肩幅を目安にする例",
+    "axis": "前へ ↑",
+    "points": [
+      {
+        "label": "左肩",
+        "short": "肩",
+        "x": 30,
+        "y": 72,
+        "role": "body"
+      },
+      {
+        "label": "右肩",
+        "short": "肩",
+        "x": 70,
+        "y": 72,
+        "role": "body"
+      },
+      {
+        "label": "左手",
+        "short": "手",
+        "x": 30,
+        "y": 29,
+        "role": "hand"
+      },
+      {
+        "label": "右手",
+        "short": "手",
+        "x": 70,
+        "y": 29,
+        "role": "hand"
+      }
+    ],
+    "legend": "肩と手の位置"
+  },
+  "forwardflow||phase0": {
+    "kind": "sequence",
+    "title": "手の支えと丸まり",
+    "labels": [
+      "手の支えと丸まり",
+      "前方へ回る",
+      "足の接地・起き上がり",
+      "終わりの姿勢"
+    ],
+    "active": 0
+  },
+  "forwardflow||phase1": {
+    "kind": "sequence",
+    "title": "前方へ回る",
+    "labels": [
+      "手の支えと丸まり",
+      "前方へ回る",
+      "足の接地・起き上がり",
+      "終わりの姿勢"
+    ],
+    "active": 1
+  },
+  "forwardflow||phase2": {
+    "kind": "sequence",
+    "title": "足の接地・起き上がり",
+    "labels": [
+      "手の支えと丸まり",
+      "前方へ回る",
+      "足の接地・起き上がり",
+      "終わりの姿勢"
+    ],
+    "active": 2
+  },
+  "forwardflow||phase3": {
+    "kind": "sequence",
+    "title": "終わりの姿勢",
+    "labels": [
+      "手の支えと丸まり",
+      "前方へ回る",
+      "足の接地・起き上がり",
+      "終わりの姿勢"
+    ],
+    "active": 3
+  },
+  "back||phase0": {
+    "kind": "sequence",
+    "title": "体を丸める",
+    "labels": [
+      "体を丸める",
+      "後ろへ転がる",
+      "両手で押す・起き上がる"
+    ],
+    "active": 0
+  },
+  "backprepare||ready": {
+    "kind": "facts",
+    "title": "手の準備",
+    "items": [
+      {
+        "label": "回転前",
+        "text": "耳の近くの両手"
+      },
+      {
+        "label": "回転中",
+        "text": "両手のひらがマットに触れる場面"
+      }
+    ]
+  },
+  "back||phase1": {
+    "kind": "sequence",
+    "title": "後ろへ転がる",
+    "labels": [
+      "体を丸める",
+      "後ろへ転がる",
+      "両手で押す・起き上がる"
+    ],
+    "active": 1
+  },
+  "back||phase2": {
+    "kind": "sequence",
+    "title": "両手で押す・起き上がる",
+    "labels": [
+      "体を丸める",
+      "後ろへ転がる",
+      "両手で押す・起き上がる"
+    ],
+    "active": 2
+  },
+  "lessonchoice||next": {
+    "kind": "facts",
+    "title": "次の課題",
+    "items": [
+      {
+        "label": "気づいたこと",
+        "text": "見本と自分の動きで違うところがある"
+      },
+      {
+        "label": "選ぶこと",
+        "text": "先生と次に観察したいこと・易しい課題"
+      }
+    ]
+  },
+  "legopen||apart": {
+    "kind": "points",
+    "title": "足の位置",
+    "axis": "体の中央",
+    "points": [
+      {
+        "label": "足1",
+        "short": "足",
+        "x": 23,
+        "y": 63,
+        "role": "foot"
+      },
+      {
+        "label": "足2",
+        "short": "足",
+        "x": 77,
+        "y": 63,
+        "role": "foot"
+      }
+    ],
+    "legend": "足の位置の例"
+  },
+  "straddle||inside": {
+    "kind": "points",
+    "title": "足の接地と手の支え",
+    "axis": "体の中央",
+    "points": [
+      {
+        "label": "足1",
+        "short": "足",
+        "x": 24,
+        "y": 70,
+        "role": "foot"
+      },
+      {
+        "label": "足2",
+        "short": "足",
+        "x": 76,
+        "y": 70,
+        "role": "foot"
+      },
+      {
+        "label": "手1",
+        "short": "手",
+        "x": 43,
+        "y": 42,
+        "role": "hand"
+      },
+      {
+        "label": "手2",
+        "short": "手",
+        "x": 57,
+        "y": 42,
+        "role": "hand"
+      }
+    ],
+    "legend": "脚と両手の位置"
+  },
+  "straddle||standing": {
+    "kind": "points",
+    "title": "開脚立ちの終わり",
+    "axis": "体の中央",
+    "points": [
+      {
+        "label": "足1",
+        "short": "足",
+        "x": 24,
+        "y": 70,
+        "role": "foot"
+      },
+      {
+        "label": "足2",
+        "short": "足",
+        "x": 76,
+        "y": 70,
+        "role": "foot"
+      }
+    ],
+    "legend": "両手はマットから離れている"
+  },
+  "side||phase0": {
+    "kind": "sequence",
+    "title": "最初の手",
+    "labels": [
+      "最初の手",
+      "次の手",
+      "最初の足",
+      "次の足"
+    ],
+    "active": 0
+  },
+  "support||hands-knees": {
+    "kind": "parts",
+    "title": "両手と両膝",
+    "items": [
+      {
+        "label": "左手",
+        "role": "hand"
+      },
+      {
+        "label": "右手",
+        "role": "hand"
+      },
+      {
+        "label": "左膝",
+        "role": "foot"
+      },
+      {
+        "label": "右膝",
+        "role": "foot"
+      }
+    ]
+  },
+  "lessonchoice||easier": {
+    "kind": "facts",
+    "title": "自分に合う前段階",
+    "items": [
+      {
+        "label": "気になること",
+        "text": "今の技が難しい・こわい"
+      },
+      {
+        "label": "選ぶこと",
+        "text": "先生が設定した易しい場・支持遊び・見学"
+      }
+    ]
+  },
+  "side||phase2": {
+    "kind": "sequence",
+    "title": "最初の足",
+    "labels": [
+      "最初の手",
+      "次の手",
+      "最初の足",
+      "次の足"
+    ],
+    "active": 2
+  },
+  "alignment||example-a": {
+    "kind": "points",
+    "title": "肩と手の位置",
+    "axis": "後ろ ←　→ 前",
+    "points": [
+      {
+        "label": "肩",
+        "short": "肩",
+        "x": 50,
+        "y": 32,
+        "role": "body"
+      },
+      {
+        "label": "手",
+        "short": "手",
+        "x": 76,
+        "y": 72,
+        "role": "hand"
+      }
+    ],
+    "legend": "横から見た肩と手"
+  },
+  "wall||wall": {
+    "kind": "facts",
+    "title": "壁を使う場面",
+    "items": [
+      {
+        "label": "手",
+        "text": "マットなどの床で体を支える"
+      },
+      {
+        "label": "足",
+        "text": "壁に触れる"
+      },
+      {
+        "label": "先生",
+        "text": "場・補助・終わり方を確認"
+      }
+    ]
+  },
+  "alignment||example-b": {
+    "kind": "points",
+    "title": "肩と手の位置",
+    "axis": "後ろ ←　→ 前",
+    "points": [
+      {
+        "label": "肩",
+        "short": "肩",
+        "x": 50,
+        "y": 32,
+        "role": "body"
+      },
+      {
+        "label": "手",
+        "short": "手",
+        "x": 50,
+        "y": 72,
+        "role": "hand"
+      }
+    ],
+    "legend": "横から見た肩と手"
+  },
+  "lessonchoice||assist": {
+    "kind": "facts",
+    "title": "補助のある課題",
+    "items": [
+      {
+        "label": "気になること",
+        "text": "一人で技を行うのが不安"
+      },
+      {
+        "label": "確かめること",
+        "text": "先生が選んだ補助や前段階"
+      }
+    ]
+  },
+  "lessonchoice||finish": {
+    "kind": "facts",
+    "title": "終わり方と合図",
+    "items": [
+      {
+        "label": "気になること",
+        "text": "中止の合図や終わり方が分からない"
+      },
+      {
+        "label": "確かめること",
+        "text": "始める前に先生と終了方法を確認"
+      }
+    ]
+  },
+  "frontdown||phase0": {
+    "kind": "sequence",
+    "title": "支持の姿勢",
+    "labels": [
+      "支持の姿勢",
+      "前方への回転",
+      "両足で着地"
+    ],
+    "active": 0
+  },
+  "grip||over": {
+    "kind": "grip",
+    "title": "順手（じゅんて）",
+    "direction": "上から握る",
+    "thumb": "親指も回して握る例"
+  },
+  "frontdown||phase1": {
+    "kind": "sequence",
+    "title": "前方への回転",
+    "labels": [
+      "支持の姿勢",
+      "前方への回転",
+      "両足で着地"
+    ],
+    "active": 1
+  },
+  "frontdown||phase2": {
+    "kind": "sequence",
+    "title": "両足で着地",
+    "labels": [
+      "支持の姿勢",
+      "前方への回転",
+      "両足で着地"
+    ],
+    "active": 2
+  },
+  "reverseflow||phase2": {
+    "kind": "sequence",
+    "title": "鉄棒上の支持",
+    "labels": [
+      "足と腕の動き",
+      "後方への回転",
+      "鉄棒上の支持"
+    ],
+    "active": 2
+  },
+  "distance||near": {
+    "kind": "points",
+    "title": "体が近づく例",
+    "axis": "横から見た位置",
+    "points": [
+      {
+        "label": "鉄棒",
+        "short": "棒",
+        "x": 25,
+        "y": 36,
+        "role": "tool"
+      },
+      {
+        "label": "腹部",
+        "short": "腹",
+        "x": 48,
+        "y": 44,
+        "role": "body"
+      }
+    ],
+    "legend": "鉄棒と腹部の注目点"
+  },
+  "reverseflow||phase0": {
+    "kind": "sequence",
+    "title": "足と腕の動き",
+    "labels": [
+      "足と腕の動き",
+      "後方への回転",
+      "鉄棒上の支持"
+    ],
+    "active": 0
+  },
+  "kneeswing||phase0": {
+    "kind": "sequence",
+    "title": "片膝を掛ける場面",
+    "labels": [
+      "片膝を掛ける場面",
+      "振りと腕の引きつけ",
+      "前方回転から支持へ"
+    ],
+    "active": 0
+  },
+  "kneeswing||phase1": {
+    "kind": "sequence",
+    "title": "振りと腕の引きつけ",
+    "labels": [
+      "片膝を掛ける場面",
+      "振りと腕の引きつけ",
+      "前方回転から支持へ"
+    ],
+    "active": 1
+  },
+  "kneeswing||phase2": {
+    "kind": "sequence",
+    "title": "前方回転から支持へ",
+    "labels": [
+      "片膝を掛ける場面",
+      "振りと腕の引きつけ",
+      "前方回転から支持へ"
+    ],
+    "active": 2
+  },
+  "barcycle||case-b": {
+    "kind": "facts",
+    "title": "始め・回転・終わり",
+    "items": [
+      {
+        "label": "始め",
+        "text": "鉄棒の下・手で握る"
+      },
+      {
+        "label": "回る向き",
+        "text": "後方"
+      },
+      {
+        "label": "終わり",
+        "text": "鉄棒上の支持"
+      }
+    ]
+  },
+  "barcycle||case-c": {
+    "kind": "facts",
+    "title": "始め・回転・終わり",
+    "items": [
+      {
+        "label": "始め",
+        "text": "支持"
+      },
+      {
+        "label": "回る向き",
+        "text": "後方"
+      },
+      {
+        "label": "終わり",
+        "text": "鉄棒上の支持"
+      }
+    ]
+  },
+  "lessonchoice||prepare": {
+    "kind": "facts",
+    "title": "活動場所・用具",
+    "items": [
+      {
+        "label": "気になること",
+        "text": "器具の固定やマットの位置が分からない"
+      },
+      {
+        "label": "確かめること",
+        "text": "先生による場・用具・周囲の確認"
+      }
+    ]
+  },
+  "rearcontact||contact": {
+    "kind": "facts",
+    "title": "回転中の観察点",
+    "items": [
+      {
+        "label": "始め",
+        "text": "鉄棒上の支持"
+      },
+      {
+        "label": "途中",
+        "text": "腹部と鉄棒の関係"
+      },
+      {
+        "label": "終わり",
+        "text": "支持へ戻る"
+      }
+    ]
+  },
+  "vault|takeoff|near": {
+    "kind": "sequence",
+    "title": "踏み切り",
+    "labels": [
+      "踏み切り",
+      "着手",
+      "突き放し",
+      "着地"
+    ],
+    "active": 0
+  },
+  "vault|contact|far": {
+    "kind": "points",
+    "title": "奥側に両手",
+    "axis": "跳び箱の上面｜奥 ↑",
+    "points": [
+      {
+        "label": "左手",
+        "short": "手",
+        "x": 32,
+        "y": 27,
+        "role": "hand"
+      },
+      {
+        "label": "右手",
+        "short": "手",
+        "x": 68,
+        "y": 27,
+        "role": "hand"
+      }
+    ],
+    "legend": "両手の着手位置の例"
+  },
+  "vaultcompare||open": {
+    "kind": "facts",
+    "title": "跳び箱の足の動き",
+    "items": [
+      {
+        "label": "共通",
+        "text": "両足の踏み切り・着手"
+      },
+      {
+        "label": "足の動き",
+        "text": "足を左右に開く"
+      }
+    ]
+  },
+  "vault|release|near": {
+    "kind": "sequence",
+    "title": "突き放し",
+    "labels": [
+      "踏み切り",
+      "着手",
+      "突き放し",
+      "着地"
+    ],
+    "active": 2
+  },
+  "vaultphase||phase1": {
+    "kind": "sequence",
+    "title": "両足で踏み切る",
+    "labels": [
+      "助走",
+      "両足で踏み切る",
+      "着手・跳び越し",
+      "着地"
+    ],
+    "active": 1
+  },
+  "vaultcompare||tuck": {
+    "kind": "facts",
+    "title": "跳び箱の足の動き",
+    "items": [
+      {
+        "label": "共通",
+        "text": "両足の踏み切り・着手"
+      },
+      {
+        "label": "足の動き",
+        "text": "足をかかえ込む"
+      }
+    ]
+  },
+  "vaultphase||phase2": {
+    "kind": "sequence",
+    "title": "着手・跳び越し",
+    "labels": [
+      "助走",
+      "両足で踏み切る",
+      "着手・跳び越し",
+      "着地"
+    ],
+    "active": 2
+  },
+  "vaultphase||phase3": {
+    "kind": "sequence",
+    "title": "着地",
+    "labels": [
+      "助走",
+      "両足で踏み切る",
+      "着手・跳び越し",
+      "着地"
+    ],
+    "active": 3
+  },
+  "rollvault||phase1": {
+    "kind": "sequence",
+    "title": "着手・腰の位置",
+    "labels": [
+      "踏み切り",
+      "着手・腰の位置",
+      "前方への回転",
+      "着地"
+    ],
+    "active": 1
+  },
+  "rollvault||phase2": {
+    "kind": "sequence",
+    "title": "前方への回転",
+    "labels": [
+      "踏み切り",
+      "着手・腰の位置",
+      "前方への回転",
+      "着地"
+    ],
+    "active": 2
+  },
+  "lessonchoice||neck": {
+    "kind": "facts",
+    "title": "頭・首への負担",
+    "items": [
+      {
+        "label": "気になること",
+        "text": "回転で頭や首が痛い・不安がある"
+      },
+      {
+        "label": "対応",
+        "text": "活動を中止し先生に伝える"
+      }
+    ]
+  },
+  "rollvault||phase3": {
+    "kind": "sequence",
+    "title": "着地",
+    "labels": [
+      "踏み切り",
+      "着手・腰の位置",
+      "前方への回転",
+      "着地"
+    ],
+    "active": 3
+  }
+};
 function entries(){return copy(D)}
+function visual(s){if(!valid(s))throw Error("観察の状態が不正です");const l=study(s);if(!l)return null;const p=PREVIEW[[l.focus,l.phase||"",l.example].join("|")];return p?copy(p):null}
 function references(s){if(!valid(s))throw Error("観察の状態が不正です");const r=REFERENCE[s.skillId],d=get(s.skillId);if(!r||r.cardId!==d.card)return null;return {...copy(r),focus:d.steps[s.index].cue,notice:r.movie?"まず2023年版の技別動画資料で技名を探そう。補足の種目全体動画は旧課程のもので、特定の技や段階の収録・再生は未確認です。":"この学年・種目の個別動画は台帳未登録。資料または先生が確認した見本で観察しよう。"}}
 function study(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId),t=STUDY[d.steps[s.index].id];if(!t)return null;const href="../apparatus.html?skill="+encodeURIComponent(d.card)+"&focus="+encodeURIComponent(t.focus)+"&example="+encodeURIComponent(t.example)+(t.phase?"&phase="+encodeURIComponent(t.phase):"");return {...copy(t),href}}
 function compatible(skill){const d=get(skill?.id);return !!d&&Array.isArray(skill.steps)&&skill.steps.length===d.steps.length&&skill.steps.every((s,i)=>plain(s.title)===d.steps[i].title)&&Array.isArray(skill.advices)&&skill.advices.length===d.issues.length&&skill.advices.every((a,i)=>plain(a.problem)===d.issues[i].label)}
 function initial(id){if(!get(id))throw Error("技能が不正です");return {skillId:id,index:0,issue:null}}
 function valid(s){const d=get(s?.skillId);return !!d&&Number.isInteger(s.index)&&s.index>=0&&s.index<d.steps.length&&(s.issue===null||d.issues.some(x=>x.id===s.issue&&x.step===s.index))}
 function transition(s,a){if(!valid(s)||!a)throw Error("観察の状態が不正です");const d=get(s.skillId);switch(a.type){case "step":if(!Number.isInteger(a.index)||a.index<0||a.index>=d.steps.length)throw Error("段階が不正です");return {...s,index:a.index,issue:null};case "issue":{const x=d.issues.find(x=>x.id===a.id);if(!x)throw Error("つまずきが不正です");return {...s,index:x.step,issue:x.id}}case "reset":return initial(s.skillId);default:throw Error("操作が不正です")}}
-function view(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId);return {title:d.title,steps:copy(d.steps),issues:copy(d.issues),step:copy(d.steps[s.index]),cardHref:"../apparatus.html?skill="+encodeURIComponent(d.card),study:study(s),references:references(s),notice:"この観察ナビは練習の合否や安全性を判定しません。先生と見本・用具・自分に合う課題を確認しよう。観察の選択は保存しません。以前の記録は当時の内容として扱います。"}}
+function view(s){if(!valid(s))throw Error("観察の状態が不正です");const d=get(s.skillId);return {title:d.title,steps:copy(d.steps),issues:copy(d.issues),step:copy(d.steps[s.index]),cardHref:"../apparatus.html?skill="+encodeURIComponent(d.card),study:study(s),references:references(s),visual:visual(s),notice:"この観察ナビは練習の合否や安全性を判定しません。先生と見本・用具・自分に合う課題を確認しよう。観察の選択は保存しません。以前の記録は当時の内容として扱います。"}}
 globalThis.TAIKU_STEP_FOCUS={entries,compatible,initial,valid,transition,view};
 })();
