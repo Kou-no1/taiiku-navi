@@ -39,5 +39,21 @@ function observationCues(){return [
 {id:"exit",title:"抜けた後",text:"斜めに抜けて活動範囲の外へ。戻る道と次の人の道を分ける。"}
 ].map(x=>({...x}))}
 
-globalThis.TAIKU_LONG_ROPE={TARGET,initial,valid,transition,view,steps,tasks,route,observationCues};
+
+const TURN_CASES=[
+ {id:"center",title:"前の人が中央にいる",previous:"center",signal:false,answer:"wait",detail:"前の人はまだ活動する場所にいる。次の人は入口の外で待ち、前の人と回し手を観察しよう。"},
+ {id:"exit",title:"前の人が出口へ向かう",previous:"exit",signal:false,answer:"wait",detail:"前の人は出口へ移動している途中。まだ活動範囲から出たとは限らないので、先生と決めた合図も確かめよう。"},
+ {id:"outside",title:"前の人は外・合図はまだ",previous:"outside",signal:false,answer:"wait",detail:"前の人が外にいても、なわの向きや回し手との合図が確認できるまでは待とう。"},
+ {id:"signal",title:"前の人は外・合図を確認",previous:"outside",signal:true,answer:"check",detail:"前の人の位置と合図の両方を観察できた例。先生と決めた課題・なわの動き・周囲の状況も確認しよう。画面が入ってよいと判定するものではない。"}
+];
+const TURN_CHOICES=[{id:"wait",label:"まだ待って見る"},{id:"check",label:"次の課題を先生と確認"},{id:"rush",label:"すぐに入る"}];
+function turnCases(){return TURN_CASES.map(x=>({id:x.id,title:x.title}))}
+function turnView(s,pass,id,answer=null){
+ if(!valid(s)||![0,1].includes(pass)||!TURN_CASES.some(c=>c.id===id)||!(answer===null||TURN_CHOICES.some(c=>c.id===answer)))throw Error("順番の観察状態が不正です");
+ const r=route(s,pass),c=TURN_CASES.find(c=>c.id===id),p=r.passes[pass],start=p.travel[0],end=p.travel[2],previous=c.previous==="center"?r.center:c.previous==="exit"?{x:(r.center.x+end.x)/2,y:(r.center.y+end.y)/2}:p.outside[2];
+ const next={x:start.x+(s.entry==="left"?-8:8),y:start.y};
+ return {id:c.id,title:c.title,previous:{...previous,place:c.previous},next:{...next},signal:c.signal,turners:r.turners.map(x=>({...x})),travel:p.travel.map(x=>({...x})),outside:p.outside.map(x=>({...x})),choices:TURN_CHOICES.map(x=>({...x})),feedback:answer===null?null:{match:answer===c.answer,text:c.detail},notice:"止めた模式図で順番を考える問題です。なわの回転・実際の距離・時間・安全を判定せず、合図だけで入ることを許可しません。活動は先生が確認します。"};
+}
+
+globalThis.TAIKU_LONG_ROPE={TARGET,initial,valid,transition,view,steps,tasks,route,observationCues,turnCases,turnView};
 })();
