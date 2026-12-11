@@ -26,6 +26,7 @@ const STUDY={
     "example": "phase2",
     "label": "両手の支えと起き上がりを観察する"
   },
+  "mat-sokuten:01": {"focus":"side","example":"phase0","label":"進む方向と手足の接地順序を比べる"},
   "mat-sokuten:03": {
     "focus": "side",
     "example": "phase0",

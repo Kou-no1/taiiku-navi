@@ -163,6 +163,34 @@ const ASSETS=[ASSET,{
     "sha256": "56af795f422a65ab194eb6149b0f165024eca7cf0e6b5593dd885d3b6fdde9fe"
   },
   "reviewLabel": "低鉄棒・ひじと体の位置（静止比較候補）"
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "mat-sokuten-step-01-v1",
+  "stepId": "mat-sokuten:01",
+  "kind": "position-reference",
+  "generationId": "ca43c98d-87f6-4971-a12e-b52a5255060f",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館の長い青いマットの左端の外側に、両足を床につけて立つ児童の写真調生成画像。",
+  "note": "マットの長手方向と開始位置を確認する静止候補。側方倒立回転の開始姿勢や着手・着地・回転の見本ではない。児童はマット外に立っており、実技を始める位置、マットの接続・固定、周囲の安全、靴の扱い、学年相応の体格は教師が確認する。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/mat-sokuten-step-01-v1.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2271827,
+    "sha256": "4815e188499803b1bd486a6afa686a6f205e8a0ebdcd2298f40c4c9687d6863f"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/mat-sokuten-step-01-v1.webp",
+    "width": 1774,
+    "height": 887,
+    "bytes": 258818,
+    "sha256": "795faffecb3c65fa66b6cafd4352a05c1da18b448f885e928f46651fd146ac62"
+  },
+  "reviewLabel": "マットの向きと開始位置（静止比較候補）"
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
