@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "vault-hands-v2",
+  "stepId": "tobibako-kaikyaku:02",
+  "practiceId": "open-vault",
+  "kind": "detail-review",
+  "generationId": "adfd6d13-b1eb-48e5-ac43-28a299c222d3",
+  "reviewStatus": "rejected",
+  "releaseAuthorized": false,
+  "note": "児童が跳び箱の長辺側に立っているように見え、進行方向と奥側の着手位置を判定できない。箱の全体も画面下端に接している。正式な着手見本に使用しない。",
+  "original": {
+    "path": "assets/apparatus-details/originals/vault-hands-v2.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2365925,
+    "sha256": "7a83a44c705a3be2b9c6bdae677ac3d02b4a6c25f3a2bc2f2a3c935dfb1eab26"
+  },
+  "web": {
+    "path": "assets/apparatus-details/drafts/vault-hands-v2.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 203386,
+    "sha256": "1c03e38aef48349514434d42181d667855f922ed49e3022ce20feb12e024879a"
+  }
+}

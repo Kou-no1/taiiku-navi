@@ -9,6 +9,7 @@ const STEPS=[{id:"takeoff",label:"踏み切り",focus:"両足の踏み切りと�
 const NEXT=[{id:"watch",label:"先生の見本・資料を観察する"},{id:"choose",label:"先生と自分に合う課題を選ぶ"},{id:"rest",label:"休む・見学する"}];
 const get=(rows,id)=>rows.find(x=>x.id===id),copy=x=>JSON.parse(JSON.stringify(x));
 function initial(id=TARGET){if(id!==TARGET)throw Error("対象外の教材です");return {card:id,example:"near",step:"contact",answer:null,next:null}}
+function linked(card,phase,example){if(card!==TARGET||!get(STEPS,phase)||!get(EXAMPLES,example))return null;return {...initial(card),step:phase,example}}
 function valid(s){return !!s&&s.card===TARGET&&!!get(EXAMPLES,s.example)&&!!get(STEPS,s.step)&&(s.answer===null||!!get(EXAMPLES,s.answer))&&(s.next===null||!!get(NEXT,s.next))}
 function transition(s,a){if(!valid(s)||!a)throw Error("状態が不正です");switch(a.type){
 case "example":if(!get(EXAMPLES,a.value))throw Error("例が不正です");return {...s,example:a.value};
@@ -17,5 +18,5 @@ case "answer":if(!get(EXAMPLES,a.value))throw Error("回答が不正です");ret
 case "next":if(!get(NEXT,a.value))throw Error("行動が不正です");return {...s,next:a.value};
 case "reset":return initial(s.card);default:throw Error("操作が不正です")}}
 function view(s){if(!valid(s))throw Error("状態が不正です");return {example:copy(get(EXAMPLES,s.example)),examples:EXAMPLES.map(x=>({id:x.id,name:x.name})),step:copy(get(STEPS,s.step)),steps:copy(STEPS),question:"この資料の開脚跳びでは、どの着手位置を観察する？",feedback:s.answer===null?null:{match:s.answer==="far",text:get(EXAMPLES,s.answer).feedback},nextOptions:copy(NEXT),next:get(NEXT,s.next)?.label||null,source:copy(SOURCE),notice:"跳び箱の上面を表した位置関係の模式図です。丸印は手の位置で、手の形・指・幅・正確な距離や器具の寸法を表しません。特定の着手位置だけで技や安全性は判定できません。高さ・向き・補助・着地場所・自分に合う課題は先生が確認します。記録は画面内だけです。"}}
-globalThis.TAIKU_VAULT_CONTACT={TARGET,initial,valid,transition,view};
+globalThis.TAIKU_VAULT_CONTACT={TARGET,initial,linked,valid,transition,view};
 })();
