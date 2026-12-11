@@ -53,6 +53,33 @@ const ASSETS=[ASSET,{
     "bytes": 211476,
     "sha256": "5127ec59e733447bc5eda9b4406249124296cb2e31201f44a440e80bb90fd742"
   }
+},
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "mat-zenten-step-01-v1",
+  "stepId": "mat-zenten:01",
+  "kind": "position-reference",
+  "generationId": "41575559-7590-474e-96a1-bed15efe46f2",
+  "reviewStatus": "review-pending",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "体育館のマット上で児童がしゃがみ、両手を前方のマットに着いている写真調の生成イラスト。",
+  "note": "前転の回転前に両肩・両手・足の位置を観察する静止姿勢の候補。斜めからの遠近があるため手幅を正確に測定できない。頭の向きは準備姿勢であり回転中の見本ではない。マット全体・固定状態・靴の扱い・手足の形・学年相応の体格は教師が確認する。児童向け公開・掲示不可。",
+  "original": {
+    "path": "assets/step-art/originals/mat-zenten-step-01-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2003160,
+    "sha256": "15278a638a4ccfae36ad58d7cc6fa250835ea5c751d899051a43f61ca6d44130"
+  },
+  "web": {
+    "path": "assets/step-art/drafts/mat-zenten-step-01-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 134496,
+    "sha256": "1332f03b47d0b9eac15c5576220e1899537b0b60bea0d33944c5d103c81f35de"
+  }
 }];
 const M=globalThis.TAIKU_STEP_FOCUS,copy=x=>JSON.parse(JSON.stringify(x));
 const byId=id=>ASSETS.find(a=>a.assetId===id),defaultId=ASSET.assetId;
