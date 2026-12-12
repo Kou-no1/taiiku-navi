@@ -1,0 +1,184 @@
+{
+  "dateJapan": "2026-12-12",
+  "functionalBaseline": "ce6a7597efef511c41a9fa87c7605708def0078c",
+  "catalog": {
+    "total": 245,
+    "detailed": 195,
+    "overview": 38,
+    "legacy": 12,
+    "domains": {
+      "body": 16,
+      "apparatus": 41,
+      "track": 27,
+      "water": 15,
+      "ball": 37,
+      "dance": 14,
+      "martial": 12,
+      "theory": 9,
+      "health": 24
+    },
+    "videoCount": 28,
+    "detailedCardsWithVideo": 62,
+    "byGrade": [
+      {
+        "grade": 1,
+        "cards": 30,
+        "videos": 8
+      },
+      {
+        "grade": 2,
+        "cards": 30,
+        "videos": 8
+      },
+      {
+        "grade": 3,
+        "cards": 37,
+        "videos": 12
+      },
+      {
+        "grade": 4,
+        "cards": 38,
+        "videos": 12
+      },
+      {
+        "grade": 5,
+        "cards": 39,
+        "videos": 8
+      },
+      {
+        "grade": 6,
+        "cards": 38,
+        "videos": 8
+      },
+      {
+        "grade": 7,
+        "cards": 48,
+        "videos": 0
+      },
+      {
+        "grade": 8,
+        "cards": 48,
+        "videos": 0
+      },
+      {
+        "grade": 9,
+        "cards": 28,
+        "videos": 0
+      }
+    ]
+  },
+  "practice": [
+    {
+      "id": "front-roll",
+      "cardId": "apparatus:m-forward",
+      "stage": "e34"
+    },
+    {
+      "id": "back-roll",
+      "cardId": "apparatus:m-back",
+      "stage": "e34"
+    },
+    {
+      "id": "cartwheel",
+      "cardId": "apparatus:m-side",
+      "stage": "e34"
+    },
+    {
+      "id": "assist-bar",
+      "cardId": "apparatus:b-assist",
+      "stage": "e34"
+    },
+    {
+      "id": "reverse-bar",
+      "cardId": "apparatus:b-reverse",
+      "stage": "e56"
+    },
+    {
+      "id": "open-vault",
+      "cardId": "apparatus:v-open",
+      "stage": "e34"
+    },
+    {
+      "id": "roll-vault",
+      "cardId": "apparatus:v-roll",
+      "stage": "e34"
+    },
+    {
+      "id": "balance-mat",
+      "cardId": "apparatus:m-balance",
+      "stage": "e56"
+    },
+    {
+      "id": "sprint",
+      "cardId": "movement:move-h-run",
+      "stage": "e56"
+    },
+    {
+      "id": "relay",
+      "cardId": "movement:move-h-relay",
+      "stage": "e56"
+    },
+    {
+      "id": "hurdle",
+      "cardId": "movement:move-h-hurdle",
+      "stage": "e56"
+    },
+    {
+      "id": "long-jump",
+      "cardId": "movement:move-h-longjump",
+      "stage": "e56"
+    },
+    {
+      "id": "high-jump",
+      "cardId": "movement:move-h-highjump",
+      "stage": "e56"
+    },
+    {
+      "id": "time-run",
+      "cardId": "movement:move-h-time",
+      "stage": "e56"
+    },
+    {
+      "id": "short-rope",
+      "cardId": "movement:move-h-shortrope",
+      "stage": "e56"
+    },
+    {
+      "id": "long-rope",
+      "cardId": "movement:move-h-longrope",
+      "stage": "e56"
+    }
+  ],
+  "lessonPacks": [
+    {
+      "id": "front-roll-45",
+      "grade": 4,
+      "title": "前転",
+      "practiceHref": "practice.html?id=front-roll",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "reverse-bar-45",
+      "grade": 5,
+      "title": "逆上がり",
+      "practiceHref": "practice.html?id=reverse-bar",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "open-vault-45",
+      "grade": 4,
+      "title": "開脚跳び",
+      "practiceHref": "practice.html?id=open-vault",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "long-rope-45",
+      "grade": 6,
+      "title": "長なわ・八の字",
+      "practiceHref": "practice.html?id=long-rope",
+      "reviewStatus": "draft"
+    }
+  ],
+  "publishedPracticeImages": 0,
+  "eligibleCardArt": 0
+}
