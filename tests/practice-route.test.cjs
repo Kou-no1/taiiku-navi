@@ -1,4 +1,5 @@
 "use strict";
+const {assertScriptBefore}=require("./helpers/html-assets.cjs");
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
 for(const name of ["portal-data","apparatus-data","movement-data","practice-data","learning-route-model","practice-model","practice-records-model"])require("../"+name+".js");
 const D=globalThis.TAIKU_PRACTICE,M=globalThis.TAIKU_PRACTICE_MODEL,L=globalThis.TAIKU_LEARNING_ROUTE,R=globalThis.TAIKU_PRACTICE_RECORDS;
@@ -52,7 +53,7 @@ test("older consumers without the route helper keep their existing URLs",()=>{
     assert.equal(old.measureHref(p),M.measureHref(p));
   }
   const html=read("practice.html");
-  assert(html.indexOf('src="learning-route-model.js"')<html.indexOf('src="practice-model.js"'));
+  assertScriptBefore(html,"learning-route-model.js","practice-model.js");
   assert(html.includes('id="catalogBack"'));
 });
 
