@@ -33,7 +33,7 @@
     const explanation = document.createElement("p"); explanation.textContent = "以前の技能教材です。動作・補助の内容は監修前です。先生が器具と安全を確認し、自分に合う課題を選びます。ひとりでは試さず、見学・休息も選べます。";
     const open = document.createElement("button"); open.type = "button"; open.className = "btn btn-strong btn-block"; open.textContent = "先生と確認して教材・記録を開く";
     notice.append(heading, explanation, open); root.replaceChildren(notice);
-    open.addEventListener("click", () => render(), {once:true});
+    open.addEventListener("click", () => render({focusObservation:true}), {once:true});
 
     // Presentation state only: not part of the learner's saved record.
     let printStates=null;
@@ -49,7 +49,7 @@
       return true;
     }
 
-    function render(){
+    function render({focusObservation=false}={}){
       const previous=new Map([...folds].map(([id,fold])=>[id,fold.open]));
       const active=document.activeElement;
       const recordFocus=active&&root.contains(active)?{
@@ -98,6 +98,10 @@
           recordFocus.check?[...root.querySelectorAll(".check-btn")].find(b=>b.dataset.id===recordFocus.check[0]&&b.dataset.r===recordFocus.check[1]):
           recordFocus.id?document.getElementById(recordFocus.id):null;
         if(candidate&&root.contains(candidate))candidate.focus({preventScroll:true});
+      }
+      if(focusObservation){
+        const target=nav?nav.firstElementChild:folds.get("goal")?.firstElementChild;
+        if(target){if(nav)target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}
       }
     }
 

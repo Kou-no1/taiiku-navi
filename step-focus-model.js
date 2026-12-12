@@ -418,6 +418,7 @@ const PREVIEW={
     "kind": "points",
     "title": "肩幅を目安にする例",
     "axis": "前へ ↑",
+    "description": "図の上が前です。左右の手の目印はそれぞれ同じ側の肩の前にあり、左右の間隔は肩の目印と同じです。",
     "points": [
       {
         "label": "左肩",
@@ -556,6 +557,7 @@ const PREVIEW={
     "kind": "points",
     "title": "足の位置",
     "axis": "体の中央",
+    "description": "中央線の左と右に足の目印があり、左右に開いて並んでいます。",
     "points": [
       {
         "label": "足1",
@@ -578,6 +580,7 @@ const PREVIEW={
     "kind": "points",
     "title": "足の接地と手の支え",
     "axis": "体の中央",
+    "description": "中央線の左右に開いた足の目印があり、その間に両手の目印があります。",
     "points": [
       {
         "label": "足1",
@@ -614,6 +617,7 @@ const PREVIEW={
     "kind": "points",
     "title": "開脚立ちの終わり",
     "axis": "体の中央",
+    "description": "中央線の左と右に足の接地点だけを示しています。両手はマットから離れた場面です。",
     "points": [
       {
         "label": "足1",
@@ -694,6 +698,7 @@ const PREVIEW={
     "kind": "points",
     "title": "肩と手の位置",
     "axis": "後ろ ←　→ 前",
+    "description": "図の右が前。肩の目印に対して、手の目印は右側にあります。",
     "points": [
       {
         "label": "肩",
@@ -734,6 +739,7 @@ const PREVIEW={
     "kind": "points",
     "title": "肩と手の位置",
     "axis": "後ろ ←　→ 前",
+    "description": "図の右が前。肩と手の目印は同じ縦の基準線上にあります。",
     "points": [
       {
         "label": "肩",
@@ -830,6 +836,7 @@ const PREVIEW={
     "kind": "points",
     "title": "体が近づく例",
     "axis": "横から見た位置",
+    "description": "横から見た図で、鉄棒の目印の右下に腹部の目印があります。体が鉄棒に近づいた例です。",
     "points": [
       {
         "label": "鉄棒",
@@ -971,6 +978,7 @@ const PREVIEW={
     "kind": "points",
     "title": "奥側に両手",
     "axis": "跳び箱の上面｜奥 ↑",
+    "description": "跳び箱を上から見た図で、上が奥です。左右の手の目印が奥側にそろって並んでいます。",
     "points": [
       {
         "label": "左手",
