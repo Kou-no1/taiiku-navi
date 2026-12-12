@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const {openingTags}=require("./helpers/html-assets.cjs");
-const ROOT=path.resolve(__dirname,".."),BASE="https://example.test/taiiku-navi/",RELEASE="20261212-v55a";
+const ROOT=path.resolve(__dirname,".."),BASE="https://example.test/taiiku-navi/",RELEASE="20261213-v56a";
 const PREFIX="taiiku-navi:"+encodeURIComponent(new URL(BASE).pathname)+":",CACHE=PREFIX+RELEASE;
 const read=file=>fs.readFileSync(path.join(ROOT,file),"utf8");
 const pages=["","skills","events"].flatMap(dir=>fs.readdirSync(path.join(ROOT,dir),{withFileTypes:true}).filter(entry=>entry.isFile()&&entry.name.endsWith(".html")).map(entry=>dir?dir+"/"+entry.name:entry.name)).sort();
@@ -39,7 +39,7 @@ test("all 35 HTML pages identify their build and load existing first-party scrip
       if(target.origin===new URL(BASE).origin)assert.equal(target.searchParams.get("v"),null,page+" navigation must retain its own parameters");
     }
   }
-  assert.deepEqual(totals,{script:238,link:81});
+  assert.deepEqual(totals,{script:244,link:81});
 });
 
 test("release versioning preserves all external source links and the external font import",()=>{
@@ -108,7 +108,7 @@ test("SW installation precaches the exact versioned URLs used by its HTML pages"
   assert.deepEqual(sw.calls.open,[CACHE]);
   assert.equal(sw.calls.addAll.length,1);
   const requests=sw.calls.addAll[0],urls=new Set(requests.map(request=>request.url));
-  assert.equal(requests.length,121);assert.equal(urls.size,requests.length);
+  assert.equal(requests.length,123);assert.equal(urls.size,requests.length);
   for(const request of requests){
     const url=new URL(request.url),file=fileFor(url);
     assert.equal(request.cache,"reload",file);assert.equal(request.credentials,"same-origin",file);
@@ -174,7 +174,7 @@ test("SW root-scope installation is rejected and root requests never touch cache
 });
 
 test("SW activation removes only older caches for this scope without forcing client takeover",async()=>{
-  const old=[PREFIX+"20261209-free-v11",PREFIX+"20261212-learning-route-v55"],others=["taiiku-navi:"+encodeURIComponent("/other/")+":old","unrelated-site"];
+  const old=[PREFIX+"20261209-free-v11",PREFIX+"20261212-learning-route-v55",PREFIX+"20261212-v55a"],others=["taiiku-navi:"+encodeURIComponent("/other/")+":old","unrelated-site"];
   const sw=worker({seed:[CACHE,...old,...others]});await sw.lifecycle("activate");
   assert.deepEqual(sw.calls.delete,old);
   assert.deepEqual([...sw.stores.keys()],[CACHE,...others]);
