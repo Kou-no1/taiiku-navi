@@ -1,13 +1,13 @@
 (()=>{"use strict";
 const C=globalThis.TAIKU_CATALOG,P=globalThis.TAIKU_PRACTICE;
-function routes(id,grade){const card=C.cards.find(c=>c.id===id);if(!card)return [];let href=card.href;if(card.grades.includes(grade)){if(card.kind==="overview")href=href.replace(/grade=\d+/,"grade="+grade);else if(id.startsWith("more:"))href+="&grade="+grade}
+function routes(id,grade){const card=C.cards.find(c=>c.id===id);if(!card)return [];const L=globalThis.TAIKU_LEARNING_ROUTE,href=L.material(card,grade);
 const out=[{label:"学習教材を開く",href}],[type,key]=id.split(":");const p=P.profiles.find(p=>p.type===type&&p.cardId===key);
-if(p)out.push({label:"つまずき・今日の一歩",href:"practice.html?id="+encodeURIComponent(p.id)});
+if(p)out.push({label:"つまずき・今日の一歩",href:L.withGrade("practice.html?id="+encodeURIComponent(p.id),grade,card)});
 if(type==="apparatus")out.push({label:"動画をくらべる",href:"compare.html?skill="+encodeURIComponent(key)});
 if(type==="movement"){const m=globalThis.TAIKU_MOVEMENT.cards.find(c=>c.id===key);if(m?.tool)out.push({label:"計測を開く",href:"measure.html?mode="+encodeURIComponent(m.tool)+"&activity="+encodeURIComponent(key)});out.push({label:"動画をくらべる",href:"compare.html?movement="+encodeURIComponent(key)})}
 if(type==="ball")out.push({label:"作戦ボード",href:"tactics.html?activity="+encodeURIComponent(key)},{label:"動画をくらべる",href:"compare.html?ball="+encodeURIComponent(key)});
 if(type==="more"&&card.domain==="dance")out.push({label:"リズム工房",href:"rhythm.html?activity="+encodeURIComponent(key)},{label:"動画をくらべる",href:"compare.html?more="+encodeURIComponent(key)});
-if(card.kind==="card")out.push({label:"ふり返りシート",href:"reflection.html?card="+encodeURIComponent(card.id)+(card.grades.includes(grade)?"&grade="+grade:"")+"#sheet"});
+if(card.kind==="card")out.push({label:"ふり返りシート",href:L.withGrade("reflection.html?card="+encodeURIComponent(card.id)+"#sheet",grade,card)});
 return out}
 const labels=["準備・安全確認","見本を観察する","自分の課題を選ぶ","試す・見比べる","振り返り・片付け"];function stageLabel(e){return labels.find(l=>e.note.startsWith(l+"："))||null}
 const finite=n=>typeof n==="number"&&Number.isFinite(n);
