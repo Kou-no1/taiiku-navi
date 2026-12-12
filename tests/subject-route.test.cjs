@@ -1,4 +1,5 @@
 "use strict";
+const {assertScriptBefore}=require("./helpers/html-assets.cjs");
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs");
 for(const file of ["apparatus-data","movement-data","ball-data","practice-data","learning-route-model","apparatus-focus-model","vault-contact-model"])require("../"+file+".js");
 const R=globalThis.TAIKU_LEARNING_ROUTE;
@@ -52,8 +53,7 @@ test("each subject loads the route helper before its page script and keeps its p
   for(const {name} of subjects){
     const html=fs.readFileSync(name+".html","utf8");
     assert(html.includes('<a id="catalogBack" href="index.html">総合ポータル</a>'));
-    const helper=html.indexOf('<script defer src="learning-route-model.js"></script>');
-    assert(helper>=0&&helper<html.indexOf('<script defer src="'+name+'.js"></script>'));
+    assertScriptBefore(html,"learning-route-model.js",name+".js",{defer:true});
   }
 });
 test("every subject card opens in view and passes only its matching grade to return, practice and reflection links",()=>{
