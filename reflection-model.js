@@ -1,11 +1,11 @@
 (()=>{"use strict";
-const C=globalThis.TAIKU_CATALOG,P=globalThis.TAIKU_PRACTICE_RECORDS,Q=globalThis.TAIKU_MEASURE;
+const C=globalThis.TAIKU_CATALOG,L=globalThis.TAIKU_LEARNING_ROUTE,P=globalThis.TAIKU_PRACTICE_RECORDS,Q=globalThis.TAIKU_MEASURE;
 const detail=C.cards.filter(c=>c.kind==="card"),fields={apparatus:globalThis.TAIKU_APPARATUS,movement:globalThis.TAIKU_MOVEMENT,ball:globalThis.TAIKU_BALL,more:globalThis.TAIKU_MORE};
 const sources=[{id:"unit",label:"領域別の振り返り",key:"manabitane:taiiku-navi:unit-records:v1"},{id:"apparatus",label:"器械運動の観察",key:"manabitane:taiiku-navi:apparatus-observations:v1"},{id:"practice",label:"今日の一歩",key:P.key},{id:"measure",label:"授業計測",key:"manabitane:taiiku-navi:measure:v1"}];
 const choices=[["watched","見本や資料を見た"],["thought","気づいたことを考えた"],["talked","先生・仲間と話した"],["rested","休む・見学することを選んだ"]],nexts=[["watch","もう一度、見本や資料を見る"],["consult","先生と次の課題を考える"],["share","気づいたことを伝える"],["rest","休む・見学する"]];
 const isGrade=g=>Number.isInteger(g)&&g>=1&&g<=9,byId=id=>C.cards.find(c=>c.id===id)||null;
-function materialHref(c,g){let h=c.href;if(isGrade(g)&&c.grades.includes(g)){if(c.kind==="overview")h=h.replace(/grade=\d+/,"grade="+g);else if(c.id.startsWith("more:"))h+="&grade="+g}return h}
-function worksheetHref(id,g){return "reflection.html?card="+encodeURIComponent(id)+(isGrade(g)?"&grade="+g:"")+"#sheet"}
+function materialHref(c,g){return L.material(c,g)}
+function worksheetHref(id,g){return L.withGrade("reflection.html?card="+encodeURIComponent(id)+"#sheet",g,byId(id))}
 function sheet(id,g=0){const c=detail.find(c=>c.id===id);if(!c)return null;const [type,k]=id.split(":"),raw=fields[type]?.cards.find(x=>x.id===k);if(!raw)return null;const grade=isGrade(g)&&c.grades.includes(g)?g:0;return {id,title:((grade>0&&grade<=2)||c.grades.every(g=>g<=2))?c.reading||c.title:c.title,reading:c.reading,grades:[...c.grades],grade,domain:c.domain,observe:raw.observe,question:raw.question,practice:raw.practice,safety:raw.safety||"先生が器具・マット・補助・安全条件を確認してから活動します。痛みや不安があれば中止し、見学・休息も選べます。",href:materialHref(c,grade),reviewStatus:"draft"}}
 function find({grade=0,domain="all",q=""}={}){return C.search({grade:isGrade(grade)?grade:0,domain,kind:"card",q})}
 function recordObj(v,max){if(!v||v.schemaVersion!==1||!v.records||typeof v.records!=="object"||Array.isArray(v.records)||Object.keys(v.records).length>max)throw Error("invalid format");return Object.entries(v.records)}
@@ -18,6 +18,6 @@ if(id==="measure"){if(!v||v.schemaVersion!==1||!Array.isArray(v.records)||v.reco
 throw Error("unknown source")}
 function read(readItem){const rows=[],status=[];for(const s of sources){try{const raw=readItem(s.key);if(raw===null||raw===undefined){status.push({id:s.id,state:"empty",count:0});continue}if(typeof raw!=="string"||raw.length>1000000)throw Error("oversize");const a=parse(s.id,JSON.parse(raw));rows.push(...a);status.push({id:s.id,state:"ok",count:a.length})}catch(e){status.push({id:s.id,state:"unreadable",count:0})}}rows.sort((a,b)=>(b.at??-1)-(a.at??-1));return {rows,status}}
 function filter(rows,{grade=0,domain="all",source="all"}={}){return rows.filter(r=>(!isGrade(grade)||r.grades.includes(grade))&&(domain==="all"||r.domain===domain)&&(source==="all"||r.source===source))}
-function recordHref(r,g){const c=byId(r.cardId);return c&&(r.source==="unit"||r.source==="apparatus")?materialHref(c,g):r.href}
+function recordHref(r,g){const c=byId(r.cardId);return c&&(r.source==="unit"||r.source==="apparatus")?materialHref(c,g):L.withGrade(r.href,g,c)}
 globalThis.TAIKU_REFLECTION={sources,choices,nexts,detail,byId,sheet,find,worksheetHref,read,filter,recordHref,isGrade};
 })();
