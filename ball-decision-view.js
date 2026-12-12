@@ -1,0 +1,17 @@
+(()=>{"use strict";const M=globalThis.TAIKU_BALL_DECISION;
+function add(p,t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;p.append(e);return e}
+function button(p,label,fn){const b=add(p,"button","",label);b.type="button";b.addEventListener("click",fn);return b}
+function group(p,label){const e=add(p,"div","ball-decision-buttons no-print");e.setAttribute("role","group");e.setAttribute("aria-label",label);return e}
+function press(rows,v){for(const [id,b] of rows)b.setAttribute("aria-pressed",String(id===v))}
+function mount(parent,card){let state=M.initial(card);const root=add(parent,"section","ball-decision");root.setAttribute("aria-label","ゲームの判断くらべ");add(root,"p","eyebrow","THINK / CHOOSE");add(root,"h4","","ゲームの判断くらべ");const lead=add(root,"p","small"),goal=add(root,"p","ball-decision-copy"),observation=add(root,"p","small");
+const variantBar=group(root,"場面の条件を選ぶ"),variantBtns=M.view(state).variantLabels.map((l,i)=>[i,button(variantBar,"場面"+(i+1)+"："+l,()=>change({type:"variant",value:i}))]);
+const scene=add(root,"h5"),figure=add(root,"figure","ball-decision-figure"),map=add(figure,"div","ball-decision-map"),caption=add(figure,"figcaption","small");map.setAttribute("aria-hidden","true");const question=add(root,"p","ball-decision-situation");const answers=group(root,"考え方を選ぶ"),feedback=add(root,"p","ball-decision-copy");feedback.setAttribute("role","status");const compare=add(root,"p","small");compare.setAttribute("aria-live","polite");
+add(root,"h5","","次にどうする？");const nextBar=group(root,"次の行動"),nextBtns=M.view(state).nextOptions.map(n=>[n.id,button(nextBar,n.label,()=>change({type:"next",value:n.id}))]);const next=add(root,"p","rope-next-text"),link=add(root,"a","card-action no-print","既存の作戦ボードをひらく →");link.href=M.view(state).boardHref;const safety=add(root,"p","safety small"),notice=add(root,"p","small");button(group(root,"記録操作"),"判断記録をリセット",()=>{if((state.answers.some(a=>a!==null)||state.next!==null)&&!window.confirm("今の判断記録を消しますか？"))return;change({type:"reset"})});
+let answerBtns=[];
+function change(a){state=M.transition(state,a);render(a.type==="variant"||a.type==="reset")}
+function render(rebuild){const v=M.view(state);press(variantBtns,state.variant);press(nextBtns,state.next);lead.textContent=v.stage+"｜"+v.cardTitle;goal.textContent=v.theme+"："+v.goal;observation.textContent="教材の観察ポイント："+v.observation+" "+v.question;scene.textContent="場面"+(state.variant+1)+"："+v.variantLabels[state.variant];question.textContent=v.situation+" この場面なら、何を考える？";
+if(rebuild){answers.replaceChildren();answerBtns=v.choices.map(a=>[a.id,button(answers,a.label,()=>change({type:"answer",value:a.id}))]);map.replaceChildren();figure.hidden=!v.diagram;if(v.diagram){if(v.diagram.net)add(map,"div","ball-decision-net");for(const t of v.diagram.tokens){const el=add(map,"div","ball-decision-token "+t.role,t.label);el.style.left=t.x+"%";el.style.top=t.y+"%"}caption.textContent=v.diagram.title+"。"+v.diagram.description}}
+press(answerBtns,state.answers[state.variant]);feedback.textContent=v.feedback?(v.feedback.match?"この場面の条件に合った考え方だね。":"場面の条件をもう一度見てみよう。")+v.feedback.text:"考え方を選んでみよう。";compare.textContent=v.compared?"2つの場面を考えました。条件が変わると、選ぶ理由も変わるか話し合おう。":"別の場面も選んで、条件の違いを比べよう。";next.textContent="次の行動："+(v.next||"まだ選んでいません");safety.textContent=v.safety;notice.textContent=v.notice}
+render(true);return root}
+globalThis.TAIKU_BALL_DECISION_VIEW={mount};
+})();

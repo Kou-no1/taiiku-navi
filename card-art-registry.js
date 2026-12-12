@@ -92,22 +92,34 @@ globalThis.TAIKU_CARD_ART = {
       "reviewStatus": "needs-revision",
       "deploymentStatus": "package-only",
       "rightsStatus": "pending",
-      "note": "低い鉄棒を握る場面だが足がマットについており、ぶら下がりのお手本としては不十分。",
-      "alt": "生成イラストによるさるの場面（動作の見本ではありません）",
+      "note": "要再生成・採用不可。児童が脚を伸ばしてぶら下がる高い鉄棒になっており、小1・2の低鉄棒遊びの導入画像には不適切。児童が立った状態で胸〜肩程度を目安に自分で手が届く低い鉄棒と、両ひざを曲げて足を少し浮かせる場面を、側面から見える構図で再生成する。高さは一律の安全基準ではない。教師が児童・器具・着地場所に合わせて安全を確認する。技や補助・器具設置の見本ではない。内容・権利未確認。 追加の教員指摘：児童が幼児のように小さく見える。対象は小学校1・2年生（通常6〜8歳）。身体比率と立位での用具比較を確認できない再生成案は採用しない。",
+      "alt": "体育館で児童が鉄棒に両手でぶら下がり、両足がマットから離れている場面。左側に先生が立つ生成イラスト。",
       "thumbnail": {
-        "path": "assets/card-art/drafts/b-hang-v1.webp",
-        "width": 506,
-        "height": 336,
-        "bytes": 39208,
-        "sha256": "08bb52a529c034536603439a7e0068dbcca18408dd4dcbc6d8e0aa3f49c55405",
-        "crop": [
-          3,
-          344,
-          509,
-          680
-        ]
+        "path": "assets/card-art/drafts/b-hang-v2.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 57168,
+        "sha256": "a5ae8434dd4781cd607ed3763b1422c57af428012dd02db5710ede7abb030e7a"
       },
-      "detail": null
+      "detail": {
+        "path": "assets/card-art/drafts/b-hang-detail-v2.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 227662,
+        "sha256": "b390166d88dca2bdf4b3146588000f3da51150e2d926f10e01e9b0ecac9861a9"
+      },
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-10",
+        "generationId": "935e90d7-6852-420d-98e1-502ec555f20d"
+      },
+      "original": {
+        "path": "assets/card-art/originals/b-hang-v2.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2083772,
+        "sha256": "250311654e7d473e807a811ad20b7e8e2b5336afb539221988f5eab4bbf43616"
+      }
     },
     {
       "id": "apparatus:b-swallow",
@@ -228,6 +240,42 @@ globalThis.TAIKU_CARD_ART = {
         ]
       },
       "detail": null
+    },
+    {
+      "id": "movement:move-l-short",
+      "kind": "activity-identification",
+      "title": "短なわの前跳び遊び",
+      "reviewStatus": "review-pending",
+      "deploymentStatus": "package-only",
+      "rightsStatus": "pending",
+      "source": {
+        "type": "GPT Images",
+        "generatedAt": "2026-12-10",
+        "generationId": "71bd63d7-f584-451a-917d-d29eac28267c"
+      },
+      "alt": "校庭で赤帽子と白・紺の体操着を着た児童が短なわを両手で持ち、両足が地面から離れた瞬間の生成イラスト。",
+      "note": "小1・2の短なわ遊びの識別候補。両手の持ち手、一本につながったなわ、両足と地面を確認できる。前回しの方向、跳ぶ高さ、腕の位置、タイミング、体格や安全な間隔をこの静止画だけから保証しない。動作の手本ではない。専門監修と権利確認前。",
+      "original": {
+        "path": "assets/card-art/originals/move-l-short-v1.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2752984,
+        "sha256": "c0d8dcada997c200a1a4fc4d1c750ec3f3b8324591c6f7df8f6bb150cec401b8"
+      },
+      "thumbnail": {
+        "path": "assets/card-art/drafts/move-l-short-v1.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 84924,
+        "sha256": "3649998d71a878c510adbd4d2632b72486cc34f19d77801ad47f6dcc21f58786"
+      },
+      "detail": {
+        "path": "assets/card-art/drafts/move-l-short-detail-v1.webp",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 325004,
+        "sha256": "22d914ce95a97ace4d74bf3270832edd6a77e79aea8b447211ab4c533737d54f"
+      }
     }
   ]
 };

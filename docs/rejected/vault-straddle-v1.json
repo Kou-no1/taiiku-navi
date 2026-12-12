@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "vault-straddle-v1",
+  "stepId": "tobibako-kaikyaku:04",
+  "kind": "detail-review",
+  "generationId": "44bb2da2-d0c8-4b29-b9fc-18d0074154c6",
+  "reviewStatus": "rejected",
+  "deploymentStatus": "package-only",
+  "releaseAuthorized": false,
+  "alt": "跳び箱の上で両手を着き、脚を左右に開いた児童の生成画像。",
+  "note": "着手・器具との身体位置・通過姿勢が正しいか確認できず、器具下端や踏み切り板、活動全体も見えない。正式な動作見本に使用しない。",
+  "original": {
+    "path": "assets/apparatus-details/originals/vault-straddle-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2316356,
+    "sha256": "efc0d96200648b247b6b5dbf326e0626b4b0acd6f40c1d00bb53463207d0b541"
+  },
+  "web": {
+    "path": "assets/apparatus-details/drafts/vault-straddle-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 241334,
+    "sha256": "e951428ac9de483bef7aa610a3cfd17de9f9f68a6d683eb6b25645f70750daaa"
+  }
+}

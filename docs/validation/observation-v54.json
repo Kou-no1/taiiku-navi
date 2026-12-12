@@ -1,0 +1,73 @@
+{
+  "version": "v54",
+  "date": "2026-12-12",
+  "baseCommit": "c3793048493e50d86512afa558c15ce72c71191d",
+  "environment": "Chromium headless_shell 1194; localhost requests fulfilled from local checkout; no live HTTP server",
+  "widths": [
+    320,
+    375,
+    768,
+    1280
+  ],
+  "scope": {
+    "homePages": 1,
+    "subjectPages": 4,
+    "legacySkillPages": 12,
+    "distinctSkillStages": 73
+  },
+  "checks": 2216,
+  "passed": 2216,
+  "stageSelections": 292,
+  "failures": [],
+  "pageErrors": [],
+  "local404": [],
+  "storageWrites": [],
+  "sourceHashesBefore": {
+    "step-focus-view.js": "ff0d984e4615a68c8d10ab867d944ea90a31a4e440d147e283e7ebc7bb835287",
+    "step-focus-model.js": "12a23e5668e59586fc7a915863552df835f5b1382c9b92a1f915a48a61744f77",
+    "skill-engine.js": "fff220705817fdec4ca6d77ee94e76f17323afccc7795cf9984aff129d2ae951",
+    "common.css": "c137fe2372b3febde1f2d49a6243dbdd1617c4321db0a990a1ba679ee6eaf25a",
+    "common.js": "5c89fdb4cc874a63fb33a80030e758e1e8226f02de472bc0dda13e4138fa37cd"
+  },
+  "sourceHashesAfter": {
+    "step-focus-view.js": "ff0d984e4615a68c8d10ab867d944ea90a31a4e440d147e283e7ebc7bb835287",
+    "step-focus-model.js": "12a23e5668e59586fc7a915863552df835f5b1382c9b92a1f915a48a61744f77",
+    "skill-engine.js": "fff220705817fdec4ca6d77ee94e76f17323afccc7795cf9984aff129d2ae951",
+    "common.css": "c137fe2372b3febde1f2d49a6243dbdd1617c4321db0a990a1ba679ee6eaf25a",
+    "common.js": "5c89fdb4cc874a63fb33a80030e758e1e8226f02de472bc0dda13e4138fa37cd"
+  },
+  "focusedRegression": [
+    {
+      "baseline": true,
+      "width": 375,
+      "gateFocus": "BODY",
+      "outsideAfterRecord": "false",
+      "storageWritesForIntentionalRecord": 1,
+      "errors": [],
+      "horizontalOverflow": true
+    },
+    {
+      "baseline": false,
+      "width": 375,
+      "gateFocus": "H2",
+      "outsideAfterRecord": "true",
+      "storageWritesForIntentionalRecord": 1,
+      "errors": [],
+      "horizontalOverflow": false
+    },
+    {
+      "baseline": false,
+      "width": 768,
+      "gateFocus": "H2",
+      "outsideAfterRecord": "true",
+      "storageWritesForIntentionalRecord": 1,
+      "errors": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "limitations": [
+    "Local checkout files were fulfilled through Playwright routing; this was not a live-site deployment check.",
+    "External network requests were blocked; fallback fonts were used and external videos were not played.",
+    "Physical iOS/Android devices and production service-worker updates were not tested."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "appId": "taiiku-navi",
+  "assetId": "vault-hands-v1",
+  "practiceId": "open-vault",
+  "kind": "detail-review",
+  "generationId": "d832e8f0-5aa4-44d4-a229-d3771c8b7c08",
+  "reviewStatus": "rejected",
+  "releaseAuthorized": false,
+  "original": {
+    "path": "assets/apparatus-details/originals/vault-hands-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2171749,
+    "sha256": "5b07b03bfcdddd282c8e2ea00ca7c287ab8e099836bb254fb7757666c246000a"
+  },
+  "web": {
+    "path": "assets/apparatus-details/drafts/vault-hands-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 182642,
+    "sha256": "d8c63f03f227710291c919a55e2f07b884018a8a1f1a95ba400d251dd123bcf0"
+  },
+  "note": "着手位置と跳び箱の向きが曖昧で両手の間隔が狭い。正式な動作見本に使用しない。"
+}

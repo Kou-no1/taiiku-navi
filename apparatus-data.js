@@ -77,17 +77,17 @@ globalThis.TAIKU_APPARATUS = {
       "title": "スポーツ庁：小3・4 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_2.pdf",
       "kind": "pdf",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-11",
       "rights": "外部資料へのリンクのみ",
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と2ページ目の図を確認。1ページ目の画像は取得不可、個別動画リンク先・再生未確認"
     },
     "high": {
       "title": "スポーツ庁：小5・6 器械運動",
       "url": "https://www.mext.go.jp/sports/content/20231220-spt_sseisaku02-000033170_3.pdf",
       "kind": "pdf",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-11",
       "rights": "外部資料へのリンクのみ",
-      "verification": "公式掲載と本文確認、ページ画像・個別動画未確認"
+      "verification": "2026-12-11に公式掲載・本文と全2ページの図を確認。個別動画リンク先・再生未確認"
     },
     "junior": {
       "title": "文部科学省：中学校学習指導要領解説 保健体育編（令和6年12月一部改訂）",
@@ -234,6 +234,38 @@ globalThis.TAIKU_APPARATUS = {
       "embedAllowed": false,
       "reviewStatus": "metadata-checked",
       "note": "旧課程の種目全体の動画。現行資料と照合し、先生と視聴する。個別の技の収録は保証しない。"
+    },
+    {
+      "id": "mid-mat",
+      "group": "mat",
+      "stage": "e34",
+      "title": "マット運動",
+      "url": "https://www.youtube.com/watch?v=I3lmo8pAvfI",
+      "provider": "文部科学省 mextchannel",
+      "kind": "official-external-video",
+      "checkedAt": "2026-12-11",
+      "publishedYear": 2013,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "rights": "外部視聴のみ・転載不可とする",
+      "embedAllowed": false,
+      "reviewStatus": "metadata-checked",
+      "note": "旧課程の種目全体の動画。2023年の技別動画資料を優先し、先生と照合して視聴する。個別の技・段階の収録は保証しない。"
+    },
+    {
+      "id": "high-bar",
+      "group": "bar",
+      "stage": "e56",
+      "title": "鉄棒運動",
+      "url": "https://www.youtube.com/watch?v=4hlF5OV-TaY",
+      "provider": "文部科学省 mextchannel",
+      "kind": "official-external-video",
+      "checkedAt": "2026-12-11",
+      "publishedYear": 2012,
+      "verification": "公式チャンネルの公開題名・発信元・公開年・学年を確認、個別技の収録と再生は未確認",
+      "rights": "外部視聴のみ・転載不可とする",
+      "embedAllowed": false,
+      "reviewStatus": "metadata-checked",
+      "note": "旧課程の種目全体の動画。2023年の技別動画資料を優先し、先生と照合して視聴する。個別の技・段階の収録は保証しない。"
     }
   ],
   "cards": [
@@ -403,7 +435,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/mat-zenten.html",
       "sourceId": "mid",
       "page": 1,
-      "movieId": null,
+      "movieId": "mid-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -420,7 +452,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/mat-kouten.html",
       "sourceId": "mid",
       "page": 1,
-      "movieId": null,
+      "movieId": "mid-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -454,7 +486,7 @@ globalThis.TAIKU_APPARATUS = {
       "legacy": "skills/mat-sokuten.html",
       "sourceId": "mid",
       "page": 1,
-      "movieId": null,
+      "movieId": "mid-mat",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -470,7 +502,7 @@ globalThis.TAIKU_APPARATUS = {
       "question": "下りたあとの動きはどうか。",
       "legacy": "skills/tetsubo-maemawari.html",
       "sourceId": "mid",
-      "page": null,
+      "page": 1,
       "movieId": "mid-bar",
       "reviewStatus": "draft",
       "version": 1
@@ -504,7 +536,7 @@ globalThis.TAIKU_APPARATUS = {
       "question": "どの部分で体を支えるのか。",
       "legacy": null,
       "sourceId": "mid",
-      "page": null,
+      "page": 1,
       "movieId": "mid-bar",
       "reviewStatus": "draft",
       "version": 1
@@ -640,8 +672,8 @@ globalThis.TAIKU_APPARATUS = {
       "question": "回転の前後で位置はどう変化する？",
       "legacy": "skills/tetsubo-sakaagari.html",
       "sourceId": "high",
-      "page": null,
-      "movieId": null,
+      "page": 2,
+      "movieId": "high-bar",
       "reviewStatus": "draft",
       "version": 1
     },
@@ -657,8 +689,8 @@ globalThis.TAIKU_APPARATUS = {
       "question": "支える姿勢と回転を分けて見る。",
       "legacy": null,
       "sourceId": "high",
-      "page": null,
-      "movieId": null,
+      "page": 2,
+      "movieId": "high-bar",
       "reviewStatus": "draft",
       "version": 1
     },

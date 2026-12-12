@@ -84,6 +84,13 @@
       </div>
     `;
     body.insertBefore(header, body.firstChild);
+    // Keep jump targets below the sticky header, including wrapped mobile fields.
+    const updateHeaderOffset = () => {
+      document.documentElement.style.setProperty("--taiiku-header-offset", Math.ceil(header.getBoundingClientRect().height + 12) + "px");
+    };
+    updateHeaderOffset();
+    if (typeof ResizeObserver === "function") new ResizeObserver(updateHeaderOffset).observe(header);
+    else window.addEventListener("resize", updateHeaderOffset);
     const safety = document.createElement("aside");
     safety.setAttribute("role","note");
     safety.style.cssText = "margin:12px auto;padding:12px;max-width:900px;border:2px solid #985018;background:#fff4e6;color:#58300b;border-radius:8px;font-weight:700;";
