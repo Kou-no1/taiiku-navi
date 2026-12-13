@@ -5,7 +5,8 @@ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
 const plain=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
 const bounded=(s,max=500)=>typeof s==="string"&&s.trim().length>0&&s.length<=max;
 const clean=s=>s.trim();
-function dateValid(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<"2000-01-01")return false;const d=new Date(s+"T00:00:00Z");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s&&s<=new Date().toISOString().slice(0,10);}
+function today(){const d=new Date();return String(d.getFullYear()).padStart(4,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dateValid(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<"2000-01-01")return false;const d=new Date(s+"T00:00:00Z");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s&&s<=today();}
 const video=id=>C.videos.find(v=>v.id===id)||null;
 const pending=()=>({reachability:"unverified",playback:"unverified",embedding:"unverified",alignment:"unverified",checkedAt:null,environment:null,verifiedScenes:[],usage:"external-link",evidence:{}});
 function evidence(e){if(!plain(e)||!["confirmed","failed"].includes(e.status)||!dateValid(e.checkedAt)||!bounded(e.environment,160)||!bounded(e.note))throw Error("確認結果には日付・環境・具体的な確認メモが必要です。");return {status:e.status,checkedAt:e.checkedAt,environment:clean(e.environment),note:clean(e.note)};}

@@ -36,11 +36,11 @@ function select(id){if(id===active)return;if(dirty&&!window.confirm("入力中�
   const start=field(sceneBox,"開始位置（秒・任意）","input","number"),end=field(sceneBox,"終了位置（秒・任意）","input","number");for(const i of [start,end]){i.min="0";i.max="86400";i.step="0.1";}
   form.addEventListener("input",()=>{dirty=true;status("入力中：まだ書き出していません。");});
   button(editor,"確認候補をJSONで書き出す",()=>{try{
-    const evidence={};for(const key of Object.keys(states))if(values[key]!=="unverified")evidence[key]={status:values[key],checkedAt:date.value,environment:env.value,note:notes[key].value};
+    const evidence={};for(const key of Object.keys(states)){if(values[key]!=="unverified")evidence[key]={status:values[key],checkedAt:date.value,environment:env.value,note:notes[key].value};else if(notes[key].value.trim())throw Error(states[key]+"の確認結果を選んでください。");}
     const scenes=cardId?[{cardId,grade,checkedAt:date.value,environment:env.value,note:sceneNote.value,startSec:start.value===""?null:Number(start.value),endSec:end.value===""?null:Number(end.value)}]:[];
     if(!cardId&&(sceneNote.value.trim()||start.value!==""||end.value!==""))throw Error("場面の対象教材と学年を選んでください。");
     const draft=M.candidate({schemaVersion:1,kind:"media-review-candidate",videoId:id,url:v.url,evidence,scenes});
-    const href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=href;a.download="taiiku-media-review-"+id.replace(/:/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);dirty=false;status("確認候補を出力しました。公開状態・端末内の既存記録は変更していません。");
+    const href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=href;a.download="taiiku-media-review-"+id.replace(/:/g,"-")+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);dirty=false;status("確認候補を出力しました。公開状態・端末内の既存記録は変更していません。");
   }catch(e){status("書き出せません： "+e.message);}});
   title.focus();
 }
