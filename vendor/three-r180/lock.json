@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": "three",
+  "version": "0.180.0",
+  "revision": "180",
+  "license": "MIT",
+  "source": "https://github.com/mrdoob/three.js/tree/r180",
+  "distribution": "vendored official browser ES modules; no npm build, CDN or runtime installation",
+  "files": [
+    {
+      "path": "vendor/three-r180/three.module.min.js",
+      "upstreamPath": "build/three.module.min.js",
+      "gitBlobSha1": "20d3c112761a519c7780a5ccc9f72a40937fa83b",
+      "characters": 338908
+    },
+    {
+      "path": "vendor/three-r180/three.core.min.js",
+      "upstreamPath": "build/three.core.min.js",
+      "gitBlobSha1": "70c40977daa0f6e1e312c6b58e9bfe49cb5a87a4",
+      "characters": 381124
+    },
+    {
+      "path": "vendor/three-r180/LICENSE",
+      "upstreamPath": "LICENSE",
+      "gitBlobSha1": "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9",
+      "characters": 1080
+    }
+  ]
+}

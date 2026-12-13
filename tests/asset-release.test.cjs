@@ -39,7 +39,7 @@ test("all 35 HTML pages identify their build and load existing first-party scrip
       if(target.origin===new URL(BASE).origin)assert.equal(target.searchParams.get("v"),null,page+" navigation must retain its own parameters");
     }
   }
-  assert.deepEqual(totals,{script:268,link:88});
+  assert.deepEqual(totals,{script:270,link:89});
 });
 
 test("release versioning preserves all external source links and the external font import",()=>{
@@ -108,11 +108,11 @@ test("SW installation precaches the exact versioned URLs used by its HTML pages"
   assert.deepEqual(sw.calls.open,[CACHE]);
   assert.equal(sw.calls.addAll.length,1);
   const requests=sw.calls.addAll[0],urls=new Set(requests.map(request=>request.url));
-  assert.equal(requests.length,135);assert.equal(urls.size,requests.length);
+  assert.equal(requests.length,141);assert.equal(urls.size,requests.length);
   for(const request of requests){
     const url=new URL(request.url),file=fileFor(url);
     assert.equal(request.cache,"reload",file);assert.equal(request.credentials,"same-origin",file);
-    assert.equal(url.search,/\.(js|css)$/.test(file)?"?v="+RELEASE:"",file);
+    assert.equal(url.search,!file.startsWith("vendor/three-r180/")&&/\.(js|mjs|css)$/.test(file)?"?v="+RELEASE:"",file);
     assert(fs.statSync(path.join(ROOT,file)).isFile(),file);
     if(file.endsWith(".html"))for(const {url:asset} of assetRefs(read(file),file))assert(urls.has(asset.href),file+" requires "+asset.href);
   }
