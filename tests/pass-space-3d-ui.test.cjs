@@ -55,3 +55,15 @@ h.lose();assert.equal(find("pass-space-comparison").textContent,text);assert.equ
 await button(r,"比較を解除").click();assert(find("pass-space-comparison").textContent.includes("まだ比較用"));assert(button(r,"比較を解除").disabled);
 await button(r,"今の配置を比較用に残す").click();await button(r,"最初から試す").click();assert(find("pass-space-comparison").textContent.includes("まだ比較用"));assert(find("pass-space-measure").hidden);
 });
+
+test("all three missions require checking before advancing and retain the original comparison",async()=>{
+  const h=setup(),r=h.root,find=cls=>walk(r).find(e=>e.className===cls);
+  const titles=["受ける場所だけを変える","守備の場所だけを変える","結果が同じ配置を見比べる"];
+  for(const title of titles){await button(r,title).click();assert(button(r,"前の配置を残して次へ").disabled);assert(button(r,"今の配置を比較用に残す").disabled);assert(find("pass-space-measure").hidden);
+    await button(r,"まだわからない").click();await button(r,"確かめる").click();assert(!button(r,"前の配置を残して次へ").disabled);assert(button(r,"今の配置を比較用に残す").disabled);
+    await button(r,"前の配置を残して次へ").click();assert(button(r,"前の配置を残して次へ").hidden);assert(find("pass-space-measure").hidden);assert(find("pass-space-comparison").textContent.includes("次の配置を予想"));
+    await button(r,"まだわからない").click();await button(r,"確かめる").click();const comparison=find("pass-space-comparison").textContent;assert(comparison.includes("前：")&&comparison.includes("今："));assert(button(r,"今の配置を比較用に残す").disabled);
+    await button(r,"3Dで見る").click();h.flush();assert(h.stats.states.at(-1).comparison.different);assert.equal(find("pass-space-comparison").textContent,comparison);await button(r,"2Dで見る").click();assert.equal(find("pass-space-comparison").textContent,comparison);}
+  await button(r,"守備 A").click();assert.equal(button(r,"自由に試す").attrs["aria-pressed"],"true");
+  await button(r,"3Dで見る").click();h.flush();await r.fire("pass-space-suspend");assert.equal(h.nodes("canvas").length,0);assert(!r.open);assert.equal(h.stats.disposes,4);
+});
