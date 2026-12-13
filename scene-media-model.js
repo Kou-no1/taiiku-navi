@@ -3,19 +3,20 @@
 const P=globalThis.TAIKU_PRACTICE,R=globalThis.TAIKU_SCENE_MEDIA_REGISTRY;
 const SPEC={
   "front-roll":{
-    previous:"front-roll-sequence-v1",version:2,
+    previous:"front-roll-sequence-v2",version:3,
+    continuity:"前回の開始姿勢と同じ架空の児童像、白い帽子、白い半袖、紺の短パン、白い運動靴、青いマット、木壁の体育館、マットに平行な固定横視点。顔立ち・服・マット・光・カメラ位置を変えない。",
     purpose:"開始時の手と体の向き、回転後の足元と姿勢を比べる。回転中の頭頸部の接触・荷重を画像だけで判断しない。",
-    style:"写真調の教育図鑑用静止画。日本の小学校体育館、同じ年齢相応の児童・無地の体操着・同じマット・固定した横からの視点。全身・床・マットの端・十分な余白。文字・矢印・ロゴを焼き込まない。",
+    style:"写真調の教育図鑑用の単独静止写真。一枚の横長写真として画面全体を一場面だけで満たす。コラージュ、分割パネル、手順図、複数コマ、比較画像、ポスター、インフォグラフィック、文字、数字、ロゴ、UI、枠、矢印、キャプション、チェックリスト、透かしを一切含めない。日本の小学校体育館。人物一人、同じ無地の体操着・同じ青いマット・固定した横からの視点。全身・床・マットの端・十分な余白。",
     scenes:[
       {id:"start",phase:0,hold:false,focus:"手の位置と体の向き",brief:"回転を始める前の静止した観察場面。両手、両肩、足とマットの位置が識別できる。頭頸部への荷重を示す描写は禁止。"},
       {id:"middle",phase:1,hold:true,focus:"回転中の体の丸まり",brief:"頭頸部の接触点・荷重・安全を専門指導者が確認できる資料が必要。今回の生成対象外。見本の正確な場面を先生と観察する。"},
-      {id:"finish",phase:2,hold:false,focus:"回転後の足元と姿勢",brief:"回転後に動きを終えた静止場面。足元と安定した姿勢が識別できる。回転途中の接触描写は含めない。"}
+      {id:"finish",phase:2,hold:false,focus:"回転後の足元と姿勢",brief:"一枚の写真だけ。回転が完全に終わり、動きを止めた後の児童一人を横から撮影。両足の接地、ひざの曲がり、両腕の位置と体幹の向きが見える。青いマット上の安定した低いしゃがみ姿勢。首・頭がマットに接する場面、回転途中、複数の姿勢、動線・軌跡は描かない。開始姿勢と同じ児童・服装・マット・体育館・カメラ高さ・焦点距離・光。動きの正解を断定する教材ではなく、終了後の観察候補。"}
     ]
   },
   "long-rope":{
-    previous:"long-rope-sequence-v1",version:2,
+    previous:"long-rope-sequence-v2",version:3,
     purpose:"入口・出口・回し手・活動する人・待つ人の位置を比較する。静止画で実際の入るタイミングや縄の速度を保証しない。",
-    style:"写真調の教育図鑑用静止画。日本の学校体育館、固定した安全な外側の斜めからの視点、同じ年齢相応の児童・無地の体操着・二人の回し手・一本の縄。全員の全身と足元、待機場所と出口、十分な余白。文字・ロゴ・矢印は含めない。",
+    style:"写真調の教育図鑑用の単独静止写真。一枚の横長写真として画面全体を一場面だけで満たす。コラージュ、分割、複数コマ、文字、矢印、UI、枠、キャプション、透かしは禁止。日本の学校体育館、固定した安全な外側の斜め視点、同じ人物構成・無地の体操着・二人の回し手・一本の縄。全員の全身と足元、待機場所と出口、十分な余白。",
     scenes:[
       {id:"start",phase:0,hold:false,focus:"縄と入る前の位置",brief:"回し手二人と活動範囲外の児童の位置を確認する静止場面。一本の縄の両端が手に連続。入口を見分けられる。"},
       {id:"middle",phase:1,hold:false,focus:"回し手と跳ぶ人の関係",brief:"八の字で通過する児童一人、二人の回し手と一本の縄の関係を観察する静止場面。縄・足・床との関係を明確にする。タイミングを示す合成矢印や秒数は入れない。接触や縄の連続が不明瞭なら不採用。"},
@@ -24,7 +25,7 @@ const SPEC={
   }
 };
 const CHECKS=[
- ["anatomy","人体・手足・姿勢に不自然さがない"],["contact","手足・縄・用具・床の接点が識別できる"],["equipment","用具・場所・補助・周囲の安全を指導者が確認"],["continuity","人物・用具・視点・尺度・場面のつながり"],["grade","対象学年の観察目的に合う"],["derived","原画とWeb用の内容が一致する"],["rights","権利・標章・公開利用条件を確認"],["accessibility","代替テキスト・画面・印刷の確認"]
+ ["anatomy","人体・手足・姿勢に不自然さがない"],["contact","手足・縄・用具・床の接点が識別できる"],["equipment","用具・場所・補助・周囲の安全を指導者が確認"],["continuity","人物・用具・視点・尺度・場面のつながり"],["grade","対象学年の観察目的に合う"],["derived","原画とWeb用の内容が一致する"],["rights","権利・標章・公開利用条件を確認"],["accessibility","代替テキスト・画面・印刷の確認"],["singleFrame","一枚の画像に一場面・一姿勢だけ。ポスターやコラージュでない"],["textFree","画像内に文字・ラベル・矢印・ロゴ・UI・透かしがない"],["continuityRef","同じ人物・服装・用具・背景・横視点が開始画像と一致する"],["observationOnly","実技の安全・正しいフォームを断定する説明や誤解を誘う接触描写がない"]
 ];
 const clone=v=>JSON.parse(JSON.stringify(v)),object=v=>!!v&&typeof v==="object"&&!Array.isArray(v),bounded=(s,n)=>typeof s==="string"&&s.trim().length>0&&s.length<=n,hash=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 function validDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const n=Date.parse(s+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s&&s<="2099-12-31"&&s<=""+new Date().toISOString().slice(0,10);}
@@ -40,7 +41,7 @@ function candidate(input){if(!object(input)||input.schemaVersion!==1||input.kind
   if(!p||!s||s.hold||!Number.isInteger(input.revision)||input.revision<p.version||input.revision>999)throw Error("制作対象・版・保留状態を確認してください。");
   if(input.source!=="GPT Images"||!bounded(input.generationId,160)||!validDate(input.generatedAt)||!bounded(input.alt,300))throw Error("生成ID・制作日・画像の説明を入力してください。");
   const o=input.original,w=input.web;
-  if(!meta(o,"original")||!meta(w,"web")||o.width<1200||o.height<700||w.width>o.width||w.height>o.height||w.width<640||w.height<360||Math.abs(o.width/o.height-w.width/w.height)>0.025)throw Error("原画・Web用画像の実寸・形式・ハッシュを確認してください。");
+  if(!meta(o,"original")||!meta(w,"web")||o.width<1200||o.height<675||o.bytes>16*1024*1024||w.bytes>4*1024*1024||w.width>o.width||w.height>o.height||w.width<640||w.height<360||Math.abs(o.width/o.height-16/9)>0.025||Math.abs(w.width/w.height-16/9)>0.025||Math.abs(o.width/o.height-w.width/w.height)>0.015)throw Error("原画・Web用画像の実寸・形式・ハッシュを確認してください。");
   const fields=v=>({sha256:v.sha256,bytes:v.bytes,width:v.width,height:v.height,mime:v.mime});
   return {schemaVersion:1,kind:"scene-media-candidate",releaseAuthorized:false,practiceId:p.practiceId,sceneId:s.id,revision:input.revision,source:input.source,generationId:input.generationId.trim(),generatedAt:input.generatedAt,alt:input.alt.trim(),original:fields(o),web:fields(w)};}
 function reviewMemo(input,checks,note,decision,checkedAt){const c=candidate(input),allowed=criteria().map(x=>x.id);
