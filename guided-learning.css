@@ -19,3 +19,5 @@
 .high-contrast .guided-learning,.high-contrast .guided-learning button,.high-contrast .guided-link,.high-contrast .guided-safety{background:#fff;color:#000;border-color:#000}
 .high-contrast .guided-learning button[aria-pressed="true"]{background:#000;color:#fff;outline-color:#fff}
 @media print{.guided-learning{display:none!important}.guided-detail{display:block;border:0;padding:0}.guided-detail summary{display:none}}
+
+.guided-tool-links{display:grid;gap:.65rem;margin:1rem 0;min-width:0}.guided-tool-links h5,.guided-tool-links p{margin:0}
