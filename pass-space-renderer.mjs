@@ -12,7 +12,7 @@ export function create(canvas,{onLost=()=>{}}={}){
   function material(m){materials.push(m);return m}
   function mesh(g,m,x=0,y=0,z=0){const v=new THREE.Mesh(geometry(g),material(m));v.position.set(x,y,z);scene.add(v);return v}
   function line(points,color){const g=geometry(new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)))),m=material(new THREE.LineBasicMaterial({color})),o=new THREE.Line(g,m);scene.add(o);return o}
-  const cleanup=()=>{if(disposed)return;disposed=true;canvas.removeEventListener("webglcontextlost",lost);for(const g of geometries)g.dispose();for(const m of materials)m.dispose();renderer?.dispose();try{renderer?.forceContextLoss()}catch(e){};scene.clear();};
+  const cleanup=()=>{if(disposed)return;disposed=true;canvas.removeEventListener("webglcontextlost",lost);for(const g of geometries)g.dispose();for(const m of materials)m.dispose();renderer?.dispose();try{if(renderer)renderer.forceContextLoss();else context.getExtension("WEBGL_lose_context")?.loseContext()}catch(e){};scene.clear();};
   const lost=e=>{e.preventDefault();onLost("3D描画が中断されました。2Dで学習できます。");};
   try{
     renderer=new THREE.WebGLRenderer({canvas,context,antialias:false,alpha:false});renderer.setClearColor(0xe9f3f6,1);
@@ -30,13 +30,14 @@ export function create(canvas,{onLost=()=>{}}={}){
     const from=new THREE.Vector3(),to=new THREE.Vector3(),delta=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
     const perspective=new THREE.PerspectiveCamera(46,1,0.1,80),top=new THREE.OrthographicCamera(-7,7,5,-5,0.1,80);
     function place(v,p,y){v.position.set(p.x,y,p.z)}
+    let lastWidth=0,lastHeight=0,lastDpr=0;
     function draw(model){
       if(disposed||!model||context.isContextLost())throw Error("3D描画を利用できません");
-      const width=Math.max(1,Math.min(1000,Math.floor(canvas.clientWidth))),height=Math.max(1,Math.min(720,Math.floor(canvas.clientHeight)));
+      const cw=Math.max(1,canvas.clientWidth),ch=Math.max(1,canvas.clientHeight),scale=Math.min(1,1000/cw,720/ch),width=Math.max(1,Math.floor(cw*scale)),height=Math.max(1,Math.floor(ch*scale));
       const dpr=Math.min(globalThis.devicePixelRatio||1,model.camera.quality==="low"?1:1.5);
-      renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);
+      if(width!==lastWidth||height!==lastHeight||dpr!==lastDpr){renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);lastWidth=width;lastHeight=height;lastDpr=dpr;}
       place(sender,model.sender,.575);place(ball,model.sender,1.34);place(receiver,model.receiver,.575);place(defender,model.defender,.9);place(footprint,model.defender,.045);
-      from.set(model.sender.x,.8,model.sender.z);to.set(model.receiver.x,.8,model.receiver.z);delta.subVectors(to,from);pass.position.copy(from).addScaledVector(delta,.5);pass.scale.set(1,delta.length(),1);pass.quaternion.setFromUnitVectors(up,delta.clone().normalize());
+      from.set(model.sender.x,.08,model.sender.z);to.set(model.receiver.x,.08,model.receiver.z);delta.subVectors(to,from);pass.position.copy(from).addScaledVector(delta,.5);pass.scale.set(1,delta.length(),1);pass.quaternion.setFromUnitVectors(up,delta.clone().normalize());
       const a=width/height,z=model.camera.zoom;let camera;
       if(model.camera.view==="top"){const half=Math.max(4.7,6.8/a)/z;top.left=-half*a;top.right=half*a;top.top=half;top.bottom=-half;top.up.set(0,0,-1);top.position.set(0,20,0);top.lookAt(0,0,0);top.updateProjectionMatrix();camera=top;}
       else {perspective.aspect=a;perspective.zoom=z;perspective.up.set(0,1,0);
