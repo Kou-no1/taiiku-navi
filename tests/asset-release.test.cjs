@@ -39,7 +39,7 @@ test("all 35 HTML pages identify their build and load existing first-party scrip
       if(target.origin===new URL(BASE).origin)assert.equal(target.searchParams.get("v"),null,page+" navigation must retain its own parameters");
     }
   }
-  assert.deepEqual(totals,{script:270,link:89});
+  assert.deepEqual(totals,{script:272,link:90});
 });
 
 test("release versioning preserves all external source links and the external font import",()=>{
@@ -108,7 +108,7 @@ test("SW installation precaches the exact versioned URLs used by its HTML pages"
   assert.deepEqual(sw.calls.open,[CACHE]);
   assert.equal(sw.calls.addAll.length,1);
   const requests=sw.calls.addAll[0],urls=new Set(requests.map(request=>request.url));
-  assert.equal(requests.length,141);assert.equal(urls.size,requests.length);
+  assert.equal(requests.length,143);assert.equal(urls.size,requests.length);
   for(const request of requests){
     const url=new URL(request.url),file=fileFor(url);
     assert.equal(request.cache,"reload",file);assert.equal(request.credentials,"same-origin",file);

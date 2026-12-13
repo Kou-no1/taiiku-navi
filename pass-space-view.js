@@ -9,9 +9,10 @@ const labels={top:"真上から",oblique:"ななめから",sender:"ボール側�
 const point=(x,z)=>({left:((x+6)/12*100)+"%",top:((z+4)/8*100)+"%"});
 function mount(parent,id,grade=0){
   if(!M?.supports(id))return null;let state=M.initial(id,grade),adapter=null,epoch=0,mode="2d",observer=null,resize=null,pointer=new Map(),lastPinch=null,raf=0,canvas=null;
-  const root=add(parent,"details","pass-space no-print");add(root,"summary","","立体で考える｜パスコースの見え方");
+  const root=add(parent,"details","pass-space no-print");root.id="pass-space";root.tabIndex=-1;add(root,"summary","","立体で考える｜パスコースの見え方");
   add(root,"p","pass-space-lead","同じ配置でも、真上とボール側からでは見え方が違います。守備の位置を変え、直線との重なりを予想して確かめよう。");
   add(root,"p","small","模式コートと役割の目印です。実際の競技寸法・人体・ボールの軌道・パスの成功率を表しません。実技と安全は先生が判断します。");
+  const missionBox=add(root,"section","pass-space-missions");add(missionBox,"h4","","比較ミッション");add(missionBox,"p","small","自由に配置を変えても、ミッションを選んでも学習できます。");const missionButtons=group(missionBox,"比較する課題"),missionStatus=add(missionBox,"p","small");missionStatus.setAttribute("role","status");let activeMission=null,missionPhase=null;const missionRows=[];for(const m of M.missions())missionRows.push([m.id,btn(missionButtons,m.title,()=>chooseMission(m.id))]);missionRows.push([null,btn(missionButtons,"自由に試す",()=>chooseMission(null))]);const missionNext=btn(missionBox,"前の配置を残して次へ",()=>nextMission());
   const ui=add(root,"div","pass-space-grid"),main=add(ui,"div","pass-space-main"),side=add(ui,"div","pass-space-side");
   const tools=group(main,"表示方式"),two=btn(tools,"2Dで見る",()=>set2D()),three=btn(tools,"3Dで見る",()=>start3D());
   const surface=add(main,"div","pass-space-surface"),flat=add(surface,"div","pass-space-flat");flat.setAttribute("role","img");flat.setAttribute("aria-label","真上から見た模式図。位置と結果は文章でも表示します。");
@@ -45,8 +46,10 @@ function mount(parent,id,grade=0){
       const mod=await import("./pass-space-renderer.mjs?v="+encodeURIComponent(build));if(token!==epoch||!root.isConnected||!root.open)return;
       canvas=makeCanvas();adapter=mod.create(canvas,{onLost:message=>{if(token===epoch)set2D(message);}});mode="3d";flat.hidden=true;camera.hidden=false;three.disabled=false;if(typeof ResizeObserver==="function"){resize=new ResizeObserver(schedule);resize.observe(canvas);}update();schedule();
     }catch(e){if(token===epoch)set2D("この端末では3Dを利用できません。2Dで同じ課題を続けられます。");}}
-  function change(a){state=M.transition(state,a);update();}
-  function update(){const v=M.view(state);press(rb,state.receiver);press(db,state.defender);press(pb,state.prediction);press(viewButtons,state.view);press(qbuttons,state.quality);two.setAttribute("aria-pressed",String(mode!=="3d"));three.setAttribute("aria-pressed",String(mode==="3d"));
+  function chooseMission(id){activeMission=id?M.mission(id):null;missionPhase=activeMission?"before":null;state=M.transition(state,{type:"clearReference"});if(activeMission)state=M.transition(state,{type:"layout",...activeMission.before});update();}
+  function nextMission(){if(!activeMission||missionPhase!=="before"||!state.revealed)return;state=M.transition(state,{type:"remember"});state=M.transition(state,{type:"layout",...activeMission.after});missionPhase="after";update();}
+  function change(a){if(["receiver","defender","clearReference","reset"].includes(a.type)){activeMission=null;missionPhase=null;}state=M.transition(state,a);update();}
+  function update(){const v=M.view(state);press(missionRows,activeMission?.id??null);missionNext.hidden=!activeMission||missionPhase!=="before";missionNext.disabled=!state.revealed;setText(missionStatus,activeMission?(missionPhase==="before"?"場面1／2：":"場面2／2：")+activeMission.question+(state.revealed&&missionPhase==="after"?" 前後の違いを、自分の言葉で説明しよう。":" まず予想して確かめよう。"):"自由に試す：場所を選んで予想・観察しよう。");press(rb,state.receiver);press(db,state.defender);press(pb,state.prediction);press(viewButtons,state.view);press(qbuttons,state.quality);two.setAttribute("aria-pressed",String(mode!=="3d"));three.setAttribute("aria-pressed",String(mode==="3d"));
     for(const [el,p] of [[s,v.sender],[t,v.receiver],[d,v.defender],[ring,v.defender]])Object.assign(el.style,point(p.x,p.z));
     // CSS segment uses the same physical aspect ratio (12:8), independent of screen width.
     function line(el,from,to){const dx=to.x-from.x,dz=to.z-from.z;Object.assign(el.style,point(from.x,from.z),{width:Math.hypot(dx,dz)/12*100+"%",transform:"translateY(-50%) rotate("+Math.atan2(dz,dx)*180/Math.PI+"deg)"});}
@@ -62,7 +65,7 @@ function mount(parent,id,grade=0){
   function keyCamera(e){const a={ArrowLeft:{type:"rotate",delta:-15},ArrowRight:{type:"rotate",delta:15},"+":{type:"zoom",factor:1.2},"=":{type:"zoom",factor:1.2},"-":{type:"zoom",factor:1/1.2},Home:{type:"resetView"}}[e.key];if(a){e.preventDefault();change(a)}}
   const visible=()=>{if(!document.hidden)schedule();};
   const cleanup=e=>{if(e?.persisted){set2D("ページに戻ったら必要に応じて3Dを開いてください。");return;}dispose3D();observer?.disconnect();document.removeEventListener("visibilitychange",visible);window.removeEventListener("pagehide",cleanup);};
-  root.addEventListener("toggle",()=>{if(!root.open)set2D();});document.addEventListener("visibilitychange",visible);window.addEventListener("pagehide",cleanup);
+  root.addEventListener("toggle",()=>{if(!root.open)set2D();});root.addEventListener("pass-space-suspend",()=>{root.open=false;set2D();});document.addEventListener("visibilitychange",visible);window.addEventListener("pagehide",cleanup);
   if(typeof MutationObserver==="function"){observer=new MutationObserver(()=>{if(!root.isConnected)cleanup();});observer.observe(parent,{childList:true,subtree:true});}
   renderStatus.textContent="はじめは2D。3Dは必要なときだけ開けます。";update();return root;
 }

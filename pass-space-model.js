@@ -8,9 +8,17 @@ const D=Object.freeze({A:{x:0,z:0},B:{x:0,z:1.25},C:{x:0,z:-2}});
 const T=Object.freeze({A:{x:4,z:0},B:{x:4,z:2.5}});
 const S=Object.freeze({x:-4,z:0}),RADIUS=0.65;
 const FIELD={minX:-6,maxX:6,minZ:-4,maxZ:4};
+const MISSIONS=[
+ {id:"receiver",title:"受ける場所だけを変える",before:{receiver:"A",defender:"A"},after:{receiver:"B",defender:"A"},question:"守備の場所は同じ。受ける場所を変えると、直線と守備の円の関係はどう変わる？",explain:"守備Aはそのまま。受ける場所AからBへの変更で直線の向きが変わり、円との重なりがなくなる例。"},
+ {id:"defender",title:"守備の場所だけを変える",before:{receiver:"B",defender:"A"},after:{receiver:"B",defender:"B"},question:"受ける場所は同じ。守備の場所だけが変わると、何が変わる？",explain:"受ける場所Bはそのまま。守備AからBへの変更で円の位置が変わり、同じ直線と重なる例。"},
+ {id:"same-answer",title:"結果が同じ配置を見比べる",before:{receiver:"B",defender:"A"},after:{receiver:"B",defender:"C"},question:"二つの配置で「離れる・重なる」の結果は同じかな。離れ方まで同じかな？",explain:"どちらも円と直線は離れるが、守備Cの方が円の中心から直線までの最短距離が大きい。二択の答えだけでは違いを説明しきれない。"}
+];
+const clone=v=>JSON.parse(JSON.stringify(v));
 const points=(table)=>Object.keys(table).map(id=>({id,...table[id]}));
 function supports(id){return ids.includes(id)&&cards().some(c=>c.id===id&&c.group==="goal");}
 function targets(){return ids.filter(supports);}
+function missions(){return clone(MISSIONS);}
+function mission(id){const m=MISSIONS.find(x=>x.id===id);return m?clone(m):null;}
 function initial(id,g=0){const c=cards().find(x=>x.id===id);if(!supports(id))throw Error("対象外の教材");return {id,grade:route().match(g,c),receiver:"A",defender:"A",prediction:null,revealed:false,reference:null,view:"top",yaw:0,zoom:1,quality:"low"};}
 function valid(s){return !!s&&supports(s.id)&&Number.isInteger(s.grade)&&(s.grade===0||route().match(s.grade,cards().find(c=>c.id===s.id))===s.grade)&&Object.hasOwn(T,s.receiver)&&Object.hasOwn(D,s.defender)&&[null,"overlap","apart","unsure"].includes(s.prediction)&&(s.reference===null||(s.reference&&Object.hasOwn(T,s.reference.receiver)&&Object.hasOwn(D,s.reference.defender)))&&typeof s.revealed==="boolean"&&(!s.revealed||s.prediction!==null)&&["top","oblique","sender"].includes(s.view)&&Number.isFinite(s.yaw)&&s.yaw>=-180&&s.yaw<=180&&Number.isFinite(s.zoom)&&s.zoom>=0.7&&s.zoom<=1.6&&["low","standard"].includes(s.quality);}
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -20,6 +28,7 @@ function transition(s,a){if(!valid(s)||!a)throw Error("不正な状態");let n;
     case "receiver":case "defender":{const table=a.type==="receiver"?T:D;if(!Object.hasOwn(table,a.value))throw Error("不正な位置");return s[a.type]===a.value?s:{...s,[a.type]:a.value,prediction:null,revealed:false};}
     case "predict":if(!["overlap","apart","unsure"].includes(a.value))throw Error("不正な予想");return {...s,prediction:a.value,revealed:false};
     case "reveal":return s.prediction===null?s:{...s,revealed:true};
+    case "layout":{if(!Object.hasOwn(T,a.receiver)||!Object.hasOwn(D,a.defender))throw Error("不正な配置");return {...s,receiver:a.receiver,defender:a.defender,prediction:null,revealed:false};}
     case "remember":return s.revealed?{...s,reference:{receiver:s.receiver,defender:s.defender}}:s;
     case "clearReference":return {...s,reference:null};
     case "view":if(!["top","oblique","sender"].includes(a.value))throw Error("不正な視点");return {...s,view:a.value,yaw:0,zoom:1};
@@ -48,5 +57,16 @@ function view(s){if(!valid(s))throw Error("不正な状態");
     camera:{view:s.view,yaw:s.yaw,zoom:s.zoom,quality:s.quality},reflection:route().withGrade("reflection.html?card="+encodeURIComponent("ball:"+s.id)+"#sheet",s.grade,c),
     board:route().withGrade("tactics.html?activity="+encodeURIComponent(s.id),s.grade,c)};
 }
-globalThis.TAIKU_PASS_SPACE={supports,targets,initial,valid,transition,relation,projection,view};
+function lesson(id,grade){const card=cards().find(c=>c.id===id);if(!supports(id)||!Number.isInteger(grade)||route().match(grade,card)!==grade||grade<1)return null;
+  const build=(layout)=>{const s=transition(initial(id,grade),{type:"layout",...layout}),v=view(s);return {receiver:layout.receiver,defender:layout.defender,sender:v.sender,receiverPoint:v.receiver,defenderPoint:v.defender,radius:v.radius,field:v.field};};
+  return {id:"EX-TAIIKU-3D-001-L01",cardId:id,grade,title:card.title,gradeLabel:route().label(grade),minutes:10,
+    objective:"同じ条件で一つの位置だけを変え、見えた事実と予想を分けて説明する。",
+    schedule:[{minutes:2,text:"真上の図で役割と直線を確認し、予想する。"},{minutes:4,text:"1つの位置だけを変え、2Dまたは3Dで2例を確かめる。"},{minutes:2,text:"前後の結果と違いを根拠に説明する。"},{minutes:2,text:"先生と実際のゲームで観察することを一つ選ぶ。"}],
+    rows:MISSIONS.map(m=>({id:m.id,title:m.title,question:m.question,before:build(m.before),after:build(m.after)})),
+    answerKey:MISSIONS.map(m=>({id:m.id,before:observation(m.before.receiver,m.before.defender),after:observation(m.after.receiver,m.after.defender),explain:m.explain})),
+    material:route().withGrade("ball.html?activity="+encodeURIComponent(id)+"&space=1",grade,card)+"#pass-space",
+    reflection:route().withGrade("reflection.html?card="+encodeURIComponent("ball:"+id)+"#sheet",grade,card),
+    safety:"模式図の座標は架空の区画。実際の競技寸法・パス成功率・安全な距離を示さない。実技は教師が場・ルール・体調を確認して選ぶ。監修前の授業案。"};
+}
+globalThis.TAIKU_PASS_SPACE={supports,targets,initial,valid,transition,relation,projection,view,missions,mission,lesson};
 })();
