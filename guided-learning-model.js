@@ -22,25 +22,53 @@ const profiles={
     examplePrompt:"みほんの ボールは どこで とまったかな？",
     choices:[["watch","まずは みてみる","せんせいの みほんで、ボールが とまる ばしょを みよう。"],["direction","ころがす むきを みる","せんせいと めじるしを きめて、ボールの むきを みよう。"],["force","ちからを かえてみる","せんせいが きめた ばしょで、ちからと とまる ばしょを くらべよう。"]],
     reflect:"ボールの ちからと とまる ばしょで、なにか きづいたかな？"
+  },
+  "movement:move-j-sprint":{
+    stage:"j12",title:"短距離走・リレー｜動きと記録を比べる",ageLabel:"中1・2",
+    shortSafety:"走路・順番・ゴール後のスペースを先生と確認する。痛みや体調不良時は中止し、観察・休息を選ぶ。",
+    observe:"スタート・加速・ゴールのどの場面で動きや記録に違いが見られるか、同じ条件の映像や観察で確かめる。",
+    question:"選んだ課題の根拠になる事実は何か。記録だけで原因を決めつけない。",
+    practice:"先生と相談し、観察する場面と比較の条件を一つずつそろえて課題を選ぶ。",
+    examples:[["start","スタートの場面","合図の前後の動きで、実際に見えた事実を整理する。"],["acceleration","加速していく場面","走る途中の動きの変化を、同じ位置・条件の観察で比べる。"],["finish","ゴールの場面","ゴール付近の動きと計測条件を確認する。記録だけで動きの良し悪しを決めない。"]],
+    examplePrompt:"自分や仲間の観察で確かめたい場面を一つ選ぶ。",
+    choices:[["observe","観察条件をそろえる","先生と走路、距離、計測方法、観察位置を確認し、比べられる条件を決める。"],["compare","映像・記録を比較する","学校の撮影ルールと同意を守り、同じ条件の資料や記録から違いを一つ探す。撮影できない場合は先生や仲間の観察を使う。"],["consult","課題を相談する","観察した事実と疑問を先生・仲間に伝え、次の課題または観察・休息を選ぶ。"]],
+    reflect:"どの場面を、どんな条件で観察したか。次に確かめる課題の根拠を説明しよう。",
+    tools:[["時間・ラップを計測","measure.html?mode=stopwatch&activity=move-j-sprint"],["手元の動画を比較","compare.html?movement=move-j-sprint"]]
+  },
+  "ball:ball-j-basket":{
+    stage:"j12",title:"バスケットボール｜攻防の選択を考える",ageLabel:"中1・2",
+    shortSafety:"先生が人数・コート・接触ルールを確認する。押す・つかむ・危険な接触をしない。必要に応じて休息・観察を選ぶ。",
+    observe:"ボールを持つ人、持たない人、守備の位置を見比べて、攻撃の広がりや選択できる空間を確かめる。",
+    question:"パス・シュート・ボールを持たない動きについて、どの位置関係を根拠に考えたか。",
+    practice:"先生・仲間と一つの場面を選び、個人の動きとチームの連携を分けて考える。",
+    examples:[["ball","ボールを持つ人","ボールを持つ人と守備の位置、選択できそうなパスコースやシュートの状況を観察する。"],["support","ボールを持たない人","仲間の位置と空いている場所を確認する。動いていない人を責めず、選べる動きを話し合う。"],["defense","守備との位置関係","攻撃と守備の位置の変化を見て、判断の根拠を整理する。"]],
+    examplePrompt:"観察した場面で注目する役割を一つ選ぶ。正解を選ぶ問題ではない。",
+    choices:[["individual","個人の技能を観察","パス・シュートなど、先生と選んだ動きの観察点を一つに絞る。"],["team","仲間との連携を考える","作戦ボードで位置関係を確認し、ボールを持たない人を含む選択肢を仲間と話す。"],["consult","課題を相談する","見えた位置関係や分からなかったことを先生・仲間に伝え、次の活動・観察・休息を選ぶ。"]],
+    reflect:"個人の動きとチームの連携のどちらに注目したか。次の課題を選んだ根拠を整理しよう。",
+    tools:[["作戦ボードで位置関係を見る","tactics.html?activity=ball-j-basket"],["手元の動画を比較","compare.html?ball=ball-j-basket"]]
   }
 };
 const steps=[["observe","1 みる"],["choose","2 えらぶ"],["reflect","3 ふりかえる"]];
 const feelings=[["noticed","きづいたことが ある"],["asked","せんせいに ききたい"],["unsure","まだ わからない"]];
 const nexts=[["again","もういちど みる"],["ask","せんせいと そうだんする"],["rest","やすむ・みている"]];
+const juniorSteps=[["observe","1 観察する"],["choose","2 課題を選ぶ"],["reflect","3 振り返る"]];
+const juniorFeelings=[["noticed","根拠になる事実を見つけた"],["asked","先生・仲間に相談したい"],["unsure","まだ判断できない"]];
+const juniorNexts=[["again","同じ条件でもう一度観察"],["ask","先生・仲間と課題を相談"],["rest","休息・観察を選ぶ"]];
+const stepsFor=p=>p.card.stage==="e12"?steps:juniorSteps, feelingsFor=p=>p.card.stage==="e12"?feelings:juniorFeelings,nextsFor=p=>p.card.stage==="e12"?nexts:juniorNexts;
 const pairs=a=>a.map(([id,label,text])=>({id,label,...(text===undefined?{}:{text})}));
-function lookup(id){if(!Object.hasOwn(profiles,id))return null;const [type,key]=id.split(":"),D=type==="movement"?globalThis.TAIKU_MOVEMENT:globalThis.TAIKU_BALL;const card=D?.cards.find(c=>c.id===key&&c.stage==="e12");if(!card)return null;
+function lookup(id){if(!Object.hasOwn(profiles,id))return null;const [type,key]=id.split(":"),D=type==="movement"?globalThis.TAIKU_MOVEMENT:globalThis.TAIKU_BALL;const card=D?.cards.find(c=>c.id===key&&c.stage===(profiles[id].stage||"e12"));if(!card)return null;
   return {id,...profiles[id],card,source:D.sources[card.sourceId]||null,video:(D.videos||[]).find(v=>v.id===card.videoId)||null};}
-function get(id){const p=lookup(id);return p?{id:p.id,title:p.title,ageLabel:p.ageLabel,shortSafety:p.shortSafety,observe:p.observe,question:p.question,practice:p.practice,examplePrompt:p.examplePrompt,examples:pairs(p.examples),choices:pairs(p.choices),reflect:p.reflect,source:p.source?{title:p.source.title,url:p.source.url,verification:p.source.verification}:null,hasVideo:!!p.video}:null;}
+function get(id){const p=lookup(id);return p?{id:p.id,title:p.title,stage:p.card.stage,low:p.card.stage==="e12",ageLabel:p.ageLabel,shortSafety:p.shortSafety,observe:p.observe,question:p.question,practice:p.practice,examplePrompt:p.examplePrompt,examples:pairs(p.examples),choices:pairs(p.choices),reflect:p.reflect,source:p.source?{title:p.source.title,url:p.source.url,verification:p.source.verification}:null,hasVideo:!!p.video,tools:(p.tools||[]).map(([label,href])=>({label,href}))}:null;}
 function ids(){return Object.keys(profiles).filter(id=>!!lookup(id));}
-function initial(id,grade=0){if(!lookup(id))throw Error("対象外の教材");const g=globalThis.TAIKU_LEARNING_ROUTE?.match(grade,{stage:"e12"})||0;return {id,grade:g,step:"observe",example:null,choice:null,feeling:null,next:null};}
+function initial(id,grade=0){const p=lookup(id);if(!p)throw Error("対象外の教材");const g=globalThis.TAIKU_LEARNING_ROUTE?.match(grade,p.card)||0;return {id,grade:g,step:"observe",example:null,choice:null,feeling:null,next:null};}
 const has=(list,id)=>id===null||list.some(x=>x[0]===id);
-function valid(s){const p=lookup(s?.id);return !!p&&[0,1,2].includes(s.grade)&&steps.some(x=>x[0]===s.step)&&has(p.examples,s.example)&&has(p.choices,s.choice)&&has(feelings,s.feeling)&&has(nexts,s.next);}
+function valid(s){const p=lookup(s?.id);return !!p&&Number.isInteger(s.grade)&&(s.grade===0||globalThis.TAIKU_LEARNING_ROUTE?.match(s.grade,p.card)===s.grade)&&stepsFor(p).some(x=>x[0]===s.step)&&has(p.examples,s.example)&&has(p.choices,s.choice)&&has(feelingsFor(p),s.feeling)&&has(nextsFor(p),s.next);}
 function transition(s,a){if(!valid(s)||!a)throw Error("不正な操作");const p=lookup(s.id);if(a.type==="reset")return initial(s.id,s.grade);
-  if(a.type==="step"){if(!steps.some(x=>x[0]===a.value))throw Error("不正な場面");return {...s,step:a.value};}
-  const options={example:p.examples,choice:p.choices,feeling:feelings,next:nexts};
+  if(a.type==="step"){if(!stepsFor(p).some(x=>x[0]===a.value))throw Error("不正な場面");return {...s,step:a.value};}
+  const options={example:p.examples,choice:p.choices,feeling:feelingsFor(p),next:nextsFor(p)};
   if(!Object.hasOwn(options,a.type)||!has(options[a.type],a.value))throw Error("不正な選択");
   return {...s,[a.type]:s[a.type]===a.value?null:a.value};}
-function sheetText(id){const p=get(id);if(!p)return null;return {observe:p.observe,question:p.question,practice:p.practice,choices:[["watched","みほんを みた"],["thought","きづいたことが ある"],["talked","せんせい・ともだちと はなした"],["rested","やすんだ・みていた"]],nexts:[["watch","もういちど みる"],["consult","せんせいと そうだんする"],["share","きづいたことを つたえる"],["rest","やすむ・みている"]]};}
-function view(s){if(!valid(s))throw Error("不正な状態");const p=get(s.id);return {...p,grade:s.grade,step:s.step,steps:pairs(steps),feelings:pairs(feelings),nexts:pairs(nexts),selectedExample:p.examples.find(x=>x.id===s.example)||null,selectedChoice:p.choices.find(x=>x.id===s.choice)||null,selectedFeeling:pairs(feelings).find(x=>x.id===s.feeling)||null,selectedNext:pairs(nexts).find(x=>x.id===s.next)||null,worksheet:globalThis.TAIKU_LEARNING_ROUTE.withGrade("reflection.html?card="+encodeURIComponent(s.id)+"#sheet",s.grade,{stage:"e12"})};}
+function sheetText(id){const p=get(id);if(!p)return null;if(!p.low)return {low:false,observe:p.observe,question:p.question,practice:p.practice,choices:[["watched","同じ条件や場面を観察した"],["thought","課題の根拠を考えた"],["talked","先生・仲間と相談した"],["rested","休息・観察を選んだ"]],nexts:[["watch","条件をそろえて再度観察"],["consult","先生・仲間と次の課題を相談"],["share","観察した事実を伝える"],["rest","休息・観察を選ぶ"]]};return {low:true,observe:p.observe,question:p.question,practice:p.practice,choices:[["watched","みほんを みた"],["thought","きづいたことが ある"],["talked","せんせい・ともだちと はなした"],["rested","やすんだ・みていた"]],nexts:[["watch","もういちど みる"],["consult","せんせいと そうだんする"],["share","きづいたことを つたえる"],["rest","やすむ・みている"]]};}
+function view(s){if(!valid(s))throw Error("不正な状態");const p=get(s.id),raw=lookup(s.id);return {...p,grade:s.grade,step:s.step,tools:p.tools.map(t=>({...t,href:globalThis.TAIKU_LEARNING_ROUTE.withGrade(t.href,s.grade,raw.card)})),steps:pairs(stepsFor(raw)),feelings:pairs(feelingsFor(raw)),nexts:pairs(nextsFor(raw)),selectedExample:p.examples.find(x=>x.id===s.example)||null,selectedChoice:p.choices.find(x=>x.id===s.choice)||null,selectedFeeling:pairs(feelingsFor(raw)).find(x=>x.id===s.feeling)||null,selectedNext:pairs(nextsFor(raw)).find(x=>x.id===s.next)||null,worksheet:globalThis.TAIKU_LEARNING_ROUTE.withGrade("reflection.html?card="+encodeURIComponent(s.id)+"#sheet",s.grade,raw.card)};}
 globalThis.TAIKU_GUIDED_LEARNING={ids,get,initial,valid,transition,view,sheetText};
 })();
