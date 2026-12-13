@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const {openingTags}=require("./helpers/html-assets.cjs");
-const ROOT=path.resolve(__dirname,".."),BASE="https://example.test/taiiku-navi/",RELEASE="20261213-v59a-3d1";
+const ROOT=path.resolve(__dirname,".."),BASE="https://example.test/taiiku-navi/",RELEASE="20261213-v59a-3d2";
 const PREFIX="taiiku-navi:"+encodeURIComponent(new URL(BASE).pathname)+":",CACHE=PREFIX+RELEASE;
 const read=file=>fs.readFileSync(path.join(ROOT,file),"utf8");
 const pages=["","skills","events"].flatMap(dir=>fs.readdirSync(path.join(ROOT,dir),{withFileTypes:true}).filter(entry=>entry.isFile()&&entry.name.endsWith(".html")).map(entry=>dir?dir+"/"+entry.name:entry.name)).sort();
@@ -174,7 +174,7 @@ test("SW root-scope installation is rejected and root requests never touch cache
 });
 
 test("SW activation removes only older caches for this scope without forcing client takeover",async()=>{
-  const old=[PREFIX+"20261209-free-v11",PREFIX+"20261212-learning-route-v55",PREFIX+"20261212-v55a",PREFIX+"20261213-v56a",PREFIX+"20261213-v56b",PREFIX+"20261213-v57a",PREFIX+"20261213-v57b",PREFIX+"20261213-v57c",PREFIX+"20261213-v58a",PREFIX+"20261213-v58b",PREFIX+"20261213-v59a"],others=["taiiku-navi:"+encodeURIComponent("/other/")+":old","unrelated-site"];
+  const old=[PREFIX+"20261209-free-v11",PREFIX+"20261212-learning-route-v55",PREFIX+"20261212-v55a",PREFIX+"20261213-v56a",PREFIX+"20261213-v56b",PREFIX+"20261213-v57a",PREFIX+"20261213-v57b",PREFIX+"20261213-v57c",PREFIX+"20261213-v58a",PREFIX+"20261213-v58b",PREFIX+"20261213-v59a",PREFIX+"20261213-v59a-3d1"],others=["taiiku-navi:"+encodeURIComponent("/other/")+":old","unrelated-site"];
   const sw=worker({seed:[CACHE,...old,...others]});await sw.lifecycle("activate");
   assert.deepEqual(sw.calls.delete,old);
   assert.deepEqual([...sw.stores.keys()],[CACHE,...others]);

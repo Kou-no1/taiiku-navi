@@ -1,0 +1,31 @@
+{
+  "build": "20261213-v59a-3d2",
+  "modelAndMock": {
+    "cases": 10,
+    "assertions": 803,
+    "passed": true,
+    "realGpu": false
+  },
+  "browserAttempt": {
+    "browser": "Chromium 144.0.7559.96",
+    "scope": "2D module with 4 fixture cards; source hashes matched",
+    "conditions": 20,
+    "completed": 0,
+    "reason": "ERR_BLOCKED_BY_ADMINISTRATOR",
+    "status": "blocked-not-passed",
+    "hashes": {
+      "pass-space-model.js": "2425e404d427cb7d98b901c4fe5c29f4f77fc66b",
+      "pass-space-view.js": "178c015458635a8921d9620b9dfe94688188196c",
+      "pass-space.css": "a9d3616f71d25973a74ff349348fe88aec1c7dcd",
+      "learning-route-model.js": "1813fa0d289dd660c6bc02e0c918dbc4ffb79b12"
+    }
+  },
+  "unverified": [
+    "real GPU",
+    "full browser suite",
+    "device",
+    "performance",
+    "Node full suite",
+    "teacher review"
+  ]
+}

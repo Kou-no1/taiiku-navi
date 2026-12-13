@@ -71,8 +71,21 @@ def scenario(browser, width, card, grade, failure=None):
         def size():
             g=page.evaluate("({width:innerWidth,scroll:document.documentElement.scrollWidth})")
             check(g["scroll"]<=g["width"]+1,label+" horizontal fit",g)
+        root.locator(".pass-space-projection summary").click()
+        comparison=root.locator(".pass-space-comparison")
+        remember=root.get_by_role("button",name="今の配置を比較用に残す",exact=True)
+        check(remember.is_disabled(),label+" no premature reference")
+        check(root.locator(".pass-space-measure").is_hidden(),label+" no premature evidence")
         click("重なる");click("確かめる")
         check("重なります" in result(),label+" initial result")
+        check(root.locator(".pass-space-nearest").is_visible(),label+" evidence point")
+        click("今の配置を比較用に残す")
+        click("守備 C")
+        check(remember.is_disabled(),label+" changed configuration awaits prediction")
+        click("離れる");click("確かめる")
+        check("前：受 A・守 A" in comparison.inner_text() and "今：受 A・守 C" in comparison.inner_text(),label+" comparison")
+        check(root.locator(".pass-space-projection-token.defender").evaluate("(e)=>e.style.left")=="25%",label+" projection")
+        click("守備 A");click("重なる");click("確かめる")
         click("3Dで見る")
         if failure:
             page.wait_for_function("document.querySelector('.pass-space').innerText.includes('この端末では3Dを利用できません')")
@@ -109,6 +122,12 @@ def scenario(browser, width, card, grade, failure=None):
         check("grade="+str(grade) in root.get_by_role("link",name="振り返りシート").get_attribute("href"),label+" grade retained")
         check(page.evaluate("localStorage.getItem('taiiku-3d-sentinel')")=="synthetic",label+" sentinel")
         size()
+        if width==320:
+            page.evaluate("document.documentElement.style.fontSize=\"32px\"")
+            size()
+            check(root.get_by_role("button",name="確かめる",exact=True).bounding_box()["height"]>=48,label+" 200 percent control height")
+        click("最初から試す")
+        check("まだ比較用" in comparison.inner_text(),label+" comparison reset")
     except Exception:
         check(False,label+" exception",traceback.format_exc())
     finally:
