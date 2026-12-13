@@ -39,3 +39,19 @@ test("no 3D resource load until explicitly opened; camera and 2D share answer",a
 });
 test("unsupported, failed imports, GPU creation and draw failures use functional 2D",async()=>{for(const opts of [{webgl:false},{mode:"load-error"},{mode:"create-error"},{mode:"draw-error"}]){const h=setup(opts),r=h.root;await button(r,"3Dで見る").click();h.flush();assert.equal(h.nodes("canvas").length,0);assert(r.textContent.includes("2D"));await button(r,"離れる").click();await button(r,"確かめる").click();assert(r.textContent.includes("重なります"));assert(!button(r,"3Dで見る").disabled);if(opts.webgl===false)assert.equal(h.stats.loads,0);}});
 test("cancel pending module and hide/dismiss rendering; no stale canvas",async()=>{const h=setup({mode:"delayed"}),r=h.root,p=button(r,"3Dで見る").click();await button(r,"2Dで見る").click();h.resolve();await p;h.flush();assert.equal(h.stats.creates,0);assert.equal(h.nodes("canvas").length,0);const ready=setup();await button(ready.root,"3Dで見る").click();ready.flush();const before=ready.stats.draws;ready.doc.hidden=true;await button(ready.root,"右に回す").click();ready.flush();assert.equal(ready.stats.draws,before);ready.doc.hidden=false;await ready.doc.fire("visibilitychange");ready.flush();assert.equal(ready.stats.draws,before+1);await ready.win.fire("pagehide",{persisted:true});assert.equal(ready.nodes("canvas").length,0);assert.equal(ready.stats.disposes,1);});
+
+test("projection and temporary comparison survive 3D and failure; evidence is only shown after checking",async()=>{
+const h=setup(),r=h.root,find=cls=>walk(r).find(e=>e.className===cls);
+assert(button(r,"今の配置を比較用に残す").disabled);assert(find("pass-space-measure").hidden);assert(find("pass-space-nearest").hidden);
+await button(r,"重なる").click();await button(r,"確かめる").click();assert(!find("pass-space-measure").hidden);assert(!find("pass-space-nearest").hidden);
+await button(r,"今の配置を比較用に残す").click();assert(find("pass-space-comparison").textContent.includes("同じ配置"));
+await button(r,"守備 C").click();assert(find("pass-space-measure").hidden);assert(button(r,"今の配置を比較用に残す").disabled);assert(find("pass-space-comparison").textContent.includes("次の配置を予想"));assert.equal(find("pass-space-projection-token defender").style.left,"25%");
+await button(r,"離れる").click();await button(r,"確かめる").click();const text=find("pass-space-comparison").textContent;
+assert(text.includes("前：受 A・守 A"));assert(text.includes("今：受 A・守 C"));assert(text.includes("2.00"));
+await button(r,"3Dで見る").click();h.flush();assert.equal(h.stats.states.at(-1).comparison.after.defender,"C");assert.equal(find("pass-space-comparison").textContent,text);
+await button(r,"ボール側から").click();h.flush();assert.equal(find("pass-space-comparison").textContent,text);
+await h.nodes("canvas")[0].fire("keydown",{key:"="});h.flush();assert.equal(h.stats.states.at(-1).camera.zoom,1.2);
+h.lose();assert.equal(find("pass-space-comparison").textContent,text);assert.equal(h.nodes("canvas").length,0);
+await button(r,"比較を解除").click();assert(find("pass-space-comparison").textContent.includes("まだ比較用"));assert(button(r,"比較を解除").disabled);
+await button(r,"今の配置を比較用に残す").click();await button(r,"最初から試す").click();assert(find("pass-space-comparison").textContent.includes("まだ比較用"));assert(find("pass-space-measure").hidden);
+});
