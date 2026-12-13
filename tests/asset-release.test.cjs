@@ -39,7 +39,7 @@ test("all 35 HTML pages identify their build and load existing first-party scrip
       if(target.origin===new URL(BASE).origin)assert.equal(target.searchParams.get("v"),null,page+" navigation must retain its own parameters");
     }
   }
-  assert.deepEqual(totals,{script:259,link:86});
+  assert.deepEqual(totals,{script:260,link:86});
 });
 
 test("release versioning preserves all external source links and the external font import",()=>{

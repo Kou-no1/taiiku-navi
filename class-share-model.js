@@ -2,7 +2,7 @@
 "use strict";
 const BASE="https://manabitane.jp/taiiku-navi/",C=globalThis.TAIKU_CATALOG,L=globalThis.TAIKU_LEARNING_ROUTE;
 const P=()=>globalThis.TAIKU_PRACTICE?.profiles||[];
-function links(id,grade){const c=C.cards.find(x=>x.kind==="card"&&x.id===id);if(!c||!Number.isInteger(grade)||L.match(grade,c)!==grade)return [];
+function links(id,grade){const c=C.cards.find(x=>x.kind==="card"&&x.id===id);if(!c||!Number.isInteger(grade)||grade<1||grade>9||L.match(grade,c)!==grade)return [];
   const [type,key]=c.id.split(":"),p=P().find(x=>x.type===type&&x.cardId===key),rows=[["material","学習教材",c.href],...(p?[["practice","練習ナビ","practice.html?id="+encodeURIComponent(p.id)]]:[]),["reflection","振り返りシート","reflection.html?card="+encodeURIComponent(c.id)+"#sheet"]];
   return rows.map(([kind,label,href])=>({kind,label,url:BASE+L.withGrade(href,grade,c),cardId:c.id,title:c.title,grade}));
 }

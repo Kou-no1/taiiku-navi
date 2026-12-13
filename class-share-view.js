@@ -8,7 +8,7 @@ let printSheet=null;
 function clearPrint(){printSheet?.remove();printSheet=null;document.body.classList.remove("class-share-print");}
 window.addEventListener("afterprint",clearPrint);
 function print(row){clearPrint();const sheet=document.createElement("section");sheet.id="classSharePrintSheet";sheet.className="class-share-print-sheet";document.body.append(sheet);printSheet=sheet;
-  try{add(sheet,"h1","","体育ナビ｜教材配布カード");add(sheet,"p","",globalThis.TAIKU_LEARNING_ROUTE.label(row.grade)+"　"+row.title+" / "+row.label);image(sheet,row.url);add(sheet,"p","class-share-url",row.url);add(sheet,"p","","先生と内容・活動場所・安全を確認してから使いましょう。");add(sheet,"p","small","QRが読めない場合はURLを使ってください。先生のメモ・学習記録は共有されません。");document.body.classList.add("class-share-print");window.print();}catch(e){clearPrint();throw e;}
+  try{add(sheet,"h1","","体育ナビ｜教材配布カード");add(sheet,"p","",globalThis.TAIKU_LEARNING_ROUTE.label(row.grade)+"　"+row.title+" / "+row.label);try{image(sheet,row.url)}catch(e){for(const n of Array.from(sheet.children))if(n.tagName==="CANVAS")n.remove();add(sheet,"p","","QR表示不可：下のURLをご利用ください。");}add(sheet,"p","class-share-url",row.url);add(sheet,"p","","先生と内容・活動場所・安全を確認してから使いましょう。");add(sheet,"p","small","QRが読めない場合はURLを使ってください。先生のメモ・学習記録は共有されません。");document.body.classList.add("class-share-print");window.print();}catch(e){clearPrint();throw e;}
 }
 function mount(parent,id,grade){parent.replaceChildren();const rows=M.links(id,grade);if(!rows.length){add(parent,"p","small","共有は対象学年が一致する詳細教材のみです。");return null;}
   const root=add(parent,"details","class-share-panel");const summary=add(root,"summary","","教材を配布する（URL・QR）");summary.tabIndex=0;add(root,"p","small","公開サイトの教材URLです。学年と教材IDだけを含みます。開発版で追加した画面は本番公開後に利用できます。共有端末では端末内の既存記録に注意してください。");
