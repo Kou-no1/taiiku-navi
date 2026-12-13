@@ -34,6 +34,7 @@ function plans(){return Object.keys(SPEC).map(plan).filter(Boolean)}
 function scene(id,sceneId){return plan(id)?.scenes.find(x=>x.id===sceneId)||null}
 function criteria(){return CHECKS.map(([id,title])=>({id,title}));}
 function brief(id,sceneId){const p=plan(id),s=scene(id,sceneId);if(!p||!s)return null;return {schemaVersion:1,appId:"taiiku-navi",kind:"scene-production-brief",practiceId:id,sceneId,revision:p.version,previous:p.previous,hold:s.hold,reviewOnly:true,releaseAuthorized:false,prompt:s.hold?null:p.style+" "+s.brief+" 観察目的："+s.observation+"。連続動作を自動で補完しない。監修前の原画候補のみ。",observation:s.observation,criteria:criteria(),notice:s.hold?"制作保留。専門指導者による資料確認が必要。":"実際の動作見本ではない。専門指導者の確認前は児童向けに提示しない。"};}
+function signature(bytes,mime){if(!(bytes instanceof Uint8Array))return false;const has=(at,seq)=>seq.every((v,i)=>bytes[at+i]===v);return mime==="image/png"?has(0,[137,80,78,71,13,10,26,10]):mime==="image/webp"?has(0,[82,73,70,70])&&has(8,[87,69,66,80]):false;}
 function meta(v,kind){return object(v)&&hash(v.sha256)&&Number.isInteger(v.bytes)&&v.bytes>0&&v.bytes<=16*1024*1024&&Number.isInteger(v.width)&&Number.isInteger(v.height)&&v.width>=1&&v.height>=1&&v.width<=8192&&v.height<=8192&&v.mime===(kind==="original"?"image/png":"image/webp");}
 function candidate(input){if(!object(input)||input.schemaVersion!==1||input.kind!=="scene-media-candidate"||input.releaseAuthorized!==false||Object.hasOwn(input,"approval"))throw Error("制作候補の形式が違います。");const p=plan(input.practiceId),s=scene(input.practiceId,input.sceneId);
   if(!p||!s||s.hold||!Number.isInteger(input.revision)||input.revision<p.version||input.revision>999)throw Error("制作対象・版・保留状態を確認してください。");
@@ -57,5 +58,5 @@ function accepted(e){try{
 }catch(e){return null;}}
 function published(id,sceneId){const hits=(Array.isArray(R)?R:[]).map(accepted).filter(x=>x&&x.practiceId===id&&x.sceneId===sceneId);return hits.length===1?clone(hits[0]):null;}
 function summary(){const all=plans().flatMap(p=>p.scenes.map(s=>({practiceId:p.practiceId,sceneId:s.id,hold:s.hold,published:!!published(p.practiceId,s.id)})));return {profiles:plans().length,scenes:all.length,held:all.filter(x=>x.hold).length,published:all.filter(x=>x.published).length};}
-globalThis.TAIKU_SCENE_MEDIA={plan,plans,scene,criteria,brief,candidate,reviewMemo,webPath,accepted,published,summary};
+globalThis.TAIKU_SCENE_MEDIA={plan,plans,scene,criteria,brief,candidate,reviewMemo,webPath,accepted,published,summary,signature};
 })();
