@@ -13,3 +13,7 @@
 @media print{.media-review-panel{display:none!important}}
 .media-review-panel summary::after{content:'＋';margin-inline-start:auto;padding-inline-start:1rem}
 .media-review-panel[open] summary::after{content:'−'}
+
+.media-domain-coverage{margin:1rem 0;border:1px solid currentColor;padding:.75rem;border-radius:.75rem;min-width:0}
+.media-domain-card{border:1px solid currentColor;border-radius:.6rem;padding:.75rem;min-width:0;overflow-wrap:anywhere}.media-domain-card h4,.media-domain-card p{margin:.25rem 0}.media-domain-card a{display:block;min-height:48px;padding:.45rem 0;box-sizing:border-box}
+#mediaDomainRows,#mediaDomainDetails{display:grid;gap:.6rem;margin-block:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}#mediaDomainDetails>h4{grid-column:1/-1}

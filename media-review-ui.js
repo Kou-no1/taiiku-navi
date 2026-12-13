@@ -10,6 +10,35 @@ const states={reachability:"リンク先に到達",playback:"動画を再生",em
 const summary=M.summary();$("mediaReviewSummary").textContent="登録 "+summary.registered+" / "+summary.total+" 本｜再生の確認記録 "+summary.playbackConfirmed+" 本｜場面の確認記録 "+summary.sceneConfirmed+" 本";
 const table=add($("mediaReviewCoverage"),"table");const head=add(table,"thead"),h=add(head,"tr");for(const t of ["学年","詳細教材","動画対応","場面確認"])add(h,"th",t).scope="col";
 const body=add(table,"tbody");for(const r of M.coverage()){const tr=add(body,"tr");add(tr,"th",C.label(r.grade)).scope="row";for(const n of [r.materials,r.linked,r.sceneConfirmed])add(tr,"td",String(n));}
+// Optional dashboard, independent of the existing candidate editor.
+function mountDomainCoverage(){
+  const grades=$("mediaDomainGrades"),rows=$("mediaDomainRows"),details=$("mediaDomainDetails");
+  if(!grades||!rows||!details||!M.coverageMatrix)return;
+  const matrix=M.coverageMatrix(),labels={"scene-record":"場面確認記録あり","video-pending":"動画リンクあり・場面確認待ち","reference-only":"資料リンクのみ","missing-reference":"資料リンク未登録"};
+  let current=1,selected=null;const buttons=[];
+  for(let n=1;n<=9;n++){const b=button(grades,C.label(n),()=>{current=n;selected=null;draw()});buttons.push([n,b]);}
+  function draw(){for(const [n,b] of buttons)b.setAttribute("aria-pressed",String(n===current));rows.replaceChildren();details.replaceChildren();
+    for(const r of matrix.filter(x=>x.grade===current)){const d=C.domains.find(x=>x.id===r.domain),card=add(rows,"article",undefined,"media-domain-card");
+      add(card,"h4",d.title+"｜"+r.total+" 教材");
+      if(!r.total){add(card,"p","登録された詳細教材なし（配当・選択領域は学校で確認）","small");continue;}
+      add(card,"p","場面確認 "+r.sceneConfirmed+" ／ 動画確認待ち "+r.videoPending);
+      add(card,"p","資料のみ "+r.referenceOnly+" ／ 資料未登録 "+r.missingReference);
+      const b=button(card,"教材を確認",()=>{selected=r.domain;show()});b.setAttribute("aria-pressed",String(selected===r.domain));b.dataset.domain=r.domain;
+    }
+  }
+  function show(){details.replaceChildren();for(const card of rows.children){const b=Array.from(card.children).find(n=>n.dataset?.domain);if(b)b.setAttribute("aria-pressed",String(b.dataset.domain===selected));}
+    const d=C.domains.find(x=>x.id===selected),heading=add(details,"h4",C.label(current)+"・"+d.title+" の詳細教材");heading.tabIndex=-1;
+    for(const r of M.coverageDetails(current,selected)){const a=add(details,"article",undefined,"media-domain-card"),l=add(a,"a",r.title+" →");l.href=globalThis.TAIKU_LEARNING_ROUTE?.withGrade(r.href,current,{grades:[current]})||r.href;
+      add(a,"p",labels[r.status],"small");
+      if(r.status==="video-pending")add(a,"p",r.playback==="confirmed"?"再生確認記録あり（該当場面待ち）":r.playback==="failed"?"再生できなかった記録あり":"再生未確認","small");
+      if(!r.hasReference)add(a,"p","出典資料リンクなし","small");
+      for(const s of r.references){const link=add(a,"a",s.title);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";}
+    }
+    heading.focus({preventScroll:true});
+  }
+  draw();
+}
+mountDomainCoverage();
 function renderItems(){items.replaceChildren();const q=C.normalize(filter.value).trim();for(const v of C.videos.filter(v=>C.normalize(v.title+" "+v.provider+" "+C.gradesText(v.grades)).includes(q))){const b=button(items,C.gradesText(v.grades)+" "+v.title,()=>select(v.id));b.setAttribute("aria-pressed",String(v.id===active));}if(!items.children.length)add(items,"p","該当動画はありません。");}
 filter.addEventListener("input",renderItems);
 function select(id){if(id===active)return;if(dirty&&!window.confirm("入力中の確認メモを破棄して動画を切り替えますか？"))return;

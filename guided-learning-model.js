@@ -46,6 +46,31 @@ const profiles={
     choices:[["individual","個人の技能を観察","パス・シュートなど、先生と選んだ動きの観察点を一つに絞る。"],["team","仲間との連携を考える","作戦ボードで位置関係を確認し、ボールを持たない人を含む選択肢を仲間と話す。"],["consult","課題を相談する","見えた位置関係や分からなかったことを先生・仲間に伝え、次の活動・観察・休息を選ぶ。"]],
     reflect:"個人の動きとチームの連携のどちらに注目したか。次の課題を選んだ根拠を整理しよう。",
     tools:[["作戦ボードで位置関係を見る","tactics.html?activity=ball-j-basket"],["手元の動画を比較","compare.html?ball=ball-j-basket"]]
+  },
+  "movement:move-s-run":{
+    stage:"j3",title:"走る動きの自己課題｜観察から改善計画へ",ageLabel:"中3",
+    shortSafety:"先生と走路・ゴール後のスペース・順番・体調を確認する。痛みや体調不良時は中止し、休息や観察に切り替える。",
+    observe:"前回と今回の映像や記録を比較し、変わった動きと変わらなかった動きを整理する。",
+    question:"変化を示す事実は何か。距離・計測方法・観察位置・体調などの条件の違いも考えよう。",
+    practice:"学校の配当や自分の課題に応じて、先生と次に確かめる内容を一つ選び、観察・活動・振り返りの計画を立てる。",
+    examples:[["movement","動きの変化","前回と今回の同じ場面から、実際に見えた違いを整理する。"],["record","記録の変化","距離や計測方法などの条件を確認して比べる。数値の変化だけで原因を決めつけない。"],["conditions","比較条件の違い","体調・場所・観察位置など、前回と今回で異なる条件がないか整理する。"]],
+    examplePrompt:"前回と今回を比べるとき、改善の根拠として注目する観察点を一つ選ぶ。",
+    choices:[["plan","自分の課題を計画する","観察した事実から一つの課題を選び、先生と安全な活動・観察の方法を決める。"],["compare","同じ条件で再度観察する","先生と比較条件を決め、無理のない範囲で確かめる。撮影には学校のルールと同意を守り、紙の観察メモも使える。"],["adjust","計画を見直す","条件がそろわない場合や体調に不安がある場合は、先生と観察・休息や別の課題を選ぶ。"]],
+    reflect:"前回との違い、比較条件、次の課題の根拠を説明する。改善がまだ判断できない場合もそのまま整理しよう。",
+    tools:[["時間・ラップを計測","measure.html?mode=stopwatch&activity=move-s-run"],["前回と今回の動画を比較","compare.html?movement=move-s-run"]]
+  },
+  "ball:ball-s-goal":{
+    stage:"j3",title:"ゴール型｜戦術の改善と根拠",ageLabel:"中3",
+    shortSafety:"先生と選択種目・人数・コート・接触ルールを確認する。危険な接触を避け、体調や不安に応じて観察・休息を選ぶ。",
+    observe:"前回と今回のパスコース、空間の使い方、攻撃と守備の位置関係を比較する。",
+    question:"作戦を変えた場面で何が変わり、何がまだ分からないか。得点の増減だけで判断しない。",
+    practice:"学校で選んだゴール型の種目について、先生・仲間と観察した事実を基に作戦を一つ見直す。",
+    examples:[["pass","パスコース","ボールを持つ人と仲間、守備の位置を比べ、選択できたコースを整理する。"],["space","空間の使い方","ボールを持たない仲間を含め、どこに空間があり、どう使ったかを観察する。"],["defense","攻守の切り替え","攻撃と守備が変わる場面での位置関係を観察し、連携の変化を整理する。"]],
+    examplePrompt:"前回と今回の作戦で比べたい場面を一つ選ぶ。仲間の上手・下手を評価する問題ではない。",
+    choices:[["revise","作戦を一つ見直す","選んだ場面の位置関係から、先生・仲間と作戦の変更案を一つ考える。"],["test","条件をそろえて比べる","人数・ルール・観察する場面を確認し、作戦の変更前後の違いを比べる。"],["adjust","仲間と再検討する","うまく判断できないときは観察した事実と疑問を共有し、別の作戦や観察を選ぶ。"]],
+    reflect:"作戦を変更した理由、実際に見えた変化、次に確かめることを整理する。",
+    tools:[["作戦ボードで変更前後を考える","tactics.html?activity=ball-s-goal"],["前回と今回の動画を比較","compare.html?ball=ball-s-goal"]],
+    toolNote:"作戦ボードは既存のサッカーコート例から開きます。先生と実際に選んだゴール型の種目に合わせてコートや人数を設定してください。"
   }
 };
 const steps=[["observe","1 みる"],["choose","2 えらぶ"],["reflect","3 ふりかえる"]];
@@ -58,7 +83,7 @@ const stepsFor=p=>p.card.stage==="e12"?steps:juniorSteps, feelingsFor=p=>p.card.
 const pairs=a=>a.map(([id,label,text])=>({id,label,...(text===undefined?{}:{text})}));
 function lookup(id){if(!Object.hasOwn(profiles,id))return null;const [type,key]=id.split(":"),D=type==="movement"?globalThis.TAIKU_MOVEMENT:globalThis.TAIKU_BALL;const card=D?.cards.find(c=>c.id===key&&c.stage===(profiles[id].stage||"e12"));if(!card)return null;
   return {id,...profiles[id],card,source:D.sources[card.sourceId]||null,video:(D.videos||[]).find(v=>v.id===card.videoId)||null};}
-function get(id){const p=lookup(id);return p?{id:p.id,title:p.title,stage:p.card.stage,low:p.card.stage==="e12",ageLabel:p.ageLabel,shortSafety:p.shortSafety,observe:p.observe,question:p.question,practice:p.practice,examplePrompt:p.examplePrompt,examples:pairs(p.examples),choices:pairs(p.choices),reflect:p.reflect,source:p.source?{title:p.source.title,url:p.source.url,verification:p.source.verification}:null,hasVideo:!!p.video,tools:(p.tools||[]).map(([label,href])=>({label,href}))}:null;}
+function get(id){const p=lookup(id);return p?{id:p.id,title:p.title,stage:p.card.stage,low:p.card.stage==="e12",ageLabel:p.ageLabel,shortSafety:p.shortSafety,observe:p.observe,question:p.question,practice:p.practice,examplePrompt:p.examplePrompt,examples:pairs(p.examples),choices:pairs(p.choices),reflect:p.reflect,source:p.source?{title:p.source.title,url:p.source.url,verification:p.source.verification}:null,hasVideo:!!p.video,toolNote:p.toolNote||null,tools:(p.tools||[]).map(([label,href])=>({label,href}))}:null;}
 function ids(){return Object.keys(profiles).filter(id=>!!lookup(id));}
 function initial(id,grade=0){const p=lookup(id);if(!p)throw Error("対象外の教材");const g=globalThis.TAIKU_LEARNING_ROUTE?.match(grade,p.card)||0;return {id,grade:g,step:"observe",example:null,choice:null,feeling:null,next:null};}
 const has=(list,id)=>id===null||list.some(x=>x[0]===id);

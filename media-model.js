@@ -51,5 +51,24 @@ function forCard(id,grade){const card=C.cards.find(x=>x.id===id&&x.kind==="card"
 function summary(){const r=C.videos.map(v=>review(v.id));return {total:r.length,registered:r.filter(v=>v.registered).length,playbackConfirmed:r.filter(v=>v.playback==="confirmed").length,embeddingConfirmed:r.filter(v=>v.embedding==="confirmed").length,sceneConfirmed:r.filter(v=>v.alignment==="confirmed").length};}
 function label(id){const r=review(id);if(!r)return "動画未登録";return (r.playback==="confirmed"?"再生の確認記録あり":r.playback==="failed"?"再生できなかった確認記録あり":"外部動画リンクあり・再生未確認")+"／"+(r.alignment==="confirmed"?"一部教材・学年の場面確認記録あり":"該当場面は未確認");}
 function coverage(){return Array.from({length:9},(_,i)=>{const grade=i+1,cards=C.cards.filter(c=>c.kind==="card"&&c.grades.includes(grade));return {grade,materials:cards.length,linked:cards.filter(c=>!!c.videoKey&&!!video(c.videoKey)).length,sceneConfirmed:cards.filter(c=>!!sceneFor(c.id,grade)).length};});}
-globalThis.TAIKU_MEDIA={review,forCard,sceneFor,summary,label,candidate,evaluate,coverage};
+// Link registration only: no claim of suitability, review or reachability.
+function sourceRefs(card){
+  const fields={apparatus:globalThis.TAIKU_APPARATUS,movement:globalThis.TAIKU_MOVEMENT,ball:globalThis.TAIKU_BALL,more:globalThis.TAIKU_MORE};
+  const [type,id]=card.id.split(":"),d=fields[type],raw=d?.cards.find(c=>c.id===id);
+  const keys=Array.isArray(raw?.sourceIds)?raw.sourceIds:raw?.sourceId?[raw.sourceId]:[];
+  return [...new Set(keys)].flatMap(key=>{const s=d?.sources?.[key];return s&&typeof s.url==="string"&&/^https:\/\//.test(s.url)?[{id:key,title:s.title||s.name||key,url:s.url,verification:s.verification||"未確認"}]:[];});
+}
+function coverageDetails(grade,domain){
+  if(!Number.isInteger(grade)||grade<1||grade>9||!C.domains.some(d=>d.id===domain))return [];
+  return C.cards.filter(c=>c.kind==="card"&&c.grades.includes(grade)&&c.domain===domain).map(c=>{
+    const refs=sourceRefs(c),r=c.videoKey?review(c.videoKey):null,linked=!!(r&&r.grades.includes(grade)&&r.related.includes(c.id)),scene=linked?sceneFor(c.id,grade):null;
+    const status=scene?"scene-record":linked?"video-pending":refs.length?"reference-only":"missing-reference";
+    return {cardId:c.id,title:c.title,grade,domain,href:c.href,status,videoId:linked?r.id:null,playback:linked?r.playback:null,hasReference:refs.length>0,references:refs};
+  });
+}
+function coverageMatrix(){return Array.from({length:9},(_,i)=>i+1).flatMap(grade=>C.domains.map(d=>{
+  const rows=coverageDetails(grade,d.id);
+  return {grade,domain:d.id,total:rows.length,sceneConfirmed:rows.filter(r=>r.status==="scene-record").length,videoPending:rows.filter(r=>r.status==="video-pending").length,referenceOnly:rows.filter(r=>r.status==="reference-only").length,missingReference:rows.filter(r=>r.status==="missing-reference").length,referenceRegistered:rows.filter(r=>r.hasReference).length};
+}));}
+globalThis.TAIKU_MEDIA={review,forCard,sceneFor,summary,label,candidate,evaluate,coverage,coverageDetails,coverageMatrix};
 })();

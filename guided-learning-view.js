@@ -16,7 +16,7 @@ function mount(parent,id,grade=0){
   const prompt=add(root,"p","guided-prompt"),area=add(root,"div","guided-area"),status=add(root,"p","guided-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
   const controls=add(root,"div","guided-controls"),prev=btn(controls,say("まえへ","前へ"),()=>move(-1)),next=btn(controls,say("つぎへ","次へ"),()=>move(1));
   link(controls,say("ふりかえり シート","振り返りシート"),v.worksheet);
-  if(v.tools.length){const tools=add(root,"div","guided-tool-links");add(tools,"h5","","観察・比較に使う道具");add(tools,"p","small","道具は別タブで開きます。この画面の選択は自動転送しません。");for(const t of v.tools)link(tools,t.label,t.href,true);}
+  if(v.tools.length){const tools=add(root,"div","guided-tool-links");add(tools,"h5","","観察・比較に使う道具");add(tools,"p","small","道具は別タブで開きます。この画面の選択は自動転送しません。");if(v.toolNote)add(tools,"p","small",v.toolNote);for(const t of v.tools)link(tools,t.label,t.href,true);}
   add(root,"p","small",say("えらんだことは この がめんだけ。ほかの がめんに うつると きえるよ。うまい・へたの はんていは しないよ。","選択はこの画面内だけのメモです。別の教材・ページには保存されません。運動の上手・下手や成績を判定しません。"));
   if(p.source){const refs=add(root,"details","guided-source");add(refs,"summary","",say("せんせいと しりょうを みる","先生と参考資料を確認する"));link(refs,p.source.title,p.source.url,true);add(refs,"p","small",p.hasVideo?"種目全体の参考動画リンクは下の資料欄にあります。該当場面・実再生は先生が事前に確認してください。":"この教材には専用動画が登録されていません。先生の見本や資料を使います。");add(refs,"p","small","指導内容は監修前の学習例です。")}
   const selected=[];
