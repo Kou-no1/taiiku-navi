@@ -11,8 +11,8 @@ const FIELD={minX:-6,maxX:6,minZ:-4,maxZ:4};
 const points=(table)=>Object.keys(table).map(id=>({id,...table[id]}));
 function supports(id){return ids.includes(id)&&cards().some(c=>c.id===id&&c.group==="goal");}
 function targets(){return ids.filter(supports);}
-function initial(id,g=0){const c=cards().find(x=>x.id===id);if(!supports(id))throw Error("対象外の教材");return {id,grade:route().match(g,c),receiver:"A",defender:"A",prediction:null,revealed:false,view:"top",yaw:0,zoom:1,quality:"low"};}
-function valid(s){return !!s&&supports(s.id)&&Number.isInteger(s.grade)&&(s.grade===0||route().match(s.grade,cards().find(c=>c.id===s.id))===s.grade)&&Object.hasOwn(T,s.receiver)&&Object.hasOwn(D,s.defender)&&[null,"overlap","apart","unsure"].includes(s.prediction)&&typeof s.revealed==="boolean"&&(!s.revealed||s.prediction!==null)&&["top","oblique","sender"].includes(s.view)&&Number.isFinite(s.yaw)&&s.yaw>=-180&&s.yaw<=180&&Number.isFinite(s.zoom)&&s.zoom>=0.7&&s.zoom<=1.6&&["low","standard"].includes(s.quality);}
+function initial(id,g=0){const c=cards().find(x=>x.id===id);if(!supports(id))throw Error("対象外の教材");return {id,grade:route().match(g,c),receiver:"A",defender:"A",prediction:null,revealed:false,reference:null,view:"top",yaw:0,zoom:1,quality:"low"};}
+function valid(s){return !!s&&supports(s.id)&&Number.isInteger(s.grade)&&(s.grade===0||route().match(s.grade,cards().find(c=>c.id===s.id))===s.grade)&&Object.hasOwn(T,s.receiver)&&Object.hasOwn(D,s.defender)&&[null,"overlap","apart","unsure"].includes(s.prediction)&&(s.reference===null||(s.reference&&Object.hasOwn(T,s.reference.receiver)&&Object.hasOwn(D,s.reference.defender)))&&typeof s.revealed==="boolean"&&(!s.revealed||s.prediction!==null)&&["top","oblique","sender"].includes(s.view)&&Number.isFinite(s.yaw)&&s.yaw>=-180&&s.yaw<=180&&Number.isFinite(s.zoom)&&s.zoom>=0.7&&s.zoom<=1.6&&["low","standard"].includes(s.quality);}
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const angle=v=>((v+180)%360+360)%360-180;
 function transition(s,a){if(!valid(s)||!a)throw Error("不正な状態");let n;
@@ -20,6 +20,8 @@ function transition(s,a){if(!valid(s)||!a)throw Error("不正な状態");let n;
     case "receiver":case "defender":{const table=a.type==="receiver"?T:D;if(!Object.hasOwn(table,a.value))throw Error("不正な位置");return s[a.type]===a.value?s:{...s,[a.type]:a.value,prediction:null,revealed:false};}
     case "predict":if(!["overlap","apart","unsure"].includes(a.value))throw Error("不正な予想");return {...s,prediction:a.value,revealed:false};
     case "reveal":return s.prediction===null?s:{...s,revealed:true};
+    case "remember":return s.revealed?{...s,reference:{receiver:s.receiver,defender:s.defender}}:s;
+    case "clearReference":return {...s,reference:null};
     case "view":if(!["top","oblique","sender"].includes(a.value))throw Error("不正な視点");return {...s,view:a.value,yaw:0,zoom:1};
     case "rotate":if(!Number.isFinite(a.delta)||Math.abs(a.delta)>180)throw Error("不正な回転");return {...s,view:"oblique",yaw:angle(s.yaw+a.delta)};
     case "zoom":if(!Number.isFinite(a.factor)||a.factor<=0||a.factor>4)throw Error("不正な倍率");return {...s,zoom:clamp(s.zoom*a.factor,0.7,1.6)};
@@ -35,11 +37,16 @@ function relation(from,to,marker,radius=RADIUS){
   const t=clamp(((marker.x-from.x)*dx+(marker.z-from.z)*dz)/den,0,1),nearest={x:from.x+t*dx,z:from.z+t*dz},distance=Math.hypot(marker.x-nearest.x,marker.z-nearest.z);
   return {nearest,distance,overlap:distance<=radius+1e-9};
 }
+// Horizontal orthogonal projection onto the right axis of the sender-to-receiver direction.
+// The UI separates roles into rows: it is NOT a person\u0027s actual field of vision.
+function projection(from,to,p){if(![from,to,p].every(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z)))throw Error("座標が不正");const dx=to.x-from.x,dz=to.z-from.z,len=Math.hypot(dx,dz);if(!len)throw Error("座標が不正");const px=p.x-from.x,pz=p.z-from.z;return {lateral:(-dz*px+dx*pz)/len,depth:(dx*px+dz*pz)/len};}
+function observation(receiver,defender){const r=relation(S,T[receiver],D[defender]);return {receiver,defender,distance:r.distance,answer:r.overlap?"overlap":"apart",nearest:{...r.nearest}};}
 function view(s){if(!valid(s))throw Error("不正な状態");
   const to=T[s.receiver],marker=D[s.defender],r=relation(S,to,marker),c=cards().find(c=>c.id===s.id);
   return {id:s.id,grade:s.grade,title:c.title,field:{...FIELD},sender:{...S},receiver:{...to},defender:{...marker},radius:RADIUS,receiverOptions:points(T),defenderOptions:points(D),prediction:s.prediction,revealed:s.revealed,result:s.revealed?{...r,answer:r.overlap?"overlap":"apart",text:r.overlap?"この図では、守備の丸い範囲と直線が重なります。":"この図では、守備の丸い範囲と直線は離れています。"}:null,
+    projection:{receiver:projection(S,to,to),defender:projection(S,to,marker),range:4},reference:s.reference?observation(s.reference.receiver,s.reference.defender):null,comparison:s.reference&&s.revealed?{before:observation(s.reference.receiver,s.reference.defender),after:observation(s.receiver,s.defender),different:s.receiver!==s.reference.receiver||s.defender!==s.reference.defender}:null,
     camera:{view:s.view,yaw:s.yaw,zoom:s.zoom,quality:s.quality},reflection:route().withGrade("reflection.html?card="+encodeURIComponent("ball:"+s.id)+"#sheet",s.grade,c),
     board:route().withGrade("tactics.html?activity="+encodeURIComponent(s.id),s.grade,c)};
 }
-globalThis.TAIKU_PASS_SPACE={supports,targets,initial,valid,transition,relation,view};
+globalThis.TAIKU_PASS_SPACE={supports,targets,initial,valid,transition,relation,projection,view};
 })();

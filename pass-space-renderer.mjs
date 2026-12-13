@@ -27,6 +27,8 @@ export function create(canvas,{onLost=()=>{}}={}){
     const defender=mesh(new THREE.BoxGeometry(0.75,1.8,0.75),new THREE.MeshStandardMaterial({color:0x9a4134}),0,0.9,0);
     const footprint=mesh(new THREE.RingGeometry(0.59,0.65,32),new THREE.MeshBasicMaterial({color:0xffe5a1,side:THREE.DoubleSide}),0,0.045,0);footprint.rotation.x=-Math.PI/2;
     const pass=mesh(new THREE.CylinderGeometry(0.045,0.045,1,8),new THREE.MeshBasicMaterial({color:0xffd567}));
+    const evidence=line([[0,.12,0],[0,.12,0]],0xffffff);evidence.frustumCulled=false;evidence.visible=false;
+    const closest=mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),0,.12,0);closest.visible=false;
     const from=new THREE.Vector3(),to=new THREE.Vector3(),delta=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
     const perspective=new THREE.PerspectiveCamera(46,1,0.1,80),top=new THREE.OrthographicCamera(-7,7,5,-5,0.1,80);
     function place(v,p,y){v.position.set(p.x,y,p.z)}
@@ -38,6 +40,7 @@ export function create(canvas,{onLost=()=>{}}={}){
       if(width!==lastWidth||height!==lastHeight||dpr!==lastDpr){renderer.setPixelRatio(dpr);renderer.setSize(width,height,false);lastWidth=width;lastHeight=height;lastDpr=dpr;}
       place(sender,model.sender,.575);place(ball,model.sender,1.34);place(receiver,model.receiver,.575);place(defender,model.defender,.9);place(footprint,model.defender,.045);
       from.set(model.sender.x,.08,model.sender.z);to.set(model.receiver.x,.08,model.receiver.z);delta.subVectors(to,from);pass.position.copy(from).addScaledVector(delta,.5);pass.scale.set(1,delta.length(),1);pass.quaternion.setFromUnitVectors(up,delta.clone().normalize());
+      evidence.visible=closest.visible=!!model.result;if(model.result){const n=model.result.nearest,positions=evidence.geometry.getAttribute("position");positions.setXYZ(0,model.defender.x,.12,model.defender.z);positions.setXYZ(1,n.x,.12,n.z);positions.needsUpdate=true;closest.position.set(n.x,.12,n.z);}
       const a=width/height,z=model.camera.zoom;let camera;
       if(model.camera.view==="top"){const half=Math.max(4.7,6.8/a)/z;top.left=-half*a;top.right=half*a;top.top=half;top.bottom=-half;top.up.set(0,0,-1);top.position.set(0,20,0);top.lookAt(0,0,0);top.updateProjectionMatrix();camera=top;}
       else {perspective.aspect=a;perspective.zoom=z;perspective.up.set(0,1,0);
