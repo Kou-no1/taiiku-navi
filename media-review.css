@@ -11,3 +11,5 @@
 .media-review-panel #mediaReviewEditor{margin-block:1rem}
 .media-review-panel [aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-3px;font-weight:bold}
 @media print{.media-review-panel{display:none!important}}
+.media-review-panel summary::after{content:'＋';margin-inline-start:auto;padding-inline-start:1rem}
+.media-review-panel[open] summary::after{content:'−'}
