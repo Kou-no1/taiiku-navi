@@ -12,3 +12,6 @@
 Chromium 144 / Playwright / PyMuPDF / OpenCV 4.13 / Python qrcodeによる実ブラウザのQRモジュール単体確認を実施。class-share-model.js・class-share-view.js・class-share.cssはGit blobハッシュ一致の実ソース。カタログと経路モデルは5教材の限定フィクスチャを使用し、全アプリの確認とは区別する。前転・逆上がり・開脚跳び・長なわは各3コード、ボール転がしは2コードをA4各1枚にPDF出力。計14コードの行列が独立エンコーダーと完全一致し、PDFをラスタライズした画像から14コードすべてのURLを復号。長なわ紙面の画像も目視確認。カメラ・実機・プリンタ・公開URLの到達テストは未実施。
 
 ローカルのGitHub clone/アーカイブ取得不可（DNS・取得制約）。全アプリのNode回帰・実ブラウザ、4授業ガイドの実PDF改ページ、掲示・振り返りの実紙面は未検証。別途ブラウザ回帰ハーネスを用意する。公開・既存記録の操作なし。
+
+## 再現手順
+`node --test tests/*.test.cjs` と `TAIIKU_BROWSER=/path/to/chromium TAIIKU_QA_OUT=/tmp/taiiku-qa python tests/browser/taiiku-v58-classroom-browser.py` をチェックアウトで実行する。後者はPython playwright、pymupdf、opencv-python-headless、numpy、日本語フォントが必要。実ファイルのハッシュ、外部通信遮断、合成データ、4授業パックの全・先生・児童PDF、QR PDF復号、代表掲示A3/A4、320/768/1280幅の投影を検査する。PDF・PNGの目視確認は別途行う。回帰スクリプト全体は現環境で未実行。
