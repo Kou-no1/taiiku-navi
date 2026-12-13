@@ -1,0 +1,21 @@
+.guided-learning{--guided-accent:#145c78;min-width:0;margin:1rem 0;padding:clamp(.8rem,2vw,1.5rem);border:2px solid var(--guided-accent);border-radius:1rem;background:#f5fbff;color:#173747;scroll-margin-top:6rem;overflow-wrap:anywhere}
+.guided-learning h4{font-size:clamp(1.35rem,3vw,1.85rem);margin:.25rem 0 .7rem}
+.guided-learning h5{font-size:1.2rem;margin:1rem 0 .5rem}
+.guided-learning h6{font-size:1.08rem;margin:1rem 0 .5rem}
+.guided-kicker{font-size:.95rem;margin:0;font-weight:700}
+.guided-safety{padding:.7rem;border-inline-start:4px solid currentColor;background:#fff7df;margin:.5rem 0 1rem}
+.guided-choices,.guided-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem;margin:.6rem 0}
+.guided-learning button,.guided-link,.guided-detail summary{box-sizing:border-box;min-height:48px;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:1rem;line-height:1.45;padding:.65rem .8rem;border-radius:.65rem;text-align:center}
+.guided-learning button,.guided-link{border:1.5px solid currentColor;background:#fff;color:#173747;font-weight:700}
+.guided-learning button[aria-pressed="true"]{background:#d2eefa;outline:3px solid currentColor;outline-offset:-4px}
+.guided-learning button[aria-pressed="true"]::after{content:" ✓"}
+.guided-learning button:disabled{opacity:.55;cursor:default}
+.guided-learning button:focus-visible,.guided-link:focus-visible,.guided-detail summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.guided-link{display:flex;align-items:center;justify-content:center;text-decoration:underline}
+.guided-prompt,.guided-status{font-size:1.1rem;line-height:1.65}
+.guided-status{padding:.75rem;border:1px solid currentColor;border-radius:.65rem;min-height:3rem}
+.guided-source summary,.guided-detail summary{cursor:pointer;font-weight:700;min-height:48px}
+.guided-detail{margin:1rem 0;border:1px solid currentColor;border-radius:.75rem;padding:.5rem;min-width:0}
+.high-contrast .guided-learning,.high-contrast .guided-learning button,.high-contrast .guided-link,.high-contrast .guided-safety{background:#fff;color:#000;border-color:#000}
+.high-contrast .guided-learning button[aria-pressed="true"]{background:#000;color:#fff;outline-color:#fff}
+@media print{.guided-learning{display:none!important}.guided-detail{display:block;border:0;padding:0}.guided-detail summary{display:none}}
