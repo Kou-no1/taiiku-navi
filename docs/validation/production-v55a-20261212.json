@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "dateJapan": "2026-12-12",
+  "publicUrl": "https://manabitane.jp/taiiku-navi/",
+  "assetBuild": "20261212-v55a",
+  "previousProductionCommit": "4df2ce68bad5f0473a55f09a127f3224d29073cb",
+  "functionalTestedHead": "ce6a7597efef511c41a9fa87c7605708def0078c",
+  "assetFixHead": "c2987ba62c23db866e72fa1694cf6b1ab6e6bf68",
+  "productionCommit": "685ac85eafcbc66d10cf9a13ed2e0ed317ebc125",
+  "releases": [
+    {
+      "pr": 5,
+      "merge": "d7ae93953d61e3c788fe89afa6d95c99320d57b6",
+      "run": 48923164632,
+      "conclusion": "success",
+      "note": "Live DOM subsequently showed new HTML with old ungraded link behavior."
+    },
+    {
+      "pr": 6,
+      "merge": "685ac85eafcbc66d10cf9a13ed2e0ed317ebc125",
+      "run": 48924648889,
+      "conclusion": "success",
+      "workflowUpdatedAtUtc": "2026-12-12T03:22:08Z",
+      "workflowUpdatedAtJapan": "2026-12-12T12:22:08+09:00"
+    }
+  ],
+  "liveBrowser": {
+    "method": "Cloud browser, direct public-site navigation and actual clicks; no local route.fulfill",
+    "result": "passed",
+    "homepageBuild": "20261212-v55a",
+    "catalogueScriptCount": 16,
+    "allCatalogueScriptsVersioned": true,
+    "correctedForwardLink": "apparatus.html?skill=m-forward&grade=4",
+    "correctedReflectionLink": "reflection.html?grade=4&domain=apparatus",
+    "journey": [
+      "index.html?grade=4&domain=apparatus&kind=card#learn",
+      "apparatus.html?skill=m-forward&grade=4",
+      "practice.html?id=front-roll&grade=4",
+      "reflection.html?card=apparatus%3Am-forward&grade=4#sheet",
+      "apparatus.html?skill=m-forward&grade=4",
+      "index.html?grade=4&domain=apparatus#learn"
+    ],
+    "gradeRetained": 4,
+    "detailAndSheetFocusVerified": true,
+    "legacy": {
+      "page": "skills/mat-zenten.html",
+      "build": "20261212-v55a",
+      "versionedScripts": 5,
+      "teacherEntryOpened": true,
+      "observationHeadingFocused": true,
+      "lastStepOpened": "STEP 5 / 5"
+    },
+    "observedWidths": [
+      {
+        "clientWidth": 1348,
+        "scrollWidth": 1348
+      },
+      {
+        "clientWidth": 1363,
+        "scrollWidth": 1363,
+        "context": "legacy entry gate"
+      }
+    ],
+    "siteErrorLogs": 0,
+    "excludedBrowserExtensionErrorLogs": 29,
+    "explicitSaveImportClearOrRecordReadActions": 0,
+    "storageWritesInstrumented": false,
+    "fixedViewportTesting": false,
+    "finalDeliverableUrl": "https://manabitane.jp/taiiku-navi/"
+  },
+  "localValidation": {
+    "nodeTests": 296,
+    "nodePassed": 296,
+    "browserAssertions": 1522,
+    "browserPassed": 1522,
+    "applicationSourceFiles": 142,
+    "evidence": "asset-release-v55a.json",
+    "syntheticDataOnly": true
+  },
+  "preserved": {
+    "recordKeysAndSchemas": true,
+    "newServiceWorkerRegistrationDisabled": true,
+    "unapprovedArtworkExcluded": true
+  },
+  "limitations": [
+    "Physical iOS/Android device testing is not part of this release verification.",
+    "External video playback remains unverified in the content registry.",
+    "The live cloud browser did not instrument storage writes or force 375/1280px viewport sizes.",
+    "Installed service-worker update behavior is not a live-tested claim."
+  ],
+  "nextDesign": "../NEXT-DEVELOPMENT-V56-V60.md"
+}

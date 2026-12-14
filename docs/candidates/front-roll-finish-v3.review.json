@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "scene-media-review",
+  "releaseAuthorized": false,
+  "candidate": {
+    "schemaVersion": 1,
+    "kind": "scene-media-candidate",
+    "releaseAuthorized": false,
+    "practiceId": "front-roll",
+    "sceneId": "finish",
+    "revision": 3,
+    "source": "GPT Images",
+    "generationId": "7558a1cd-37d2-4153-8e61-307a7a3cddc1",
+    "generatedAt": "2026-12-13",
+    "alt": "青いマットの上で、白い帽子と白い半袖シャツ、紺の短パンを着た児童が、両足を床につけて深くしゃがみ、両腕を前に伸ばしている。木壁の体育館を横から撮影した単独写真。",
+    "original": {
+      "sha256": "c2797937a3f85933284894208b6eee88fe5329cde0f428ec62568bc2fd33d2f8",
+      "bytes": 1723322,
+      "width": 1672,
+      "height": 941,
+      "mime": "image/png"
+    },
+    "web": {
+      "sha256": "f22d251ececb8b982a53e6f14a4b076a3ae09e8dc9b440f3b4082283bae1e678",
+      "bytes": 39548,
+      "width": 1200,
+      "height": 675,
+      "mime": "image/webp"
+    }
+  },
+  "checks": [
+    "singleFrame",
+    "textFree"
+  ],
+  "note": "画像を目視し、一場面のみで文字・矢印・ポスター分割がないことを確認。人物・衣装・マット・体育館・横視点は開始姿勢の候補と概ね整合。しゃがみ姿勢の教育的妥当性、接地・関節姿勢、同一人物の連続性、用具・安全、学年適合、派生画像の一致、権利、アクセシビリティは体育指導者・権利担当の確認待ち。特に前転終了姿勢として採用できるか未確定。",
+  "decision": "needs-review",
+  "checkedAt": "2026-12-13"
+}
